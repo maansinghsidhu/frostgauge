@@ -354,61 +354,76 @@ private fun VerdictGuidanceCard(
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.spacedBy(8.dp),
-            ) {
-                Button(
-                    onClick = onSaveTicket,
-                    modifier = Modifier.weight(1f).testTag("btn_log_reading"),
-                ) {
-                    Icon(Icons.Default.BookmarkAdd, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(modifier = Modifier.size(6.dp))
-                    Text(
-                        text = stringResource(R.string.manifold_save_ticket),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-                FilledTonalButton(
-                    onClick = onOpenAiScan,
-                    modifier = Modifier.weight(1f).testTag("btn_ai_scan"),
-                ) {
-                    Icon(Icons.Default.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
-                    Spacer(modifier = Modifier.size(6.dp))
-                    Text(
-                        text = stringResource(R.string.manifold_ai_scan),
-                        maxLines = 1,
-                        overflow = TextOverflow.Ellipsis,
-                    )
-                }
-            }
-            OutlinedButton(
-                onClick = onToggleRooftopHud,
-                modifier = Modifier.fillMaxWidth().testTag("btn_pin_rooftop"),
-            ) {
-                Icon(
-                    imageVector =
-                        if (isRooftopPinned) {
-                            Icons.Default.NotificationsOff
-                        } else {
-                            Icons.Default.NotificationsActive
-                        },
-                    contentDescription = null,
-                    modifier = Modifier.size(18.dp),
-                )
-                Spacer(modifier = Modifier.size(6.dp))
-                Text(
-                    text =
-                        stringResource(
-                            if (isRooftopPinned) {
-                                R.string.manifold_unpin_rooftop
-                            } else {
-                                R.string.manifold_pin_rooftop
-                            },
-                        ),
-                )
-            }
+            VerdictActionButtons(
+                isRooftopPinned = isRooftopPinned,
+                onSaveTicket = onSaveTicket,
+                onOpenAiScan = onOpenAiScan,
+                onToggleRooftopHud = onToggleRooftopHud,
+            )
         }
+    }
+}
+
+@Composable
+private fun VerdictActionButtons(
+    isRooftopPinned: Boolean,
+    onSaveTicket: () -> Unit,
+    onOpenAiScan: () -> Unit,
+    onToggleRooftopHud: () -> Unit,
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(8.dp),
+    ) {
+        Button(
+            onClick = onSaveTicket,
+            modifier = Modifier.weight(1f).testTag("btn_log_reading"),
+        ) {
+            Icon(Icons.Default.BookmarkAdd, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(modifier = Modifier.size(6.dp))
+            Text(
+                text = stringResource(R.string.manifold_save_ticket),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+        FilledTonalButton(
+            onClick = onOpenAiScan,
+            modifier = Modifier.weight(1f).testTag("btn_ai_scan"),
+        ) {
+            Icon(Icons.Default.AutoAwesome, contentDescription = null, modifier = Modifier.size(18.dp))
+            Spacer(modifier = Modifier.size(6.dp))
+            Text(
+                text = stringResource(R.string.manifold_ai_scan),
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
+        }
+    }
+    OutlinedButton(
+        onClick = onToggleRooftopHud,
+        modifier = Modifier.fillMaxWidth().testTag("btn_pin_rooftop"),
+    ) {
+        Icon(
+            imageVector =
+                if (isRooftopPinned) {
+                    Icons.Default.NotificationsOff
+                } else {
+                    Icons.Default.NotificationsActive
+                },
+            contentDescription = null,
+            modifier = Modifier.size(18.dp),
+        )
+        Spacer(modifier = Modifier.size(6.dp))
+        Text(
+            text =
+                stringResource(
+                    if (isRooftopPinned) {
+                        R.string.manifold_unpin_rooftop
+                    } else {
+                        R.string.manifold_pin_rooftop
+                    },
+                ),
+        )
     }
 }

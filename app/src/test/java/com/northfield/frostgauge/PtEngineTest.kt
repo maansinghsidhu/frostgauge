@@ -1,6 +1,7 @@
 package com.northfield.frostgauge
 
 import com.northfield.frostgauge.domain.ChargeVerdict
+import com.northfield.frostgauge.domain.ManifoldReadings
 import com.northfield.frostgauge.domain.MeteringType
 import com.northfield.frostgauge.domain.PtEngine
 import com.northfield.frostgauge.domain.RefrigerantCatalog
@@ -58,42 +59,51 @@ class PtEngineTest {
         val optimal =
             PtEngine.diagnose(
                 spec = r454b,
-                suctionPsig = 106.5,
-                liquidPsig = 345.0,
-                suctionLineTempF = 51.0,
-                liquidLineTempF = 100.0,
-                meteringType = MeteringType.TXV,
-                targetSubcoolingF = 10.0,
-                indoorWetBulbF = 65.0,
-                outdoorDryBulbF = 85.0,
+                readings =
+                    ManifoldReadings(
+                        suctionPsig = 106.5,
+                        liquidPsig = 345.0,
+                        suctionLineTempF = 51.0,
+                        liquidLineTempF = 100.0,
+                        meteringType = MeteringType.TXV,
+                        targetSubcoolingF = 10.0,
+                        indoorWetBulbF = 65.0,
+                        outdoorDryBulbF = 85.0,
+                    ),
             )
         assertEquals(ChargeVerdict.OPTIMAL, optimal.verdict)
 
         val under =
             PtEngine.diagnose(
                 spec = r454b,
-                suctionPsig = 85.0,
-                liquidPsig = 290.0,
-                suctionLineTempF = 58.0,
-                liquidLineTempF = 92.0,
-                meteringType = MeteringType.TXV,
-                targetSubcoolingF = 10.0,
-                indoorWetBulbF = 65.0,
-                outdoorDryBulbF = 85.0,
+                readings =
+                    ManifoldReadings(
+                        suctionPsig = 85.0,
+                        liquidPsig = 290.0,
+                        suctionLineTempF = 58.0,
+                        liquidLineTempF = 92.0,
+                        meteringType = MeteringType.TXV,
+                        targetSubcoolingF = 10.0,
+                        indoorWetBulbF = 65.0,
+                        outdoorDryBulbF = 85.0,
+                    ),
             )
         assertEquals(ChargeVerdict.UNDERCHARGED, under.verdict)
 
         val over =
             PtEngine.diagnose(
                 spec = r454b,
-                suctionPsig = 115.0,
-                liquidPsig = 385.0,
-                suctionLineTempF = 53.0,
-                liquidLineTempF = 95.0,
-                meteringType = MeteringType.TXV,
-                targetSubcoolingF = 10.0,
-                indoorWetBulbF = 65.0,
-                outdoorDryBulbF = 85.0,
+                readings =
+                    ManifoldReadings(
+                        suctionPsig = 115.0,
+                        liquidPsig = 385.0,
+                        suctionLineTempF = 53.0,
+                        liquidLineTempF = 95.0,
+                        meteringType = MeteringType.TXV,
+                        targetSubcoolingF = 10.0,
+                        indoorWetBulbF = 65.0,
+                        outdoorDryBulbF = 85.0,
+                    ),
             )
         assertEquals(ChargeVerdict.OVERCHARGED, over.verdict)
     }
@@ -107,14 +117,17 @@ class PtEngineTest {
         val lowLoad =
             PtEngine.diagnose(
                 spec = r22,
-                suctionPsig = 68.5,
-                liquidPsig = 226.4,
-                suctionLineTempF = 52.0,
-                liquidLineTempF = 100.0,
-                meteringType = MeteringType.FIXED_ORIFICE,
-                targetSubcoolingF = 10.0,
-                indoorWetBulbF = 50.0,
-                outdoorDryBulbF = 95.0,
+                readings =
+                    ManifoldReadings(
+                        suctionPsig = 68.5,
+                        liquidPsig = 226.4,
+                        suctionLineTempF = 52.0,
+                        liquidLineTempF = 100.0,
+                        meteringType = MeteringType.FIXED_ORIFICE,
+                        targetSubcoolingF = 10.0,
+                        indoorWetBulbF = 50.0,
+                        outdoorDryBulbF = 95.0,
+                    ),
             )
         assertEquals(ChargeVerdict.LOW_LOAD, lowLoad.verdict)
     }

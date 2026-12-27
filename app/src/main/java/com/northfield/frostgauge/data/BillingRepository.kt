@@ -120,21 +120,25 @@ class BillingRepository(context: Context) : PurchasesUpdatedListener {
         val client = billingClient
         val offer = _state.value.offers.firstOrNull { it.productId == productId }
         val details = offer?.productDetails
-        if (client == null || !client.isReady || details == null) {
+        val offerToken =
+            if (offer?.isSubscription == true) {
+                details?.subscriptionOfferDetails?.firstOrNull()?.offerToken
+            } else {
+                ""
+            }
+        if (client == null || !client.isReady || details == null || offerToken == null) {
             _state.update { it.copy(statusMessage = "Play Billing unavailable offline.") }
             return false
         }
         val paramsBuilder = BillingFlowParams.ProductDetailsParams.newBuilder().setProductDetails(details)
         if (offer.isSubscription) {
-            val offerToken = details.subscriptionOfferDetails?.firstOrNull()?.offerToken ?: return false
             paramsBuilder.setOfferToken(offerToken)
         }
         val flowParams =
             BillingFlowParams.newBuilder()
                 .setProductDetailsParamsList(listOf(paramsBuilder.build()))
                 .build()
-        val res = client.launchBillingFlow(activity, flowParams)
-        return res.responseCode == BillingClient.BillingResponseCode.OK
+        return client.launchBillingFlow(activity, flowParams).responseCode == BillingClient.BillingResponseCode.OK
     }
 
     override fun onPurchasesUpdated(

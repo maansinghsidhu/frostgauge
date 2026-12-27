@@ -160,38 +160,48 @@ private fun WidgetContent(
             )
         }
         Spacer(modifier = GlanceModifier.height(8.dp))
-        Row(
-            modifier = GlanceModifier.fillMaxWidth(),
-            verticalAlignment = Alignment.Vertical.CenterVertically,
-        ) {
-            Text(
-                text = context.getString(R.string.widget_step_down),
-                modifier =
-                    GlanceModifier
-                        .background(cardBg)
-                        .padding(horizontal = 10.dp, vertical = 6.dp)
-                        .clickable(
-                            actionRunCallback<StepPressureAction>(
-                                actionParametersOf(StepDeltaKey to -5.0),
-                            ),
+        WidgetStepRow(context = context, cardBg = cardBg, textPrimary = textPrimary, cyan = cyan)
+    }
+}
+
+@Composable
+private fun WidgetStepRow(
+    context: Context,
+    cardBg: ColorProvider,
+    textPrimary: ColorProvider,
+    cyan: ColorProvider,
+) {
+    Row(
+        modifier = GlanceModifier.fillMaxWidth(),
+        verticalAlignment = Alignment.Vertical.CenterVertically,
+    ) {
+        Text(
+            text = context.getString(R.string.widget_step_down),
+            modifier =
+                GlanceModifier
+                    .background(cardBg)
+                    .padding(horizontal = 10.dp, vertical = 6.dp)
+                    .clickable(
+                        actionRunCallback<StepPressureAction>(
+                            actionParametersOf(StepDeltaKey to -5.0),
                         ),
-                style = TextStyle(color = textPrimary, fontSize = 12.sp, fontWeight = FontWeight.Bold),
-            )
-            Spacer(modifier = GlanceModifier.width(8.dp))
-            Text(
-                text = context.getString(R.string.widget_step_up),
-                modifier =
-                    GlanceModifier
-                        .background(cardBg)
-                        .padding(horizontal = 10.dp, vertical = 6.dp)
-                        .clickable(
-                            actionRunCallback<StepPressureAction>(
-                                actionParametersOf(StepDeltaKey to 5.0),
-                            ),
+                    ),
+            style = TextStyle(color = textPrimary, fontSize = 12.sp, fontWeight = FontWeight.Bold),
+        )
+        Spacer(modifier = GlanceModifier.width(8.dp))
+        Text(
+            text = context.getString(R.string.widget_step_up),
+            modifier =
+                GlanceModifier
+                    .background(cardBg)
+                    .padding(horizontal = 10.dp, vertical = 6.dp)
+                    .clickable(
+                        actionRunCallback<StepPressureAction>(
+                            actionParametersOf(StepDeltaKey to 5.0),
                         ),
-                style = TextStyle(color = cyan, fontSize = 12.sp, fontWeight = FontWeight.Bold),
-            )
-        }
+                    ),
+            style = TextStyle(color = cyan, fontSize = 12.sp, fontWeight = FontWeight.Bold),
+        )
     }
 }
 

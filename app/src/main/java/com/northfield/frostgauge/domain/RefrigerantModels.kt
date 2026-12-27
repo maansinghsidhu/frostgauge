@@ -98,3 +98,14 @@ data class ExportTicketPayload(
     val notes: String,
     val createdAtEpochMs: Long,
 )
+
+data class ManifoldReadings(
+    val suctionPsig: Double,
+    val liquidPsig: Double,
+    val suctionLineTempF: Double,
+    val liquidLineTempF: Double,
+    val meteringType: MeteringType,
+    val targetSubcoolingF: Double,
+    val indoorWetBulbF: Double,
+    val outdoorDryBulbF: Double,
+)

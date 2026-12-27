@@ -11,6 +11,7 @@ import androidx.datastore.preferences.core.intPreferencesKey
 import androidx.datastore.preferences.core.stringPreferencesKey
 import androidx.datastore.preferences.core.stringSetPreferencesKey
 import androidx.datastore.preferences.preferencesDataStoreFile
+import com.northfield.frostgauge.domain.ManifoldReadings
 import com.northfield.frostgauge.domain.MeteringType
 import com.northfield.frostgauge.domain.UnitSystem
 import kotlinx.coroutines.Dispatchers
@@ -153,25 +154,17 @@ class SettingsRepository(context: Context) {
             dataStore.edit { it[Keys.testProPreview] = enabled }
         }
 
-    suspend fun saveManifoldReadings(
-        suctionPsig: Double,
-        liquidPsig: Double,
-        suctionLineTempF: Double,
-        liquidLineTempF: Double,
-        meteringType: MeteringType,
-        targetSubcoolingF: Double,
-        indoorWetBulbF: Double,
-        outdoorDryBulbF: Double,
-    ) = withContext(Dispatchers.IO) {
-        dataStore.edit { prefs ->
-            prefs[Keys.suctionPsig] = suctionPsig
-            prefs[Keys.liquidPsig] = liquidPsig
-            prefs[Keys.suctionLineTempF] = suctionLineTempF
-            prefs[Keys.liquidLineTempF] = liquidLineTempF
-            prefs[Keys.meteringType] = meteringType.name
-            prefs[Keys.targetSubcoolingF] = targetSubcoolingF
-            prefs[Keys.indoorWetBulbF] = indoorWetBulbF
-            prefs[Keys.outdoorDryBulbF] = outdoorDryBulbF
+    suspend fun saveManifoldReadings(readings: ManifoldReadings) =
+        withContext(Dispatchers.IO) {
+            dataStore.edit { prefs ->
+                prefs[Keys.suctionPsig] = readings.suctionPsig
+                prefs[Keys.liquidPsig] = readings.liquidPsig
+                prefs[Keys.suctionLineTempF] = readings.suctionLineTempF
+                prefs[Keys.liquidLineTempF] = readings.liquidLineTempF
+                prefs[Keys.meteringType] = readings.meteringType.name
+                prefs[Keys.targetSubcoolingF] = readings.targetSubcoolingF
+                prefs[Keys.indoorWetBulbF] = readings.indoorWetBulbF
+                prefs[Keys.outdoorDryBulbF] = readings.outdoorDryBulbF
+            }
         }
-    }
 }

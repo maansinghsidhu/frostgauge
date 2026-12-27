@@ -12,6 +12,15 @@ import com.northfield.frostgauge.MainActivity
 import com.northfield.frostgauge.R
 import java.util.Locale
 
+data class RooftopHudSnapshot(
+    val refrigerantCode: String,
+    val verdictLabel: String,
+    val suctionLabel: String,
+    val liquidLabel: String,
+    val superheatLabel: String,
+    val subcoolingLabel: String,
+)
+
 class ServiceNotificationManager(private val context: Context) {
     private val appContext = context.applicationContext
 
@@ -30,14 +39,7 @@ class ServiceNotificationManager(private val context: Context) {
     }
 
     @SuppressLint("MissingPermission")
-    fun pinRooftopHud(
-        refrigerantCode: String,
-        verdictLabel: String,
-        suctionLabel: String,
-        liquidLabel: String,
-        superheatLabel: String,
-        subcoolingLabel: String,
-    ): Boolean {
+    fun pinRooftopHud(snapshot: RooftopHudSnapshot): Boolean {
         ensureChannel()
         if (!NotificationManagerCompat.from(appContext).areNotificationsEnabled()) {
             return false
@@ -57,17 +59,17 @@ class ServiceNotificationManager(private val context: Context) {
             String.format(
                 Locale.US,
                 appContext.getString(R.string.notif_title),
-                refrigerantCode,
-                verdictLabel,
+                snapshot.refrigerantCode,
+                snapshot.verdictLabel,
             )
         val body =
             String.format(
                 Locale.US,
                 appContext.getString(R.string.notif_body),
-                suctionLabel,
-                liquidLabel,
-                superheatLabel,
-                subcoolingLabel,
+                snapshot.suctionLabel,
+                snapshot.liquidLabel,
+                snapshot.superheatLabel,
+                snapshot.subcoolingLabel,
             )
         val notification =
             NotificationCompat.Builder(appContext, CHANNEL_ID)

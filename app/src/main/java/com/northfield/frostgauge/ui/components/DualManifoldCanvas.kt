@@ -226,29 +226,51 @@ private fun ManifoldDialCard(
             maxLines = 1,
         )
         Spacer(modifier = Modifier.height(6.dp))
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.SpaceEvenly,
-            verticalAlignment = Alignment.CenterVertically,
+        DialStepButtons(
+            pressurePsig = pressurePsig,
+            minPsig = minPsig,
+            maxPsig = maxPsig,
+            stepPsig = stepPsig,
+            minusTag = minusTag,
+            plusTag = plusTag,
+            onPressureChange = onPressureChange,
+        )
+    }
+}
+
+@Composable
+private fun DialStepButtons(
+    pressurePsig: Double,
+    minPsig: Double,
+    maxPsig: Double,
+    stepPsig: Double,
+    minusTag: String,
+    plusTag: String,
+    onPressureChange: (Double) -> Unit,
+) {
+    val haptic = LocalHapticFeedback.current
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.SpaceEvenly,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        FilledTonalIconButton(
+            onClick = {
+                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                onPressureChange((pressurePsig - stepPsig).coerceIn(minPsig, maxPsig))
+            },
+            modifier = Modifier.size(48.dp).testTag(minusTag),
         ) {
-            FilledTonalIconButton(
-                onClick = {
-                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                    onPressureChange((pressurePsig - stepPsig).coerceIn(minPsig, maxPsig))
-                },
-                modifier = Modifier.size(48.dp).testTag(minusTag),
-            ) {
-                Icon(Icons.Default.Remove, contentDescription = minusTag)
-            }
-            FilledTonalIconButton(
-                onClick = {
-                    haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                    onPressureChange((pressurePsig + stepPsig).coerceIn(minPsig, maxPsig))
-                },
-                modifier = Modifier.size(48.dp).testTag(plusTag),
-            ) {
-                Icon(Icons.Default.Add, contentDescription = plusTag)
-            }
+            Icon(Icons.Default.Remove, contentDescription = minusTag)
+        }
+        FilledTonalIconButton(
+            onClick = {
+                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                onPressureChange((pressurePsig + stepPsig).coerceIn(minPsig, maxPsig))
+            },
+            modifier = Modifier.size(48.dp).testTag(plusTag),
+        ) {
+            Icon(Icons.Default.Add, contentDescription = plusTag)
         }
     }
 }
@@ -283,59 +305,11 @@ private fun GaugeDialRing(
                 },
         contentAlignment = Alignment.Center,
     ) {
-        Canvas(modifier = Modifier.fillMaxSize()) {
-            val strokeWidth = 11.dp.toPx()
-            val inset = strokeWidth / 2f + 4.dp.toPx()
-            val arcSize = Size(size.width - inset * 2f, size.height - inset * 2f)
-            val topLeft = Offset(inset, inset)
-
-            drawArc(
-                color = GaugeTrackDark,
-                startAngle = 140f,
-                sweepAngle = 260f,
-                useCenter = false,
-                topLeft = topLeft,
-                size = arcSize,
-                style = Stroke(width = strokeWidth, cap = StrokeCap.Round),
-            )
-            if (glideF >= 0.6) {
-                val glideSpan = ((glideF / 25.0) * 24.0).toFloat().coerceIn(6f, 28f)
-                val glideStart = (140f + animatedSweep * 260f - glideSpan).coerceAtLeast(140f)
-                drawArc(
-                    color = CautionAmber.copy(alpha = 0.7f),
-                    startAngle = glideStart,
-                    sweepAngle = glideSpan,
-                    useCenter = false,
-                    topLeft = topLeft,
-                    size = arcSize,
-                    style = Stroke(width = strokeWidth + 3.dp.toPx(), cap = StrokeCap.Butt),
-                )
-            }
-            drawArc(
-                color = accentColor,
-                startAngle = 140f,
-                sweepAngle = 260f * animatedSweep,
-                useCenter = false,
-                topLeft = topLeft,
-                size = arcSize,
-                style = Stroke(width = strokeWidth, cap = StrokeCap.Round),
-            )
-            val center = Offset(size.width / 2f, size.height / 2f)
-            val outerR = size.width / 2f - 2.dp.toPx()
-            val innerR = outerR - 6.dp.toPx()
-            for (i in 0..10) {
-                val rad = (140.0 + (260.0 * i / 10.0)) * PI / 180.0
-                drawLine(
-                    color = Color(0xFF47607A),
-                    start = anglePoint(center, innerR, rad),
-                    end = anglePoint(center, outerR, rad),
-                    strokeWidth = 1.5.dp.toPx(),
-                )
-            }
-            val needleRad = (140.0 + 260.0 * animatedSweep) * PI / 180.0
-            val needleR = (size.width - inset * 2f) / 2f
-            drawCircle(color = Color.White, radius = 5.dp.toPx(), center = anglePoint(center, needleR, needleRad))
-        }
+        DialRingArcCanvas(
+            animatedSweep = animatedSweep,
+            glideF = glideF,
+            accentColor = accentColor,
+        )
         Column(horizontalAlignment = Alignment.CenterHorizontally) {
             Text(
                 text = UnitFormatter.pressureValueOnly(pressurePsig, unitSystem),
@@ -349,6 +323,67 @@ private fun GaugeDialRing(
                 color = Color(0xFF9BB1C7),
             )
         }
+    }
+}
+
+@Composable
+private fun DialRingArcCanvas(
+    animatedSweep: Float,
+    glideF: Double,
+    accentColor: Color,
+) {
+    Canvas(modifier = Modifier.fillMaxSize()) {
+        val strokeWidth = 11.dp.toPx()
+        val inset = strokeWidth / 2f + 4.dp.toPx()
+        val arcSize = Size(size.width - inset * 2f, size.height - inset * 2f)
+        val topLeft = Offset(inset, inset)
+
+        drawArc(
+            color = GaugeTrackDark,
+            startAngle = 140f,
+            sweepAngle = 260f,
+            useCenter = false,
+            topLeft = topLeft,
+            size = arcSize,
+            style = Stroke(width = strokeWidth, cap = StrokeCap.Round),
+        )
+        if (glideF >= 0.6) {
+            val glideSpan = ((glideF / 25.0) * 24.0).toFloat().coerceIn(6f, 28f)
+            val glideStart = (140f + animatedSweep * 260f - glideSpan).coerceAtLeast(140f)
+            drawArc(
+                color = CautionAmber.copy(alpha = 0.7f),
+                startAngle = glideStart,
+                sweepAngle = glideSpan,
+                useCenter = false,
+                topLeft = topLeft,
+                size = arcSize,
+                style = Stroke(width = strokeWidth + 3.dp.toPx(), cap = StrokeCap.Butt),
+            )
+        }
+        drawArc(
+            color = accentColor,
+            startAngle = 140f,
+            sweepAngle = 260f * animatedSweep,
+            useCenter = false,
+            topLeft = topLeft,
+            size = arcSize,
+            style = Stroke(width = strokeWidth, cap = StrokeCap.Round),
+        )
+        val center = Offset(size.width / 2f, size.height / 2f)
+        val outerR = size.width / 2f - 2.dp.toPx()
+        val innerR = outerR - 6.dp.toPx()
+        for (i in 0..10) {
+            val rad = (140.0 + (260.0 * i / 10.0)) * PI / 180.0
+            drawLine(
+                color = Color(0xFF47607A),
+                start = anglePoint(center, innerR, rad),
+                end = anglePoint(center, outerR, rad),
+                strokeWidth = 1.5.dp.toPx(),
+            )
+        }
+        val needleRad = (140.0 + 260.0 * animatedSweep) * PI / 180.0
+        val needleR = (size.width - inset * 2f) / 2f
+        drawCircle(color = Color.White, radius = 5.dp.toPx(), center = anglePoint(center, needleR, needleRad))
     }
 }
 

@@ -79,24 +79,7 @@ fun PtChartScreen(
 
     val filteredSpecs =
         remember(query, filter, state.settings.favoriteRefrigerantIds) {
-            RefrigerantCatalog.all.filter { spec ->
-                val matchesQuery =
-                    query.isBlank() ||
-                        spec.code.contains(query, ignoreCase = true) ||
-                        spec.name.contains(query, ignoreCase = true) ||
-                        spec.chemicalSummary.contains(query, ignoreCase = true)
-                val matchesFilter =
-                    when (filter) {
-                        PtFilter.ALL -> true
-                        PtFilter.A2L -> spec.category == RefrigerantCategory.A2L_HFO
-                        PtFilter.HFC ->
-                            spec.category == RefrigerantCategory.HFC ||
-                                spec.category == RefrigerantCategory.HCFC_RETROFIT
-                        PtFilter.NATURAL -> spec.category == RefrigerantCategory.NATURAL
-                        PtFilter.FAVORITES -> spec.id in state.settings.favoriteRefrigerantIds
-                    }
-                matchesQuery && matchesFilter
-            }
+            filterRefrigerants(query, filter, state.settings.favoriteRefrigerantIds)
         }
 
     Column(
@@ -164,6 +147,30 @@ fun PtChartScreen(
         }
     }
 }
+
+private fun filterRefrigerants(
+    query: String,
+    filter: PtFilter,
+    favoriteIds: Set<String>,
+): List<RefrigerantSpec> =
+    RefrigerantCatalog.all.filter { spec ->
+        val matchesQuery =
+            query.isBlank() ||
+                spec.code.contains(query, ignoreCase = true) ||
+                spec.name.contains(query, ignoreCase = true) ||
+                spec.chemicalSummary.contains(query, ignoreCase = true)
+        val matchesFilter =
+            when (filter) {
+                PtFilter.ALL -> true
+                PtFilter.A2L -> spec.category == RefrigerantCategory.A2L_HFO
+                PtFilter.HFC ->
+                    spec.category == RefrigerantCategory.HFC ||
+                        spec.category == RefrigerantCategory.HCFC_RETROFIT
+                PtFilter.NATURAL -> spec.category == RefrigerantCategory.NATURAL
+                PtFilter.FAVORITES -> spec.id in favoriteIds
+            }
+        matchesQuery && matchesFilter
+    }
 
 @Composable
 private fun PtEmptyStateCard(onReset: () -> Unit) {

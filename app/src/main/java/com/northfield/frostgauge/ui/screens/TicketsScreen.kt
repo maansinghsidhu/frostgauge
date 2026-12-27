@@ -1,4 +1,8 @@
+@file:OptIn(ExperimentalComposeUiApi::class)
+
 package com.northfield.frostgauge.ui.screens
+
+import androidx.compose.ui.ExperimentalComposeUiApi
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

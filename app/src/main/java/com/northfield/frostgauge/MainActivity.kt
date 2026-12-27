@@ -1,3 +1,5 @@
+@file:OptIn(ExperimentalComposeUiApi::class)
+
 package com.northfield.frostgauge
 
 import android.content.Context
@@ -46,6 +48,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
+import androidx.compose.ui.ExperimentalComposeUiApi
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
@@ -100,7 +103,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
-        viewModel.refreshBillingOnResume()
+        viewModel.account.refreshBillingOnResume()
     }
 
     private fun resolveInitialTab(intent: Intent?): ConsoleTab {
@@ -137,7 +140,7 @@ fun FrostGaugeRoot(
     val jsonImportLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
             if (uri != null) {
-                viewModel.importTicketsFromJsonUri(uri) { res ->
+                viewModel.records.importTicketsFromJsonUri(uri) { res ->
                     scope.launch {
                         val msg =
                             res.fold(
@@ -204,69 +207,32 @@ private fun ConsoleTabContent(
     Box(modifier = modifier) {
         when (activeTab) {
             ConsoleTab.MANIFOLD ->
-                ManifoldScreen(
+                ManifoldTabRoute(
                     state = state,
-                    onSuctionPsigChange = { p -> viewModel.updateManifold { s, _ -> s.copy(suctionPsig = p) } },
-                    onLiquidPsigChange = { p -> viewModel.updateManifold { s, _ -> s.copy(liquidPsig = p) } },
-                    onSuctionTempChange = { t -> viewModel.updateManifold { s, _ -> s.copy(suctionLineTempF = t) } },
-                    onLiquidTempChange = { t -> viewModel.updateManifold { s, _ -> s.copy(liquidLineTempF = t) } },
-                    onMeteringChange = { m -> viewModel.updateManifold { s, _ -> s.copy(meteringType = m) } },
-                    onTargetScChange = { sc -> viewModel.updateManifold { s, _ -> s.copy(targetSubcoolingF = sc) } },
-                    onIndoorWbChange = { wb -> viewModel.updateManifold { s, _ -> s.copy(indoorWetBulbF = wb) } },
-                    onOutdoorDbChange = { db -> viewModel.updateManifold { s, _ -> s.copy(outdoorDryBulbF = db) } },
-                    onOpenSaveTicket = { modals.showSaveTicketDialog = true },
-                    onOpenAiScan = {
-                        if (state.tier == AppTier.PRO) {
-                            modals.showAiSheet = true
-                        } else {
-                            modals.showPaywallSheet = true
-                        }
-                    },
-                    onToggleRooftopHud = {
-                        if (!viewModel.toggleRooftopHud()) {
-                            scope.launch {
-                                snackbarHost.showSnackbar(context.getString(R.string.notif_permission_hint))
-                            }
-                        }
-                    },
+                    viewModel = viewModel,
+                    modals = modals,
+                    snackbarHost = snackbarHost,
+                    scope = scope,
                 )
 
             ConsoleTab.PT_CHART ->
                 PtChartScreen(
                     state = state,
                     onSelectRefrigerant = { viewModel.selectRefrigerant(it) },
-                    onToggleFavorite = { viewModel.toggleFavoriteRefrigerant(it) },
-                    onPinWidget = { viewModel.pinRefrigerantToWidget(it) },
+                    onToggleFavorite = { viewModel.account.toggleFavoriteRefrigerant(it) },
+                    onPinWidget = { viewModel.account.pinRefrigerantToWidget(it) },
                     onLoadInManifold = { onSelectTab(ConsoleTab.MANIFOLD) },
                 )
 
             ConsoleTab.TICKETS ->
-                TicketsScreen(
+                TicketsTabRoute(
                     state = state,
-                    onNavigateToManifold = { onSelectTab(ConsoleTab.MANIFOLD) },
-                    onDeleteTicket = { viewModel.deleteTicket(it) },
-                    onDeleteAsset = { viewModel.deleteAsset(it) },
-                    onLoadAsset = {
-                        viewModel.loadAssetIntoManifold(it)
-                        onSelectTab(ConsoleTab.MANIFOLD)
-                    },
-                    onExportCsv = {
-                        shareTextPayload(context, viewModel.exportCsv(), "text/csv")
-                        scope.launch { snackbarHost.showSnackbar(context.getString(R.string.msg_export_ready)) }
-                    },
-                    onExportText = {
-                        shareTextPayload(context, viewModel.exportPlainText(), "text/plain")
-                        scope.launch { snackbarHost.showSnackbar(context.getString(R.string.msg_export_ready)) }
-                    },
-                    onExportPdf = {
-                        scope.launch {
-                            sharePdfFile(context, viewModel.generateLatestPdfReport())
-                            snackbarHost.showSnackbar(context.getString(R.string.msg_export_ready))
-                        }
-                    },
+                    viewModel = viewModel,
+                    modals = modals,
+                    snackbarHost = snackbarHost,
+                    scope = scope,
+                    onSelectTab = onSelectTab,
                     onImportJson = onImportJson,
-                    onOpenAddAsset = { modals.showAddAssetDialog = true },
-                    onOpenPaywall = { modals.showPaywallSheet = true },
                 )
 
             ConsoleTab.SETTINGS ->
@@ -274,14 +240,14 @@ private fun ConsoleTabContent(
                     state = state,
                     onSetUnitSystem = { viewModel.setUnitSystem(it) },
                     onElevationChange = { viewModel.updateElevationFt(it) },
-                    onToggleDynamicColor = { viewModel.setDynamicColorEnabled(it) },
-                    onToggleTestProPreview = { viewModel.setTestProPreviewEnabled(it) },
+                    onToggleDynamicColor = { viewModel.account.setDynamicColorEnabled(it) },
+                    onToggleTestProPreview = { viewModel.account.setTestProPreviewEnabled(it) },
                     onOpenPaywall = { modals.showPaywallSheet = true },
-                    onRestorePurchases = { viewModel.restorePurchases() },
-                    onGoogleSignIn = { activity?.let { viewModel.signInWithGoogle(it) } },
-                    onSignOut = { viewModel.signOut() },
+                    onRestorePurchases = { viewModel.account.restorePurchases() },
+                    onGoogleSignIn = { activity?.let { viewModel.account.signInWithGoogle(it) } },
+                    onSignOut = { viewModel.account.signOut() },
                     onSyncNow = {
-                        viewModel.syncCloudNow { res ->
+                        viewModel.account.syncCloudNow { res ->
                             scope.launch {
                                 val msg =
                                     res.fold(
@@ -298,6 +264,77 @@ private fun ConsoleTabContent(
                 )
         }
     }
+}
+
+@Composable
+private fun ManifoldTabRoute(
+    state: FrostGaugeUiState,
+    viewModel: FrostGaugeViewModel,
+    modals: ModalFlagHolder,
+    snackbarHost: SnackbarHostState,
+    scope: CoroutineScope,
+) {
+    val context = LocalContext.current
+    ManifoldScreen(
+        state = state,
+        onSuctionPsigChange = { p -> viewModel.updateManifold { s, _ -> s.copy(suctionPsig = p) } },
+        onLiquidPsigChange = { p -> viewModel.updateManifold { s, _ -> s.copy(liquidPsig = p) } },
+        onSuctionTempChange = { t -> viewModel.updateManifold { s, _ -> s.copy(suctionLineTempF = t) } },
+        onLiquidTempChange = { t -> viewModel.updateManifold { s, _ -> s.copy(liquidLineTempF = t) } },
+        onMeteringChange = { m -> viewModel.updateManifold { s, _ -> s.copy(meteringType = m) } },
+        onTargetScChange = { sc -> viewModel.updateManifold { s, _ -> s.copy(targetSubcoolingF = sc) } },
+        onIndoorWbChange = { wb -> viewModel.updateManifold { s, _ -> s.copy(indoorWetBulbF = wb) } },
+        onOutdoorDbChange = { db -> viewModel.updateManifold { s, _ -> s.copy(outdoorDryBulbF = db) } },
+        onOpenSaveTicket = { modals.showSaveTicketDialog = true },
+        onOpenAiScan = {
+            if (state.tier == AppTier.PRO) modals.showAiSheet = true else modals.showPaywallSheet = true
+        },
+        onToggleRooftopHud = {
+            if (!viewModel.toggleRooftopHud()) {
+                scope.launch { snackbarHost.showSnackbar(context.getString(R.string.notif_permission_hint)) }
+            }
+        },
+    )
+}
+
+@Composable
+private fun TicketsTabRoute(
+    state: FrostGaugeUiState,
+    viewModel: FrostGaugeViewModel,
+    modals: ModalFlagHolder,
+    snackbarHost: SnackbarHostState,
+    scope: CoroutineScope,
+    onSelectTab: (ConsoleTab) -> Unit,
+    onImportJson: () -> Unit,
+) {
+    val context = LocalContext.current
+    TicketsScreen(
+        state = state,
+        onNavigateToManifold = { onSelectTab(ConsoleTab.MANIFOLD) },
+        onDeleteTicket = { viewModel.records.deleteTicket(it) },
+        onDeleteAsset = { viewModel.records.deleteAsset(it) },
+        onLoadAsset = {
+            viewModel.loadAssetIntoManifold(it)
+            onSelectTab(ConsoleTab.MANIFOLD)
+        },
+        onExportCsv = {
+            shareTextPayload(context, viewModel.records.exportCsv(), "text/csv")
+            scope.launch { snackbarHost.showSnackbar(context.getString(R.string.msg_export_ready)) }
+        },
+        onExportText = {
+            shareTextPayload(context, viewModel.records.exportPlainText(), "text/plain")
+            scope.launch { snackbarHost.showSnackbar(context.getString(R.string.msg_export_ready)) }
+        },
+        onExportPdf = {
+            scope.launch {
+                sharePdfFile(context, viewModel.records.generateLatestPdfReport())
+                snackbarHost.showSnackbar(context.getString(R.string.msg_export_ready))
+            }
+        },
+        onImportJson = onImportJson,
+        onOpenAddAsset = { modals.showAddAssetDialog = true },
+        onOpenPaywall = { modals.showPaywallSheet = true },
+    )
 }
 
 @Composable
@@ -325,7 +362,7 @@ private fun FrostGaugeModals(
     if (modals.showSaveTicketDialog) {
         SaveTicketDialog(
             onSave = { customer, unitTag, notes ->
-                viewModel.saveTicket(customer, unitTag, notes)
+                viewModel.records.saveTicket(customer, unitTag, notes)
                 scope.launch { snackbarHost.showSnackbar(context.getString(R.string.msg_ticket_saved)) }
             },
             onDismiss = { modals.showSaveTicketDialog = false },
@@ -335,7 +372,7 @@ private fun FrostGaugeModals(
         AddAssetDialog(
             defaultRefrigerantId = state.activeRefrigerant.id,
             onSave = { asset ->
-                viewModel.saveAsset(asset)
+                viewModel.records.saveAsset(asset)
                 scope.launch { snackbarHost.showSnackbar(context.getString(R.string.msg_asset_saved)) }
             },
             onDismiss = { modals.showAddAssetDialog = false },
@@ -355,8 +392,8 @@ private fun FrostGaugeModals(
     if (modals.showPaywallSheet) {
         PaywallSheet(
             billing = state.billing,
-            onSelectPlan = { productId -> activity?.let { viewModel.launchBilling(it, productId) } },
-            onRestore = { viewModel.restorePurchases() },
+            onSelectPlan = { productId -> activity?.let { viewModel.account.launchBilling(it, productId) } },
+            onRestore = { viewModel.account.restorePurchases() },
             onDismiss = { modals.showPaywallSheet = false },
         )
     }

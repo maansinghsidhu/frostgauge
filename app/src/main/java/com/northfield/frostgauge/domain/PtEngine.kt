@@ -88,50 +88,44 @@ object PtEngine {
 
     fun diagnose(
         spec: RefrigerantSpec,
-        suctionPsig: Double,
-        liquidPsig: Double,
-        suctionLineTempF: Double,
-        liquidLineTempF: Double,
-        meteringType: MeteringType,
-        targetSubcoolingF: Double,
-        indoorWetBulbF: Double,
-        outdoorDryBulbF: Double,
+        readings: ManifoldReadings,
         elevationFt: Int = 0,
     ): ChargeDiagnosis {
-        val suctionDewF = saturationTempF(spec.dewCurve, suctionPsig, elevationFt)
-        val suctionBubbleF = saturationTempF(spec.bubbleCurve, suctionPsig, elevationFt)
-        val liquidBubbleF = saturationTempF(spec.bubbleCurve, liquidPsig, elevationFt)
-        val liquidDewF = saturationTempF(spec.dewCurve, liquidPsig, elevationFt)
+        val suctionDewF = saturationTempF(spec.dewCurve, readings.suctionPsig, elevationFt)
+        val suctionBubbleF = saturationTempF(spec.bubbleCurve, readings.suctionPsig, elevationFt)
+        val liquidBubbleF = saturationTempF(spec.bubbleCurve, readings.liquidPsig, elevationFt)
+        val liquidDewF = saturationTempF(spec.dewCurve, readings.liquidPsig, elevationFt)
 
         // Superheat references Vapor Dew Point; Subcooling references Liquid Bubble Point
-        val superheatF = suctionLineTempF - suctionDewF
-        val subcoolingF = liquidBubbleF - liquidLineTempF
+        val superheatF = readings.suctionLineTempF - suctionDewF
+        val subcoolingF = liquidBubbleF - readings.liquidLineTempF
 
-        val rawFixedTarget = ((3.0 * indoorWetBulbF) - 80.0 - outdoorDryBulbF) / 2.0
+        val rawFixedTarget =
+            ((3.0 * readings.indoorWetBulbF) - 80.0 - readings.outdoorDryBulbF) / 2.0
         val targetSh =
-            if (meteringType == MeteringType.FIXED_ORIFICE) {
+            if (readings.meteringType == MeteringType.FIXED_ORIFICE) {
                 rawFixedTarget.coerceIn(5.0, 40.0)
             } else {
                 10.0
             }
 
         val verdict =
-            evaluateVerdict(
-                meteringType = meteringType,
+            ChargeVerdictEvaluator.evaluate(
+                meteringType = readings.meteringType,
                 superheatF = superheatF,
                 subcoolingF = subcoolingF,
                 targetSh = targetSh,
-                targetSc = targetSubcoolingF,
+                targetSc = readings.targetSubcoolingF,
                 rawFixedTarget = rawFixedTarget,
             )
 
         val healthScore =
-            computeHealthScore(
-                meteringType = meteringType,
+            ChargeVerdictEvaluator.computeHealthScore(
+                meteringType = readings.meteringType,
                 superheatF = superheatF,
                 subcoolingF = subcoolingF,
                 targetSh = targetSh,
-                targetSc = targetSubcoolingF,
+                targetSc = readings.targetSubcoolingF,
             )
 
         return ChargeDiagnosis(
@@ -139,7 +133,7 @@ object PtEngine {
             superheatF = superheatF,
             subcoolingF = subcoolingF,
             targetSuperheatF = targetSh,
-            targetSubcoolingF = targetSubcoolingF,
+            targetSubcoolingF = readings.targetSubcoolingF,
             suctionDewTempF = suctionDewF,
             suctionBubbleTempF = suctionBubbleF,
             liquidBubbleTempF = liquidBubbleF,
@@ -149,40 +143,54 @@ object PtEngine {
             healthScore = healthScore,
         )
     }
+}
 
-    private fun evaluateVerdict(
+private object ChargeVerdictEvaluator {
+    fun evaluate(
         meteringType: MeteringType,
         superheatF: Double,
         subcoolingF: Double,
         targetSh: Double,
         targetSc: Double,
         rawFixedTarget: Double,
-    ): ChargeVerdict {
-        if (meteringType == MeteringType.FIXED_ORIFICE && rawFixedTarget < 5.0) {
-            return ChargeVerdict.LOW_LOAD
+    ): ChargeVerdict =
+        when {
+            meteringType == MeteringType.FIXED_ORIFICE && rawFixedTarget < 5.0 -> ChargeVerdict.LOW_LOAD
+            meteringType == MeteringType.TXV -> evaluateTxv(superheatF, subcoolingF, targetSc)
+            else -> evaluateFixedOrifice(superheatF, subcoolingF, targetSh, targetSc)
         }
-        return if (meteringType == MeteringType.TXV) {
-            val scDelta = subcoolingF - targetSc
-            when {
-                abs(scDelta) <= 3.0 && superheatF in 6.0..18.0 -> ChargeVerdict.OPTIMAL
-                scDelta < -3.0 && superheatF > 15.0 -> ChargeVerdict.UNDERCHARGED
-                scDelta < -3.0 -> ChargeVerdict.UNDERCHARGED
-                scDelta > 3.5 && superheatF < 16.0 -> ChargeVerdict.OVERCHARGED
-                superheatF > 20.0 -> ChargeVerdict.RESTRICTION
-                else -> ChargeVerdict.OPTIMAL
-            }
-        } else {
-            val shDelta = superheatF - targetSh
-            when {
-                abs(shDelta) <= 4.0 -> ChargeVerdict.OPTIMAL
-                shDelta > 4.0 && subcoolingF >= targetSc - 1.5 -> ChargeVerdict.RESTRICTION
-                shDelta > 4.0 -> ChargeVerdict.UNDERCHARGED
-                else -> ChargeVerdict.OVERCHARGED
-            }
+
+    private fun evaluateTxv(
+        superheatF: Double,
+        subcoolingF: Double,
+        targetSc: Double,
+    ): ChargeVerdict {
+        val scDelta = subcoolingF - targetSc
+        return when {
+            abs(scDelta) <= 3.0 && superheatF in 6.0..18.0 -> ChargeVerdict.OPTIMAL
+            scDelta < -3.0 -> ChargeVerdict.UNDERCHARGED
+            scDelta > 3.5 && superheatF < 16.0 -> ChargeVerdict.OVERCHARGED
+            superheatF > 20.0 -> ChargeVerdict.RESTRICTION
+            else -> ChargeVerdict.OPTIMAL
         }
     }
 
-    private fun computeHealthScore(
+    private fun evaluateFixedOrifice(
+        superheatF: Double,
+        subcoolingF: Double,
+        targetSh: Double,
+        targetSc: Double,
+    ): ChargeVerdict {
+        val shDelta = superheatF - targetSh
+        return when {
+            abs(shDelta) <= 4.0 -> ChargeVerdict.OPTIMAL
+            shDelta > 4.0 && subcoolingF >= targetSc - 1.5 -> ChargeVerdict.RESTRICTION
+            shDelta > 4.0 -> ChargeVerdict.UNDERCHARGED
+            else -> ChargeVerdict.OVERCHARGED
+        }
+    }
+
+    fun computeHealthScore(
         meteringType: MeteringType,
         superheatF: Double,
         subcoolingF: Double,
