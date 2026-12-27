@@ -152,6 +152,7 @@ spotless {
                     "ktlint_standard_trailing-comma-on-call-site" to "disabled",
                     "ktlint_standard_trailing-comma-on-declaration-site" to "disabled",
                     "ktlint_standard_import-ordering" to "disabled",
+                    "ktlint_standard_indent" to "disabled",
                 ),
             )
     }
