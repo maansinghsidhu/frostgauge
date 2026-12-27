@@ -175,9 +175,9 @@ class BillingRepository(context: Context) : PurchasesUpdatedListener {
                     .build()
             }
         val params = QueryProductDetailsParams.newBuilder().setProductList(products).build()
-        client.queryProductDetailsAsync(params) { result ->
-            if (result.billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
-                val mapById = result.productDetailsList.associateBy { it.productId }
+        client.queryProductDetailsAsync(params) { billingResult, productDetailsResult ->
+            if (billingResult.responseCode == BillingClient.BillingResponseCode.OK) {
+                val mapById = productDetailsResult.productDetailsList.associateBy { it.productId }
                 _state.update { current ->
                     val updated =
                         current.offers.map { offer ->

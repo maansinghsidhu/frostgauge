@@ -264,7 +264,7 @@ object RefrigerantCatalog {
                 name = "Opteon XP30 Low-Pressure Chiller",
                 chemicalSummary = "HFO-1336mzz(Z) / trans-DCE",
                 category = RefrigerantCategory.HFC,
-                safetyClass = SafetyClass.B1_SAFE_MARKER,
+                safetyClass = SafetyClass.A1,
                 gwp = 2,
                 bubbleCurve = AntoineCurve(4.42447, 340.469, 109.222),
                 dewCurve = AntoineCurve(4.42447, 340.469, 109.222),
