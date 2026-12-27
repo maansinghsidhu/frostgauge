@@ -14,12 +14,12 @@ import androidx.datastore.preferences.preferencesDataStoreFile
 import com.northfield.frostgauge.domain.ManifoldReadings
 import com.northfield.frostgauge.domain.MeteringType
 import com.northfield.frostgauge.domain.UnitSystem
+import java.util.concurrent.ConcurrentHashMap
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.withContext
-import java.util.concurrent.ConcurrentHashMap
 
 private fun resolveDataStore(context: Context): DataStore<Preferences> {
     val appCtx = context.applicationContext

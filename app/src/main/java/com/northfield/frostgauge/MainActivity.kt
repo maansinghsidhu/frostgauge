@@ -74,9 +74,9 @@ import com.northfield.frostgauge.ui.screens.SettingsScreen
 import com.northfield.frostgauge.ui.screens.TicketsScreen
 import com.northfield.frostgauge.ui.theme.FrostGaugeTheme
 import com.northfield.frostgauge.ui.theme.tabular
+import java.io.File
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.launch
-import java.io.File
 
 private const val PRIVACY_URL =
     "https://maansinghsidhu.github.io/northfield-software-ltd/privacy-policy.html#frostgauge"

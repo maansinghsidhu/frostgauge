@@ -22,6 +22,7 @@ import com.northfield.frostgauge.domain.RefrigerantSpec
 import com.northfield.frostgauge.domain.UnitSystem
 import com.northfield.frostgauge.notifications.RooftopHudSnapshot
 import com.northfield.frostgauge.widget.FrostGaugeWidget
+import java.util.UUID
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -29,7 +30,6 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
-import java.util.UUID
 
 enum class ConsoleTab {
     MANIFOLD,

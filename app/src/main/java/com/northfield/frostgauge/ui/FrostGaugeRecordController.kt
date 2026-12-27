@@ -10,12 +10,12 @@ import com.northfield.frostgauge.domain.PdfInspectionReportGenerator
 import com.northfield.frostgauge.domain.PlainTextTicketFormatter
 import com.northfield.frostgauge.domain.RefrigerantCatalog
 import com.northfield.frostgauge.domain.TicketJsonSerializer
+import java.io.File
+import java.util.UUID
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import java.io.File
-import java.util.UUID
 
 class FrostGaugeRecordController(
     private val app: FrostGaugeApplication,
