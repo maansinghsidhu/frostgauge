@@ -111,12 +111,14 @@ object PtEngine {
 
         val verdict =
             ChargeVerdictEvaluator.evaluate(
-                meteringType = readings.meteringType,
-                superheatF = superheatF,
-                subcoolingF = subcoolingF,
-                targetSh = targetSh,
-                targetSc = readings.targetSubcoolingF,
-                rawFixedTarget = rawFixedTarget,
+                VerdictContext(
+                    meteringType = readings.meteringType,
+                    superheatF = superheatF,
+                    subcoolingF = subcoolingF,
+                    targetSh = targetSh,
+                    targetSc = readings.targetSubcoolingF,
+                    rawFixedTarget = rawFixedTarget,
+                ),
             )
 
         val healthScore =
@@ -145,19 +147,21 @@ object PtEngine {
     }
 }
 
+private data class VerdictContext(
+    val meteringType: MeteringType,
+    val superheatF: Double,
+    val subcoolingF: Double,
+    val targetSh: Double,
+    val targetSc: Double,
+    val rawFixedTarget: Double,
+)
+
 private object ChargeVerdictEvaluator {
-    fun evaluate(
-        meteringType: MeteringType,
-        superheatF: Double,
-        subcoolingF: Double,
-        targetSh: Double,
-        targetSc: Double,
-        rawFixedTarget: Double,
-    ): ChargeVerdict =
+    fun evaluate(ctx: VerdictContext): ChargeVerdict =
         when {
-            meteringType == MeteringType.FIXED_ORIFICE && rawFixedTarget < 5.0 -> ChargeVerdict.LOW_LOAD
-            meteringType == MeteringType.TXV -> evaluateTxv(superheatF, subcoolingF, targetSc)
-            else -> evaluateFixedOrifice(superheatF, subcoolingF, targetSh, targetSc)
+            ctx.meteringType == MeteringType.FIXED_ORIFICE && ctx.rawFixedTarget < 5.0 -> ChargeVerdict.LOW_LOAD
+            ctx.meteringType == MeteringType.TXV -> evaluateTxv(ctx.superheatF, ctx.subcoolingF, ctx.targetSc)
+            else -> evaluateFixedOrifice(ctx.superheatF, ctx.subcoolingF, ctx.targetSh, ctx.targetSc)
         }
 
     private fun evaluateTxv(

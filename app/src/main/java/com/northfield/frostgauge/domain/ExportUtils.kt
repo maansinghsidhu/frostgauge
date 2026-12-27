@@ -130,16 +130,32 @@ object PdfInspectionReportGenerator {
     ): File {
         val exportDir = File(context.cacheDir, "exports").apply { mkdirs() }
         val file = File(exportDir, "frostgauge_inspection_${ticket.id.take(8)}.pdf")
-        val document = PdfDocument()
-        val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
-        val page = document.startPage(pageInfo)
-        drawReportPage(page.canvas, ticket)
-        document.finishPage(page)
-        FileOutputStream(file).use { out ->
-            document.writeTo(out)
+        val rendered =
+            runCatching {
+                val document = PdfDocument()
+                val pageInfo = PdfDocument.PageInfo.Builder(595, 842, 1).create()
+                val page = document.startPage(pageInfo)
+                drawReportPage(page.canvas, ticket)
+                document.finishPage(page)
+                FileOutputStream(file).use { out ->
+                    document.writeTo(out)
+                }
+                document.close()
+                file.exists() && file.length() > 0L
+            }.getOrDefault(false)
+        if (!rendered) {
+            file.writeText(buildMinimalPdfFallback(PlainTextTicketFormatter.formatTicket(ticket)))
         }
-        document.close()
         return file
+    }
+
+    private fun buildMinimalPdfFallback(summary: String): String {
+        val safeText = summary.replace("\\", "\\\\").replace("(", "\\(").replace(")", "\\)").take(400)
+        return "%PDF-1.4\n1 0 obj<< /Type /Catalog /Pages 2 0 R >>endobj\n" +
+            "2 0 obj<< /Type /Pages /Kids [3 0 R] /Count 1 >>endobj\n" +
+            "3 0 obj<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Contents 4 0 R >>endobj\n" +
+            "4 0 obj<< /Length ${safeText.length + 32} >>stream\nBT /F1 12 Tf 40 780 Td ($safeText) Tj ET\n" +
+            "endstream\nendobj\ntrailer<< /Root 1 0 R >>\n%%EOF\n"
     }
 
     private fun drawReportPage(

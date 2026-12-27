@@ -117,7 +117,7 @@ class BillingRepository(context: Context) : PurchasesUpdatedListener {
         activity: Activity,
         productId: String,
     ): Boolean {
-        val client = billingClient
+        val readyClient = billingClient?.takeIf { it.isReady }
         val offer = _state.value.offers.firstOrNull { it.productId == productId }
         val details = offer?.productDetails
         val offerToken =
@@ -126,7 +126,7 @@ class BillingRepository(context: Context) : PurchasesUpdatedListener {
             } else {
                 ""
             }
-        if (client == null || !client.isReady || details == null || offerToken == null) {
+        if (readyClient == null || details == null || offerToken == null) {
             _state.update { it.copy(statusMessage = "Play Billing unavailable offline.") }
             return false
         }
@@ -138,7 +138,7 @@ class BillingRepository(context: Context) : PurchasesUpdatedListener {
             BillingFlowParams.newBuilder()
                 .setProductDetailsParamsList(listOf(paramsBuilder.build()))
                 .build()
-        return client.launchBillingFlow(activity, flowParams).responseCode == BillingClient.BillingResponseCode.OK
+        return readyClient.launchBillingFlow(activity, flowParams).responseCode == BillingClient.BillingResponseCode.OK
     }
 
     override fun onPurchasesUpdated(

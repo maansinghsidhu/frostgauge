@@ -3,6 +3,7 @@ package com.northfield.frostgauge
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.junit4.createAndroidComposeRule
 import androidx.compose.ui.test.onAllNodesWithTag
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
@@ -23,10 +24,10 @@ class FrostGaugeUiTest {
         composeRule.onNodeWithTag("btn_select_refrigerant").assertIsDisplayed()
         composeRule.onNodeWithTag("dial_suction").assertIsDisplayed()
         composeRule.onNodeWithTag("dial_liquid").assertIsDisplayed()
-        composeRule.onNodeWithTag("txt_charge_verdict").assertIsDisplayed()
+        composeRule.onNodeWithTag("txt_charge_verdict").performScrollTo().assertIsDisplayed()
 
-        composeRule.onNodeWithTag("btn_suction_plus").performClick()
-        composeRule.onNodeWithTag("txt_superheat_value").assertIsDisplayed()
+        composeRule.onNodeWithTag("btn_suction_plus").performScrollTo().performClick()
+        composeRule.onNodeWithTag("txt_superheat_value").performScrollTo().assertIsDisplayed()
     }
 
     @Test
@@ -59,8 +60,8 @@ class FrostGaugeUiTest {
         composeRule.onNodeWithTag("txt_tier_status").assertIsDisplayed()
         composeRule.onNodeWithTag("switch_test_pro_preview").performScrollTo().performClick()
         composeRule.waitUntil(timeoutMillis = 5_000) {
-            composeRule.onAllNodesWithTag("txt_tier_status").fetchSemanticsNodes().isNotEmpty()
+            composeRule.onAllNodesWithText("Pro Active").fetchSemanticsNodes().isNotEmpty()
         }
-        composeRule.onNodeWithText("Pro Active").assertIsDisplayed()
+        composeRule.onNodeWithText("Pro Active").performScrollTo().assertIsDisplayed()
     }
 }
