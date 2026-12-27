@@ -1,0 +1,1 @@
+Versión inicial v1.0.0: Consola de manómetro doble para recalentamiento y subenfriamiento, más de 32 refrigerantes offline (R-454B, R-32) con deslizamiento burbuja/rocío, widget Glance PT, HUD de azotea en notificación, exportación CSV/PDF y escáner IA Gemini opcional de placas.

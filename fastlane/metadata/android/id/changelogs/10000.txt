@@ -1,0 +1,1 @@
+Rilis awal v1.0.0: Konsol superheat/subcooling manifold ganda, 32+ refrigeran offline termasuk R-454B & R-32 dengan glide bubble/dew zeotropik, widget PT Glance, notifikasi HUD atap, ekspor CSV/PDF, dan pemindai pelat nama Gemini AI opsional.

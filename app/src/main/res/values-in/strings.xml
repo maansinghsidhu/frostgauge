@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FrostGauge</string>
+    <string name="app_tagline">Manifold Ganda Telemetri</string>
+
+    <!-- Navigation -->
+    <string name="nav_manifold">Manifold</string>
+    <string name="nav_pt_chart">Tabel PT</string>
+    <string name="nav_tickets">Tiket</string>
+    <string name="nav_settings">Pengaturan</string>
+
+    <!-- Shortcuts & Widget -->
+    <string name="shortcut_manifold_short">Manifold</string>
+    <string name="shortcut_manifold_long">Buka Konsol Manifold Ganda</string>
+    <string name="shortcut_pt_short">Tabel PT</string>
+    <string name="shortcut_pt_long">Tabel PT Refrigeran Offline</string>
+    <string name="shortcut_tickets_short">Tiket</string>
+    <string name="shortcut_tickets_long">Tiket Servis &amp; Aset</string>
+    <string name="widget_label">Dek Cepat PT FrostGauge</string>
+    <string name="widget_description">Penggeser cepat suhu-tekanan refrigeran yang disematkan</string>
+    <string name="widget_bubble">Bubble</string>
+    <string name="widget_dew">Dew</string>
+    <string name="widget_step_down">-5 PSI</string>
+    <string name="widget_step_up">+5 PSI</string>
+    <string name="widget_open_app">Buka Konsol</string>
+
+    <!-- Manifold Screen -->
+    <string name="manifold_suction_title">SUCTION (RENDAH)</string>
+    <string name="manifold_liquid_title">LIQUID (TINGGI)</string>
+    <string name="manifold_dew_sat">Dew Sat</string>
+    <string name="manifold_bubble_sat">Bubble Sat</string>
+    <string name="manifold_glide_band">Glide</string>
+    <string name="manifold_a2l_badge">A2L</string>
+    <string name="manifold_azeotrope_badge">Azeo</string>
+    <string name="manifold_superheat">Superheat</string>
+    <string name="manifold_subcooling">Subcooling</string>
+    <string name="manifold_target_sh">Target SH</string>
+    <string name="manifold_target_sc">Target SC</string>
+    <string name="manifold_suction_line_temp">Suhu Jalur Suction</string>
+    <string name="manifold_liquid_line_temp">Suhu Jalur Liquid</string>
+    <string name="manifold_metering_device">Perangkat Metering</string>
+    <string name="manifold_txv">TXV / EEV</string>
+    <string name="manifold_fixed_orifice">Orifis Tetap</string>
+    <string name="manifold_indoor_wb">Wet-Bulb Indoor</string>
+    <string name="manifold_outdoor_db">Dry-Bulb Outdoor</string>
+    <string name="manifold_target_sc_input">SC Desain</string>
+    <string name="manifold_verdict_header">Keputusan Kesehatan Muatan</string>
+    <string name="manifold_save_ticket">Catat Pembacaan</string>
+    <string name="manifold_pin_rooftop">Sematkan HUD Atap</string>
+    <string name="manifold_unpin_rooftop">Lepas Sematan HUD</string>
+    <string name="manifold_ai_scan">Pindai Pelat</string>
+    <string name="manifold_change_refrigerant">Pilih Refrigeran</string>
+    <string name="manifold_toggle_units">Ubah Unit</string>
+
+    <!-- Charge Verdicts -->
+    <string name="verdict_optimal">MUATAN OPTIMAL</string>
+    <string name="verdict_undercharged">KURANG MUATAN</string>
+    <string name="verdict_overcharged">KELEBIHAN MUATAN</string>
+    <string name="verdict_restriction">RESTRIKSI / ALIRAN UDARA RENDAH</string>
+    <string name="verdict_low_load">SUHU / BEBAN SEKITAR RENDAH</string>
+    <string name="verdict_optimal_detail">Superheat dan subcooling berada dalam toleransi desain untuk kondisi saat ini.</string>
+    <string name="verdict_undercharged_detail">Superheat tinggi dengan subcooling rendah mengindikasikan massa refrigeran rendah atau kebocoran uap.</string>
+    <string name="verdict_overcharged_detail">Subcooling meningkat dengan superheat tertekan mengindikasikan kelebihan muatan atau gas non-kondensasi.</string>
+    <string name="verdict_restriction_detail">Superheat tinggi disertai subcooling normal atau tinggi mengindikasikan restriksi metering atau aliran udara evaporator rendah.</string>
+    <string name="verdict_low_load_detail">Kondisi indoor/outdoor berada di luar amplop pengisian orifis tetap standar.</string>
+
+    <!-- PT Chart Screen -->
+    <string name="pt_search_hint">Cari 32 refrigeran (R-454B, R-32, R-410A…)</string>
+    <string name="pt_filter_all">Semua</string>
+    <string name="pt_filter_a2l">A2L</string>
+    <string name="pt_filter_hfc">HFC</string>
+    <string name="pt_filter_natural">Alami</string>
+    <string name="pt_filter_favorites">Disematkan</string>
+    <string name="pt_col_temp">Suhu</string>
+    <string name="pt_col_bubble">Bubble</string>
+    <string name="pt_col_dew">Dew</string>
+    <string name="pt_col_glide">Glide</string>
+    <string name="pt_load_into_manifold">Muat ke Manifold</string>
+    <string name="pt_pin_widget">Sematkan ke Widget</string>
+    <string name="pt_pinned_widget">Disematkan pada Widget</string>
+    <string name="pt_empty_favorites">Belum ada refrigeran yang disematkan. Beri bintang pada campuran apa pun untuk menyematkannya di sini dan ke widget Glance Anda.</string>
+    <string name="pt_reset_filter">Tampilkan Semua Campuran</string>
+    <string name="pt_elevation_note">Kompensasi ketinggian: %1$d kaki</string>
+
+    <!-- Tickets & Assets Screen -->
+    <string name="tickets_tab_logs">Log Servis</string>
+    <string name="tickets_tab_assets">Aset Peralatan</string>
+    <string name="tickets_empty_title">Tidak Ada Pembacaan Servis Dicatat</string>
+    <string name="tickets_empty_body">Sesuaikan tekanan manifold pada tab Konsol dan ketuk Catat Pembacaan untuk merekam sesi diagnostik pertama Anda.</string>
+    <string name="tickets_empty_cta">Ke Manifold</string>
+    <string name="assets_empty_title">Tidak Ada Unit Pelanggan Disimpan</string>
+    <string name="assets_empty_body">Tambahkan pelat nama RTU atau kondensor atau pindai dengan Gemini AI untuk melacak muatan pabrik dan subcooling desain.</string>
+    <string name="assets_add_cta">Tambah Aset Peralatan</string>
+    <string name="tickets_export_csv">Ekspor CSV</string>
+    <string name="tickets_export_text">Bagikan Teks</string>
+    <string name="tickets_export_pdf">Laporan PDF (Pro)</string>
+    <string name="tickets_import_json">Impor JSON</string>
+    <string name="tickets_delete_confirm_title">Hapus Tiket Servis?</string>
+    <string name="tickets_delete_confirm_body">Hapus tiket untuk %1$s? Catatan lokal ini tidak dapat dipulihkan.</string>
+    <string name="tickets_delete_action">Hapus</string>
+    <string name="tickets_cancel_action">Batal</string>
+    <string name="tickets_save_title">Catat Pembacaan Servis</string>
+    <string name="tickets_customer_label">Nama Pelanggan / Situs</string>
+    <string name="tickets_unit_label">Tag Unit (cth. RTU-2)</string>
+    <string name="tickets_notes_label">Catatan Lapangan</string>
+    <string name="tickets_save_confirm">Simpan Tiket</string>
+
+    <!-- AI Nameplate Scanner -->
+    <string name="ai_title">Penerjemah Pelat Nama &amp; Kerusakan AI</string>
+    <string name="ai_subtitle">Ambil atau pilih foto pelat rating kondensor atau tampilan kerusakan pengontrol menggunakan Gemini 2.5 Flash.</string>
+    <string name="ai_pick_photo">Pilih Foto Pelat Nama</string>
+    <string name="ai_demo_sample">Jalankan Pemindaian Sampel Kondensor</string>
+    <string name="ai_analyzing">Menginterpretasikan data pelat nama…</string>
+    <string name="ai_apply_to_manifold">Terapkan ke Manifold</string>
+    <string name="ai_pro_badge">PRO · GEMINI 2.5 FLASH</string>
+    <string name="ai_offline_preview_note">Mode Pratinjau Offline / CI: sampel lapangan deterministik ditampilkan saat AI cloud tidak tersedia.</string>
+
+    <!-- Pro & Paywall -->
+    <string name="pro_title">FrostGauge Pro</string>
+    <string name="pro_subtitle">Dibangun untuk teknisi servis pendingin komersial &amp; HVAC.</string>
+    <string name="pro_feature_ai">Parser foto pelat nama &amp; kode kerusakan Gemini AI</string>
+    <string name="pro_feature_pdf">Laporan inspeksi PDF siap pelanggan yang bermerek</string>
+    <string name="pro_feature_sync">Sinkronisasi cloud multi-teknisi di perangkat Android</string>
+    <string name="pro_feature_assets">Buku catatan peralatan rak &amp; RTU tanpa batas</string>
+    <string name="pro_plan_yearly">Pro Tahunan — $34.99/thn</string>
+    <string name="pro_plan_yearly_badge">NILAI TERBAIK</string>
+    <string name="pro_plan_monthly">Pro Bulanan — $4.99/bln</string>
+    <string name="pro_plan_lifetime">Buka Kunci Seumur Hidup — $59.99</string>
+    <string name="pro_restore_purchases">Pulihkan Pembelian</string>
+    <string name="pro_active_status">Pro Aktif</string>
+    <string name="pro_free_status">Tingkat Offline Gratis</string>
+    <string name="pro_billing_pending">Pembelian menunggu konfirmasi Google Play.</string>
+    <string name="pro_billing_unavailable">Penagihan Play tidak tersedia offline. Coba lagi saat terhubung ke Google Play.</string>
+
+    <!-- Settings & Cloud Sync -->
+    <string name="settings_units_header">Pengukuran &amp; Ketinggian</string>
+    <string name="settings_unit_imperial">Imperial (°F / PSIG)</string>
+    <string name="settings_unit_metric">Metrik (°C / bar)</string>
+    <string name="settings_elevation_label">Ketinggian Situs (kaki)</string>
+    <string name="settings_appearance_header">Tampilan Instrumen</string>
+    <string name="settings_dynamic_color">Warna Dinamis Material You</string>
+    <string name="settings_dynamic_color_desc">Gunakan palet wallpaper alih-alih aksen Cryogenic khas</string>
+    <string name="settings_cloud_header">Cadangan Cloud Opsional (Pro)</string>
+    <string name="settings_sign_in_google">Masuk dengan Google</string>
+    <string name="settings_sign_out">Keluar</string>
+    <string name="settings_sync_now">Sinkronkan Tiket &amp; Aset Sekarang</string>
+    <string name="settings_sync_offline_note" formatted="false">Manifold inti &amp; alat PT bekerja 100% offline. Masuk cloud sepenuhnya opsional.</string>
+    <string name="settings_test_pro_preview">Debug / Uji Pratinjau Pro</string>
+    <string name="settings_test_pro_preview_desc">Buka kunci alur kerja Pro secara lokal untuk verifikasi QA offline</string>
+    <string name="settings_privacy_policy">Kebijakan Privasi</string>
+    <string name="settings_version_label">Versi %1$s</string>
+
+    <!-- Ongoing Rooftop Notification -->
+    <string name="notif_channel_name">Telemetri Manifold Atap</string>
+    <string name="notif_channel_desc">HUD target superheat dan subcooling langsung berkelanjutan saat bekerja di atap</string>
+    <string name="notif_title">%1$s · %2$s</string>
+    <string name="notif_body">Rendah %1$s | Tinggi %2$s | SH %3$s | SC %4$s</string>
+    <string name="notif_permission_hint">Aktifkan notifikasi di pengaturan sistem untuk menyematkan HUD atap.</string>
+
+    <!-- Feedback & Errors -->
+    <string name="msg_ticket_saved">Pembacaan servis disimpan ke Tiket.</string>
+    <string name="msg_asset_saved">Aset peralatan disimpan.</string>
+    <string name="msg_export_ready">Laporan siap dibagikan.</string>
+    <string name="msg_import_success">Berhasil mengimpor %1$d tiket servis.</string>
+    <string name="msg_import_error">Tidak dapat mengimpor file. Pastikan JSON FrostGauge valid dalam batas ukuran.</string>
+    <string name="msg_sync_complete">Sinkronisasi cloud selesai (%1$d catatan).</string>
+    <string name="msg_sync_requires_signin">Masuk dengan Google terlebih dahulu untuk menyinkronkan catatan cloud.</string>
+    <string name="action_close">Tutup</string>
+    <string name="action_save">Simpan</string>
+    <string name="action_upgrade_pro">Tingkatkan ke Pro</string>
+</resources>

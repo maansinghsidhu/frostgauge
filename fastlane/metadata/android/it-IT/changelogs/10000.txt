@@ -1,0 +1,1 @@
+Primo rilascio v1.0.0: console doppio manometro surriscaldamento/sottoraffreddamento, 32+ refrigeranti offline inclusi R-454B e R-32 con glide bolla/rugiada, widget PT Glance, HUD notifiche tetto, esportazioni CSV/PDF e scanner IA targhette Gemini opzionale.

@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut
+        android:shortcutId="open_manifold"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_gauge"
+        android:shortcutShortLabel="@string/shortcut_manifold_short"
+        android:shortcutLongLabel="@string/shortcut_manifold_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.northfield.frostgauge"
+            android:targetClass="com.northfield.frostgauge.MainActivity">
+            <extra android:name="route" android:value="manifold" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="open_pt_chart"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_pt"
+        android:shortcutShortLabel="@string/shortcut_pt_short"
+        android:shortcutLongLabel="@string/shortcut_pt_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.northfield.frostgauge"
+            android:targetClass="com.northfield.frostgauge.MainActivity">
+            <extra android:name="route" android:value="pt_chart" />
+        </intent>
+    </shortcut>
+    <shortcut
+        android:shortcutId="open_tickets"
+        android:enabled="true"
+        android:icon="@drawable/ic_shortcut_ticket"
+        android:shortcutShortLabel="@string/shortcut_tickets_short"
+        android:shortcutLongLabel="@string/shortcut_tickets_long">
+        <intent
+            android:action="android.intent.action.VIEW"
+            android:targetPackage="com.northfield.frostgauge"
+            android:targetClass="com.northfield.frostgauge.MainActivity">
+            <extra android:name="route" android:value="tickets" />
+        </intent>
+    </shortcut>
+</shortcuts>

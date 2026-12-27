@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FrostGauge</string>
+    <string name="app_tagline">قياسات المانيفولد المزدوج</string>
+
+    <!-- Navigation -->
+    <string name="nav_manifold">المانيفولد</string>
+    <string name="nav_pt_chart">جدول PT</string>
+    <string name="nav_tickets">السجلات</string>
+    <string name="nav_settings">الإعدادات</string>
+
+    <!-- Shortcuts & Widget -->
+    <string name="shortcut_manifold_short">المانيفولد</string>
+    <string name="shortcut_manifold_long">فتح وحدة التحكم للمانيفولد المزدوج</string>
+    <string name="shortcut_pt_short">جدول PT</string>
+    <string name="shortcut_pt_long">جدول ضغط-حرارة وسيط التبريد دون اتصال</string>
+    <string name="shortcut_tickets_short">السجلات</string>
+    <string name="shortcut_tickets_long">سجلات الخدمة والأصول</string>
+    <string name="widget_label">منصة FrostGauge PT السريعة</string>
+    <string name="widget_description">شريط التمرير السريع لضغط ودرجة حرارة وسيط التبريد المثبت</string>
+    <string name="widget_bubble">فقاعة (Bubble)</string>
+    <string name="widget_dew">ندى (Dew)</string>
+    <string name="widget_step_down">-5 PSI</string>
+    <string name="widget_step_up">+5 PSI</string>
+    <string name="widget_open_app">فتح وحدة التحكم</string>
+
+    <!-- Manifold Screen -->
+    <string name="manifold_suction_title">السحب (منخفض)</string>
+    <string name="manifold_liquid_title">السائل (مرتفع)</string>
+    <string name="manifold_dew_sat">إشباع الندى</string>
+    <string name="manifold_bubble_sat">إشباع الفقاعة</string>
+    <string name="manifold_glide_band">الانزلاق (Glide)</string>
+    <string name="manifold_a2l_badge">A2L</string>
+    <string name="manifold_azeotrope_badge">أزيوتروبي</string>
+    <string name="manifold_superheat">الفرط الحراري (SH)</string>
+    <string name="manifold_subcooling">التبريد الفرعي (SC)</string>
+    <string name="manifold_target_sh">الفرط المستهدف</string>
+    <string name="manifold_target_sc">التبريد المستهدف</string>
+    <string name="manifold_suction_line_temp">درجة حرارة خط السحب</string>
+    <string name="manifold_liquid_line_temp">درجة حرارة خط السائل</string>
+    <string name="manifold_metering_device">جهاز الإباضة/الخنق</string>
+    <string name="manifold_txv">صمام التمدد (TXV / EEV)</string>
+    <string name="manifold_fixed_orifice">فتحة ثابتة (Fixed Orifice)</string>
+    <string name="manifold_indoor_wb">المصباح الرطب الداخلي</string>
+    <string name="manifold_outdoor_db">المصباح الجاف الخارجي</string>
+    <string name="manifold_target_sc_input">التبريد الفرعي التصميمي</string>
+    <string name="manifold_verdict_header">تقييم صحة الشحنة</string>
+    <string name="manifold_save_ticket">تسجيل القراءة</string>
+    <string name="manifold_pin_rooftop">تثبيت لوحة السطح</string>
+    <string name="manifold_unpin_rooftop">إلغاء تثبيت اللوحة</string>
+    <string name="manifold_ai_scan">مسح اللوحة</string>
+    <string name="manifold_change_refrigerant">اختيار وسيط التبريد</string>
+    <string name="manifold_toggle_units">تبديل الوحدات</string>
+
+    <!-- Charge Verdicts -->
+    <string name="verdict_optimal">شحنة مثالية</string>
+    <string name="verdict_undercharged">شحنة ناقصة</string>
+    <string name="verdict_overcharged">شحنة زائدة</string>
+    <string name="verdict_restriction">انسداد / تدفق هواء منخفض</string>
+    <string name="verdict_low_load">درجة حرارة/حمل محيط منخفض</string>
+    <string name="verdict_optimal_detail">الفرط الحراري والتبريد الفرعي ضمن حدود التفاوت التصميمي للظروف الحالية.</string>
+    <string name="verdict_undercharged_detail">الفرط الحراري المرتفع مع التبريد الفرعي المنخفض يشير إلى نقص كتلة وسيط التبريد أو تسرب بخار.</string>
+    <string name="verdict_overcharged_detail">التبريد الفرعي المرتفع مع انخفاض الفرط الحراري يشير إلى زيادة الشحنة أو وجود غازات غير قابلة للتكاثف.</string>
+    <string name="verdict_restriction_detail">الفرط الحراري المرتفع مع تبريد فرعي طبيعي أو مرتفع يشير إلى انسداد جهاز التمدد أو انخفاض تدفق هواء المبخر.</string>
+    <string name="verdict_low_load_detail">الظروف الداخلية والخارجية تقع خارج نطاق الشحن القياسي للفتحة الثابتة.</string>
+
+    <!-- PT Chart Screen -->
+    <string name="pt_search_hint">بحث في 32 وسيط تبريد (R-454B, R-32, R-410A…)</string>
+    <string name="pt_filter_all">الكل</string>
+    <string name="pt_filter_a2l">A2L</string>
+    <string name="pt_filter_hfc">HFC</string>
+    <string name="pt_filter_natural">طبيعي</string>
+    <string name="pt_filter_favorites">المثبتة</string>
+    <string name="pt_col_temp">الحرارة</string>
+    <string name="pt_col_bubble">فقاعة</string>
+    <string name="pt_col_dew">ندى</string>
+    <string name="pt_col_glide">انزلاق</string>
+    <string name="pt_load_into_manifold">تحميل في المانيفولد</string>
+    <string name="pt_pin_widget">تثبيت ويدجت</string>
+    <string name="pt_pinned_widget">مثبت على الودجت</string>
+    <string name="pt_empty_favorites">لا توجد وسائط تبريد مثبتة بعد. اضغط على النجمة لأي خليط لتثبيته هنا وعلى ويدجت Glance.</string>
+    <string name="pt_reset_filter">إظهار كل المخاليط</string>
+    <string name="pt_elevation_note">تعويض الارتفاع: %1$d قدم</string>
+
+    <!-- Tickets & Assets Screen -->
+    <string name="tickets_tab_logs">سجلات الخدمة</string>
+    <string name="tickets_tab_assets">أصول المعدات</string>
+    <string name="tickets_empty_title">لا توجد قراءات خدمة مسجلة</string>
+    <string name="tickets_empty_body">اضبط ضغوط المانيفولد في تبويب وحدة التحكم وانقر على تسجيل القراءة لتسجيل جلستك التشخيصية الأولى.</string>
+    <string name="tickets_empty_cta">الانتقال إلى المانيفولد</string>
+    <string name="assets_empty_title">لا توجد وحدات عملاء محفوظة</string>
+    <string name="assets_empty_body">أضف لوحة اسم وحدة التكييف المركزي أو المكثف أو امسحها بـ Gemini AI لتتبع شحنة المصنع والتبريد الفرعي التصميمي.</string>
+    <string name="assets_add_cta">إضافة أصل معدات</string>
+    <string name="tickets_export_csv">تصدير CSV</string>
+    <string name="tickets_export_text">مشاركة النص</string>
+    <string name="tickets_export_pdf">تقرير PDF (Pro)</string>
+    <string name="tickets_import_json">استيراد JSON</string>
+    <string name="tickets_delete_confirm_title">حذف تذكرة الخدمة؟</string>
+    <string name="tickets_delete_confirm_body">هل تريد حذف تذكرة %1$s؟ لا يمكن استعادة هذا السجل المحلي.</string>
+    <string name="tickets_delete_action">حذف</string>
+    <string name="tickets_cancel_action">إلغاء</string>
+    <string name="tickets_save_title">تسجيل قراءة الخدمة</string>
+    <string name="tickets_customer_label">اسم العميل / الموقع</string>
+    <string name="tickets_unit_label">معرف الوحدة (مثال: RTU-2)</string>
+    <string name="tickets_notes_label">ملاحظات الميدان</string>
+    <string name="tickets_save_confirm">حفظ التذكرة</string>
+
+    <!-- AI Nameplate Scanner -->
+    <string name="ai_title">مفسر لوحة البيانات والأعطال بالذكاء الاصطناعي</string>
+    <string name="ai_subtitle">التقط أو اختر صورة لوحة تصنيف المكثف أو شاشة أعطال وحدة التحكم باستخدام Gemini 2.5 Flash.</string>
+    <string name="ai_pick_photo">اختيار صورة لوحة البيانات</string>
+    <string name="ai_demo_sample">تشغيل مسح نموذج المكثف</string>
+    <string name="ai_analyzing">جاري تفسير بيانات لوحة البيانات…</string>
+    <string name="ai_apply_to_manifold">تطبيق على المانيفولد</string>
+    <string name="ai_pro_badge">PRO · GEMINI 2.5 FLASH</string>
+    <string name="ai_offline_preview_note">وضع معاينة عدم الاتصال / CI: يتم عرض عينة ميدانية حتمية عند تعذر الوصول لذكاء سحابي.</string>
+
+    <!-- Pro & Paywall -->
+    <string name="pro_title">FrostGauge Pro</string>
+    <string name="pro_subtitle">مصمم لفنيي التبريد التجاري وتكييف الهواء.</string>
+    <string name="pro_feature_ai">محلل صور لوحة البيانات وأكواد الأعطال بـ Gemini AI</string>
+    <string name="pro_feature_pdf">تقارير فحص PDF احترافية جاهزة للعملاء</string>
+    <string name="pro_feature_sync">مزامنة سحابية متعددة الفنيين عبر أجهزة Android</string>
+    <string name="pro_feature_assets">سجل معدات الرفوف ووحدات التكييف بلا حدود</string>
+    <string name="pro_plan_yearly">اشتراك Pro سنوي — $34.99/سنة</string>
+    <string name="pro_plan_yearly_badge">أفضل قيمة</string>
+    <string name="pro_plan_monthly">اشتراك Pro شهري — $4.99/شهر</string>
+    <string name="pro_plan_lifetime">فتح دائم — $59.99</string>
+    <string name="pro_restore_purchases">استعادة المشتريات</string>
+    <string name="pro_active_status">Pro مُفعل</string>
+    <string name="pro_free_status">النسخة المجانية بدون إنترنت</string>
+    <string name="pro_billing_pending">عملية الشراء في انتظار تأكيد Google Play.</string>
+    <string name="pro_billing_unavailable">نظام الفوترة غير متوفر بدون إنترنت. حاول مجددًا عند الاتصال بـ Google Play.</string>
+
+    <!-- Settings & Cloud Sync -->
+    <string name="settings_units_header">الوحدات والارتفاع</string>
+    <string name="settings_unit_imperial">إمبراطوري (°F / PSIG)</string>
+    <string name="settings_unit_metric">متري (°C / bar)</string>
+    <string name="settings_elevation_label">ارتفاع الموقع (قدم)</string>
+    <string name="settings_appearance_header">مظهر الأداة</string>
+    <string name="settings_dynamic_color">الألوان الديناميكية Material You</string>
+    <string name="settings_dynamic_color_desc">استخدام لوحة ألوان الخلفية بدلاً من درجات التبريد المميزة</string>
+    <string name="settings_cloud_header">نسخ احتياطي سحابي اختياري (Pro)</string>
+    <string name="settings_sign_in_google">تسجيل الدخول باستخدام Google</string>
+    <string name="settings_sign_out">تسجيل الخروج</string>
+    <string name="settings_sync_now">مزامنة السجلات والأصول الآن</string>
+    <string name="settings_sync_offline_note" formatted="false">أدوات المانيفولد وجدول PT تعمل 100% بدون إنترنت. تسجيل الدخول السحابي اختيار تمامًا.</string>
+    <string name="settings_test_pro_preview">تصحيح / اختبار معاينة Pro</string>
+    <string name="settings_test_pro_preview_desc">فتح ميزات Pro محليًا للتحقق من الجودة بدون إنترنت</string>
+    <string name="settings_privacy_policy">سياسة الخصوصية</string>
+    <string name="settings_version_label">الإصدار %1$s</string>
+
+    <!-- Ongoing Rooftop Notification -->
+    <string name="notif_channel_name">تليد ماني فولدو السطح</string>
+    <string name="notif_channel_desc">لوحة إشعار مستمرة للفرط الحراري والتبريد الفرعي أثناء العمل على الأسطح</string>
+    <string name="notif_title">%1$s · %2$s</string>
+    <string name="notif_body">منخفض %1$s | مرتفع %2$s | SH %3$s | SC %4$s</string>
+    <string name="notif_permission_hint">تمكين الإشعارات في إعدادات النظام لتثبيت لوحة السطح.</string>
+
+    <!-- Feedback & Errors -->
+    <string name="msg_ticket_saved">تم حفظ قراءة الخدمة في السجلات.</string>
+    <string name="msg_asset_saved">تم حفظ أصل المعدة.</string>
+    <string name="msg_export_ready">التقرير جاهز للمشاركة.</string>
+    <string name="msg_import_success">تم استيراد %1$d تذكرة خدمة.</string>
+    <string name="msg_import_error">تعذر استيراد الملف. تأكد من صحة ملف JSON الخاص بـ FrostGauge وضمن حدود الحجم.</string>
+    <string name="msg_sync_complete">اكتملت المزامنة السحابية (%1$d سجل).</string>
+    <string name="msg_sync_requires_signin">سجل الدخول بـ Google أولاً لمزامنة السجلات السحابية.</string>
+    <string name="action_close">إغلاق</string>
+    <string name="action_save">حفظ</string>
+    <string name="action_upgrade_pro">الترقية إلى Pro</string>
+</resources>

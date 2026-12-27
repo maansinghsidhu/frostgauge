@@ -1,0 +1,1 @@
+Version initiale v1.0.0 : console manifold double surchauffe/sous-refroidissement, plus de 32 fluides hors ligne (dont R-454B et R-32) avec glissement bulle/rosée, widget PT Glance, HUD toiture en notification, exports CSV/PDF et lecteur IA Gemini de plaques signalétiques en option.

@@ -1,0 +1,16 @@
+FrostGauge es una consola de telemetría de manómetro doble de precisión y tabla PT de refrigerantes sin conexión, diseñada para técnicos de climatización y refrigeración (HVAC/R).
+
+Comprueba el recalentamiento, el subenfriamiento y el deslizamiento de temperatura en mezclas zeotrópicas directamente en la cubierta: cero anuncios, sin registro obligatorio e inicio instantáneo sin conexión.
+
+FUNCIONES PRINCIPALES
+• Más de 32 refrigerantes offline: Incluye mezclas A2L (R-454B, R-32, R-454A, R-454C, R-455A, R-1234yf, R-1234ze), HFC (R-410A, R-404A, R-407C, R-134a, R-448A, R-449A), sustitutos del R-22, R-290, R-744 y R-717.
+• Separación exacta de burbuja y rocío: El recalentamiento toma automáticamente la saturación de vapor (rocío) y el subenfriamiento la de líquido (burbuja) para diagnosticar mezclas zeotrópicas con precisión.
+• Manómetro doble interactivo: Ajusta las presiones de aspiración y líquido con arcos en vivo de estado de carga (Óptima, Falta de carga, Sobrecarga, Restricción).
+• Calculador objetivo TXV y orificio fijo: Calcula el recalentamiento objetivo según bulbo húmedo interior y bulbo seco exterior o fija el subenfriamiento TXV, con compensación de altitud hasta 14.000 ft.
+• HUD de azotea y widget Glance: Fija tu tabla PT favorita a la pantalla de inicio o mantén las lecturas activas en el panel de notificaciones.
+• Partes de servicio y exportación: Guarda lecturas por cliente en local y comparte texto plano o hojas CSV seguras en un toque.
+
+FUNCIONES PRO (OPCIONALES)
+• Intérprete IA Gemini de placas y fallos: Fotografía o selecciona la placa de características de una condensadora para rellenar refrigerante, carga de fábrica y subenfriamiento objetivo.
+• Informes PDF con marca: Genera partes de inspección frigorífica en PDF listos para el cliente.
+• Sincronización multidispositivo en la nube: Copia opcional con cuenta de Google entre móviles y tabletas de servicio.

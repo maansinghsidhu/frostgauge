@@ -1,0 +1,16 @@
+FrostGauge adalah konsol telemetri manifold ganda presisi dan tabel PT refrigeran offline yang dibangun untuk teknisi servis HVAC/R.
+
+Verifikasi superheat, subcooling, dan glide suhu zeotropik langsung di atap—tanpa iklan, tanpa paksaan masuk, dan startup offline instan.
+
+FITUR UTAMA
+• 32+ Refrigeran Offline: Termasuk campuran A2L (R-454B, R-32, R-454A, R-454C, R-455A, R-1234yf, R-1234ze), HFC (R-410A, R-404A, R-407C, R-134a, R-448A, R-449A), retrofit R-22, R-290, R-744, dan R-717.
+• Pemisahan Titik Bubble & Dew Tepat: Superheat secara otomatis merujuk ke saturasi dew uap sementara subcooling merujuk ke saturasi bubble cairan untuk diagnosis campuran zeotropik yang akurat.
+• Kanvas Manifold Ganda Interaktif: Gosok tekanan suction dan liquid dengan busur keputusan kesehatan muatan langsung (Optimal, Kurang Muatan, Kelebihan Muatan, Restriksi).
+• Pemecah Target TXV & Orifis Tetap: Hitung target superheat dari wet-bulb indoor dan dry-bulb outdoor atau kunci subcooling TXV target, dengan kompensasi ketinggian hingga 14.000 kaki.
+• HUD Atap & Widget Glance: Sematkan penggeser PT refrigeran favorit Anda ke layar beranda atau simpan pembacaan langsung yang disematkan di bayangan notifikasi Anda.
+• Tiket Servis & Ekspor Pengiriman: Catat pembacaan pelanggan secara lokal dan ekspor teks biasa atau lembar CSV aman rumus dalam satu ketukan.
+
+FITUR PRO (OPSIONAL)
+• Penerjemah Pelat Nama & Kerusakan Gemini AI: Ambil atau pilih pelat rating kondensor untuk mengisi otomatis refrigeran, muatan pabrik, dan target subcooling.
+• Laporan Inspeksi PDF Bermerk: Hasilkan PDF diagnostik pendingin siap pelanggan.
+• Sinkronisasi Cloud Multi-Perangkat: Cadangan masuk Google opsional di seluruh tablet dan ponsel servis.

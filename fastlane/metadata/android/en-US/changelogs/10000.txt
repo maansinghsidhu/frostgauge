@@ -1,0 +1,1 @@
+Initial v1.0.0 release: Dual-manifold superheat/subcooling console, 32+ offline refrigerants including R-454B & R-32 with zeotropic bubble/dew glide, Glance PT widget, rooftop HUD notification, CSV/PDF exports, and optional Gemini AI nameplate scanner.

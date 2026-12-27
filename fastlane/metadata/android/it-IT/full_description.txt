@@ -1,0 +1,16 @@
+FrostGauge è una console di telemetria a doppio manometro di precisione e tabella PT dei refrigeranti offline creata per i tecnici di manutenzione HVAC/R.
+
+Verifica surriscaldamento, sottoraffreddamento e glide termico zeotropico direttamente sul tetto: zero pubblicità, zero accessi obbligatori e avvio offline istantaneo.
+
+CARATTERISTICHE PRINCIPALI
+• Oltre 32 refrigeranti offline: include miscele A2L (R-454B, R-32, R-454A, R-454C, R-455A, R-1234yf, R-1234ze), HFC (R-410A, R-404A, R-407C, R-134a, R-448A, R-449A), retrofit R-22, R-290, R-744 e R-717.
+• Esatta separazione punto di rugiada e bolla: il surriscaldamento fa riferimento alla saturazione vapore, il sottoraffreddamento alla saturazione liquido per diagnosi precise.
+• Canvas interattivo a doppio manometro: regola pressioni di aspirazione e liquido con archi di verifica dello stato di carica (Ottimale, Insufficiente, Eccessivo, Ostruzione).
+• Solutore target TXV e orifizio fisso: calcola il surriscaldamento target da bulbo umido interno e secco esterno o fissa il sottoraffreddamento TXV, con compensazione altimetrica fino a 14.000 ft.
+• HUD Tetto & Widget Glance: fissa il cursore PT del refrigerante preferito sulla schermata iniziale o tieni una lettura live nella tendina delle notifiche.
+• Interventi di servizio & Esportazioni: registra letture locali ed esporta testo o CSV compatibili in un tocco.
+
+FUNZIONI PRO (FACOLTATIVE)
+• Interprete IA Targhetta & Guasti Gemini: fotografa o seleziona una targhetta condensatore per inserire automaticamente refrigerante, carica e sottoraffreddamento target.
+• Report di ispezione PDF professionali: genera PDF diagnostici pronti per i clienti.
+• Sincronizzazione cloud multi-dispositivo: backup opzionale con accesso Google tra tablet e telefoni.

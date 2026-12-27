@@ -1,0 +1,16 @@
+FrostGauge est une console de télémétrie manifold double de précision et une table PT des fluides frigorigènes hors ligne conçue pour les frigoristes et techniciens CVC.
+
+Contrôlez la surchauffe, le sous-refroidissement et le glissement de température des mélanges zéotropes directement en toiture — zéro publicité, aucune inscription obligatoire et démarrage instantané hors ligne.
+
+FONCTIONNALITÉS PRINCIPALES
+• Plus de 32 fluides hors ligne : Inclut les mélanges A2L (R-454B, R-32, R-454A, R-454C, R-455A, R-1234yf, R-1234ze), HFC (R-410A, R-404A, R-407C, R-134a, R-448A, R-449A), substituts du R-22, R-290, R-744 et R-717.
+• Séparation exacte point de bulle / rosée : La surchauffe utilise automatiquement la saturation vapeur (rosée) et le sous-refroidissement la saturation liquide (bulle) pour des diagnostics fiables sur les fluides zéotropes.
+• Manifold double interactif : Ajustez les pressions d'aspiration et liquide avec jauges de verdict en direct (Optimale, Sous-charge, Surcharge, Restriction).
+• Calculateur cible TXV & orifice fixe : Calculez la surchauffe cible à partir du thermomètre humide intérieur et sec extérieur ou verrouillez le sous-refroidissement TXV, avec compensation d'altitude jusqu'à 14 000 ft.
+• HUD toiture & widget Glance : Épinglez votre table PT favorite sur l'écran d'accueil ou gardez vos valeurs affichées dans le volet de notifications.
+• Fiches d'intervention & exports : Enregistrez les relevés localement et exportez en texte ou CSV sécurisé en un geste.
+
+FONCTIONNALITÉS PRO (OPTIONNELLES)
+• Lecteur IA Gemini de plaques & défauts : Photographiez ou sélectionnez une plaque signalétique de groupe pour préremplir fluide, charge d'usine et sous-refroidissement cible.
+• Rapports d'inspection PDF personnalisés : Générez des rapports frigorifiques PDF prêts à remettre au client.
+• Synchronisation cloud multi-appareils : Sauvegarde optionnelle via Google entre tablettes et téléphones d'intervention.

@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FrostGauge</string>
+    <string name="app_tagline">デュアルマニホールド・テレメトリー</string>
+
+    <!-- Navigation -->
+    <string name="nav_manifold">マニホールド</string>
+    <string name="nav_pt_chart">PTチャート</string>
+    <string name="nav_tickets">点検記録</string>
+    <string name="nav_settings">設定</string>
+
+    <!-- Shortcuts & Widget -->
+    <string name="shortcut_manifold_short">マニホールド</string>
+    <string name="shortcut_manifold_long">デュアルマニホールドコンソールを開く</string>
+    <string name="shortcut_pt_short">PTチャート</string>
+    <string name="shortcut_pt_long">オフライン冷媒PTチャート</string>
+    <string name="shortcut_tickets_short">点検記録</string>
+    <string name="shortcut_tickets_long">サービスチケットと機器資産</string>
+    <string name="widget_label">FrostGauge PTクイックデッキ</string>
+    <string name="widget_description">固定された冷媒圧力・温度クイックすライダー</string>
+    <string name="widget_bubble">泡点</string>
+    <string name="widget_dew">露点</string>
+    <string name="widget_step_down">-5 PSI</string>
+    <string name="widget_step_up">+5 PSI</string>
+    <string name="widget_open_app">コンソールを開く</string>
+
+    <!-- Manifold Screen -->
+    <string name="manifold_suction_title">低圧側 (吸入)</string>
+    <string name="manifold_liquid_title">高圧側 (液管)</string>
+    <string name="manifold_dew_sat">露点飽和</string>
+    <string name="manifold_bubble_sat">泡点飽和</string>
+    <string name="manifold_glide_band">グライド</string>
+    <string name="manifold_a2l_badge">A2L</string>
+    <string name="manifold_azeotrope_badge">共沸</string>
+    <string name="manifold_superheat">過熱度 (SH)</string>
+    <string name="manifold_subcooling">過冷却度 (SC)</string>
+    <string name="manifold_target_sh">目標過熱度</string>
+    <string name="manifold_target_sc">目標過冷却度</string>
+    <string name="manifold_suction_line_temp">吸入配管温度</string>
+    <string name="manifold_liquid_line_temp">液管配管温度</string>
+    <string name="manifold_metering_device">膨張機構</string>
+    <string name="manifold_txv">TXV / EEV</string>
+    <string name="manifold_fixed_orifice">固定オリフィス</string>
+    <string name="manifold_indoor_wb">室内湿球温度</string>
+    <string name="manifold_outdoor_db">室外乾球温度</string>
+    <string name="manifold_target_sc_input">設計過冷却度</string>
+    <string name="manifold_verdict_header">チャージ状態診断</string>
+    <string name="manifold_save_ticket">読み取りを記録</string>
+    <string name="manifold_pin_rooftop">屋上HUDをピン留め</string>
+    <string name="manifold_unpin_rooftop">HUDのピン留め解除</string>
+    <string name="manifold_ai_scan">銘板スキャン</string>
+    <string name="manifold_change_refrigerant">冷媒を選択</string>
+    <string name="manifold_toggle_units">単位切替</string>
+
+    <!-- Charge Verdicts -->
+    <string name="verdict_optimal">適正チャージ</string>
+    <string name="verdict_undercharged">ガス不足</string>
+    <string name="verdict_overcharged">ガス過剰</string>
+    <string name="verdict_restriction">詰まり / 風量不足</string>
+    <string name="verdict_low_load">低外気 / 低負荷</string>
+    <string name="verdict_optimal_detail">過熱度および過冷却度が現在の条件に対する設計許容範囲内に収まっています。</string>
+    <string name="verdict_undercharged_detail">過熱度が高く過冷却度が低い場合、冷媒量不足またはガス漏れを示しています。</string>
+    <string name="verdict_overcharged_detail">過冷却度が高く過熱度が低い場合、冷媒過剰または不凝縮ガスの混入を示しています。</string>
+    <string name="verdict_restriction_detail">過熱度が高く過冷却度が正常または高い場合、膨張弁の詰まりや室内機風量不足を示しています。</string>
+    <string name="verdict_low_load_detail">室内外の条件が標準的な固定オリフィスのチャージ範囲外になっています。</string>
+
+    <!-- PT Chart Screen -->
+    <string name="pt_search_hint">32種類の冷媒を検索 (R-454B, R-32, R-410A…)</string>
+    <string name="pt_filter_all">すべて</string>
+    <string name="pt_filter_a2l">A2L</string>
+    <string name="pt_filter_hfc">HFC</string>
+    <string name="pt_filter_natural">自然冷媒</string>
+    <string name="pt_filter_favorites">お気に入り</string>
+    <string name="pt_col_temp">温度</string>
+    <string name="pt_col_bubble">泡点</string>
+    <string name="pt_col_dew">露点</string>
+    <string name="pt_col_glide">グライド</string>
+    <string name="pt_load_into_manifold">マニホールドに読込</string>
+    <string name="pt_pin_widget">ウィジェットにピン留め</string>
+    <string name="pt_pinned_widget">ピン留め済み</string>
+    <string name="pt_empty_favorites">ピン留めされた冷媒はありません。任意の冷媒にスターを付けてここやGlanceウィジェットに表示できます。</string>
+    <string name="pt_reset_filter">すべての混合冷媒を表示</string>
+    <string name="pt_elevation_note">標高補正: %1$d ft</string>
+
+    <!-- Tickets & Assets Screen -->
+    <string name="tickets_tab_logs">サービスログ</string>
+    <string name="tickets_tab_assets">機器資産</string>
+    <string name="tickets_empty_title">記録された点検データはありません</string>
+    <string name="tickets_empty_body">コンソールタブで圧力を調整し、「読み取りを記録」をタップして最初の診断セッションを保存してください。</string>
+    <string name="tickets_empty_cta">マニホールドへ移動</string>
+    <string name="assets_empty_title">保存された機器がありません</string>
+    <string name="assets_empty_body">RTUやコンデンサーの銘板を追加するか、Gemini AIでスキャンして規定チャージと設計過冷却度を追跡します。</string>
+    <string name="assets_add_cta">機器資産を追加</string>
+    <string name="tickets_export_csv">CSVエクスポート</string>
+    <string name="tickets_export_text">テキスト共有</string>
+    <string name="tickets_export_pdf">PDFレポート (Pro)</string>
+    <string name="tickets_import_json">JSONインポート</string>
+    <string name="tickets_delete_confirm_title">点検記録を削除しますか？</string>
+    <string name="tickets_delete_confirm_body">%1$sの記録を削除しますか？このローカル記録は復元できません。</string>
+    <string name="tickets_delete_action">削除</string>
+    <string name="tickets_cancel_action">キャンセル</string>
+    <string name="tickets_save_title">サービス読み取りの保存</string>
+    <string name="tickets_customer_label">顧客 / 現場名</string>
+    <string name="tickets_unit_label">ユニットタグ (例: RTU-2)</string>
+    <string name="tickets_notes_label">現場メモ</string>
+    <string name="tickets_save_confirm">チケットを保存</string>
+
+    <!-- AI Nameplate Scanner -->
+    <string name="ai_title">AI銘板・故障コード解釈</string>
+    <string name="ai_subtitle">Gemini 2.5 Flashを使用して、室外機銘板やコントローラーの故障表示を撮影または選択します。</string>
+    <string name="ai_pick_photo">銘板写真を選択</string>
+    <string name="ai_demo_sample">サンプル室外機スキャンを実行</string>
+    <string name="ai_analyzing">銘板データを解析中…</string>
+    <string name="ai_apply_to_manifold">マニホールドに適用</string>
+    <string name="ai_pro_badge">PRO · GEMINI 2.5 FLASH</string>
+    <string name="ai_offline_preview_note">オフライン/CIプレビューモード: クラウドAIが利用できない場合、固定のサンプルが表示されます。</string>
+
+    <!-- Pro & Paywall -->
+    <string name="pro_title">FrostGauge Pro</string>
+    <string name="pro_subtitle">商業用冷凍空調およびHVACサービス技術者向け。</string>
+    <string name="pro_feature_ai">Gemini AIによる銘板・故障コード解析</string>
+    <string name="pro_feature_pdf">お客様向けの高品質ブランドPDF点検レポート</string>
+    <string name="pro_feature_sync">Android端末間のマルチデバイスクラウド同期</string>
+    <string name="pro_feature_assets">無制限のラックおよびRTU機器ログブック</string>
+    <string name="pro_plan_yearly">年間Pro — $34.99/年</string>
+    <string name="pro_plan_yearly_badge">ベストバリュー</string>
+    <string name="pro_plan_monthly">月間Pro — $4.99/月</string>
+    <string name="pro_plan_lifetime">ライフタイム購入 — $59.99</string>
+    <string name="pro_restore_purchases">購入を復元</string>
+    <string name="pro_active_status">Pro有効</string>
+    <string name="pro_free_status">無料オフラインプラン</string>
+    <string name="pro_billing_pending">Google Playの確認待ちです。</string>
+    <string name="pro_billing_unavailable">Google Play課金がオフライン時は利用できません。接続時に再試行してください。</string>
+
+    <!-- Settings & Cloud Sync -->
+    <string name="settings_units_header">単位 &amp; 標高</string>
+    <string name="settings_unit_imperial">ヤード・ポンド (°F / PSIG)</string>
+    <string name="settings_unit_metric">メートル (°C / bar)</string>
+    <string name="settings_elevation_label">現場標高 (ft)</string>
+    <string name="settings_appearance_header">表示設定</string>
+    <string name="settings_dynamic_color">Material You ダイナミックカラー</string>
+    <string name="settings_dynamic_color_desc">低温アクセントカラーの代わりに壁紙の配色を使用</string>
+    <string name="settings_cloud_header">オプショナルクラウドバックアップ (Pro)</string>
+    <string name="settings_sign_in_google">Googleでサインイン</string>
+    <string name="settings_sign_out">サインアウト</string>
+    <string name="settings_sync_now">チケットと資産を今すぐ同期</string>
+    <string name="settings_sync_offline_note" formatted="false">マニホールドとPT機能は100%オフラインで動作します。クラウドサインインは任意です。</string>
+    <string name="settings_test_pro_preview">デバッグ / Proプレビューテスト</string>
+    <string name="settings_test_pro_preview_desc">オフラインQA検証用にProワークフローをローカルで有効化</string>
+    <string name="settings_privacy_policy">プライバシーポリシー</string>
+    <string name="settings_version_label">バージョン %1$s</string>
+
+    <!-- Ongoing Rooftop Notification -->
+    <string name="notif_channel_name">屋上マニホールドテレメトリー</string>
+    <string name="notif_channel_desc">屋上作業中のライブ目標過熱度・過冷却度常時表示HUD</string>
+    <string name="notif_title">%1$s · %2$s</string>
+    <string name="notif_body">低圧 %1$s | 高圧 %2$s | SH %3$s | SC %4$s</string>
+    <string name="notif_permission_hint">屋上HUDをピン留めするにはシステム設定で通知を有効にしてください。</string>
+
+    <!-- Feedback & Errors -->
+    <string name="msg_ticket_saved">点検記録をチケットに保存しました。</string>
+    <string name="msg_asset_saved">機器資産を保存しました。</string>
+    <string name="msg_export_ready">共有用のレポートの準備ができました。</string>
+    <string name="msg_import_success">%1$s件のサービスチケットをインポートしました。</string>
+    <string name="msg_import_error">ファイルをインポートできませんでした。有効なFrostGauge JSONであることを確認してください。</string>
+    <string name="msg_sync_complete">クラウド同期が完了しました (%1$s件のレコード)。</string>
+    <string name="msg_sync_requires_signin">クラウドレコードを同期するには、先にGoogleでサインインしてください。</string>
+    <string name="action_close">閉じる</string>
+    <string name="action_save">保存</string>
+    <string name="action_upgrade_pro">Proにアップグレード</string>
+</resources>

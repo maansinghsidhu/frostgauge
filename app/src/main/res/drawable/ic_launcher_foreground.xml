@@ -1,0 +1,44 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Left Suction Cryo Cyan Gauge Arc -->
+    <path
+        android:pathData="M26,68 A28,28 0 0,1 52,26"
+        android:strokeWidth="5.5"
+        android:strokeColor="#00ACC1"
+        android:strokeLineCap="round" />
+    <!-- Right Liquid Thermal Coral Gauge Arc -->
+    <path
+        android:pathData="M56,26 A28,28 0 0,1 82,68"
+        android:strokeWidth="5.5"
+        android:strokeColor="#FF5252"
+        android:strokeLineCap="round" />
+    <!-- Optimal Emerald Bridge Arc -->
+    <path
+        android:pathData="M36,78 A22,22 0 0,0 72,78"
+        android:strokeWidth="4"
+        android:strokeColor="#2ECC71"
+        android:strokeLineCap="round" />
+    <!-- Center Cryo Dial Pivot & Needles -->
+    <path
+        android:fillColor="#E8F0F8"
+        android:pathData="M54,54m-5,0a5,5 0,1 1,10 0a5,5 0,1 1,-10 0" />
+    <path
+        android:pathData="M54,54 L36,39"
+        android:strokeWidth="3"
+        android:strokeColor="#00D8EC"
+        android:strokeLineCap="round" />
+    <path
+        android:pathData="M54,54 L73,41"
+        android:strokeWidth="3"
+        android:strokeColor="#FF6B6B"
+        android:strokeLineCap="round" />
+    <!-- Snow Crystal Center Accent -->
+    <path
+        android:pathData="M54,65 L54,75 M49.5,67.5 L58.5,72.5 M58.5,67.5 L49.5,72.5"
+        android:strokeWidth="2"
+        android:strokeColor="#00ACC1"
+        android:strokeLineCap="round" />
+</vector>
