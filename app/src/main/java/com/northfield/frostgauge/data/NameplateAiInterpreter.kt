@@ -68,13 +68,14 @@ class NameplateAiInterpreter(private val context: Context) {
         )
 
     private fun decodeScaledBitmap(uri: Uri): Bitmap? {
-        val bytes =
+        val validBytes =
             context.contentResolver.openInputStream(uri)?.use { stream ->
                 stream.readBytes()
-            } ?: return null
-        if (bytes.isEmpty() || bytes.size > 12 * 1024 * 1024) return null
-        val options = BitmapFactory.Options().apply { inSampleSize = 2 }
-        return BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
+            }?.takeIf { it.isNotEmpty() && it.size <= 12 * 1024 * 1024 }
+        return validBytes?.let { bytes ->
+            val options = BitmapFactory.Options().apply { inSampleSize = 2 }
+            BitmapFactory.decodeByteArray(bytes, 0, bytes.size, options)
+        }
     }
 
     private fun parseModelJson(raw: String): NameplateScanResult? {
