@@ -161,9 +161,9 @@
     <string name="msg_ticket_saved">서비스 측정값이 티켓에 저장되었습니다.</string>
     <string name="msg_asset_saved">장비 자산이 저장되었습니다.</string>
     <string name="msg_export_ready">공유할 리포트가 준비되었습니다.</string>
-    <string name="msg_import_success">%1$s개의 서비스 티켓을 가져왔습니다.</string>
+    <string name="msg_import_success">%1$d개의 서비스 티켓을 가져왔습니다.</string>
     <string name="msg_import_error">파일을 가져올 수 없습니다. 올바른 FrostGauge JSON인지 확인하세요.</string>
-    <string name="msg_sync_complete">클라우드 동기화 완료 (%1$s개 레코드).</string>
+    <string name="msg_sync_complete">클라우드 동기화 완료 (%1$d개 레코드).</string>
     <string name="msg_sync_requires_signin">클라우드 레코드를 동기화하려면 먼저 Google로 로그인하세요.</string>
     <string name="action_close">닫기</string>
     <string name="action_save">저장</string>

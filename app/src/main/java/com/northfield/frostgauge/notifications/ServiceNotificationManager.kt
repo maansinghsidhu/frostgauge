@@ -38,7 +38,8 @@ class ServiceNotificationManager(private val context: Context) {
         manager.createNotificationChannel(channel)
     }
 
-    @SuppressLint("MissingPermission")
+    // Zero-permission policy: gate via NotificationManagerCompat.areNotificationsEnabled() without runtime prompt
+    @SuppressLint("MissingPermission", "NotificationPermission")
     fun pinRooftopHud(snapshot: RooftopHudSnapshot): Boolean {
         ensureChannel()
         if (!NotificationManagerCompat.from(appContext).areNotificationsEnabled()) {

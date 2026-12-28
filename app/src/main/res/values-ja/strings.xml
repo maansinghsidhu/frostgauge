@@ -161,9 +161,9 @@
     <string name="msg_ticket_saved">点検記録をチケットに保存しました。</string>
     <string name="msg_asset_saved">機器資産を保存しました。</string>
     <string name="msg_export_ready">共有用のレポートの準備ができました。</string>
-    <string name="msg_import_success">%1$s件のサービスチケットをインポートしました。</string>
+    <string name="msg_import_success">%1$d件のサービスチケットをインポートしました。</string>
     <string name="msg_import_error">ファイルをインポートできませんでした。有効なFrostGauge JSONであることを確認してください。</string>
-    <string name="msg_sync_complete">クラウド同期が完了しました (%1$s件のレコード)。</string>
+    <string name="msg_sync_complete">クラウド同期が完了しました (%1$d件のレコード)。</string>
     <string name="msg_sync_requires_signin">クラウドレコードを同期するには、先にGoogleでサインインしてください。</string>
     <string name="action_close">閉じる</string>
     <string name="action_save">保存</string>
