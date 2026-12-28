@@ -491,5 +491,4 @@ object RefrigerantCatalog {
 
     fun findByCode(code: String): RefrigerantSpec? =
         all.firstOrNull { it.code.equals(code.trim(), ignoreCase = true) }
-
 }

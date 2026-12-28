@@ -101,8 +101,10 @@ class FrostGaugeViewModel(application: Application) : AndroidViewModel(applicati
             auxState,
         ) { values ->
             val settings = values[0] as UserSettings
+
             @Suppress("UNCHECKED_CAST")
             val tickets = values[1] as List<ServiceTicketEntity>
+
             @Suppress("UNCHECKED_CAST")
             val assets = values[2] as List<RackAssetEntity>
             val billing = values[3] as BillingUiState
