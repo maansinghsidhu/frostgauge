@@ -1,0 +1,1 @@
+首个 v1.0.0 版本：双 manifold 过热/过冷度控制台、包含 R-454B 和 R-32 且带泡点/露点 glide 的 32+ 离线制冷剂、Glance PT 小组件、屋顶 HUD 通知、CSV/PDF 导出及可选 Gemini AI 铭牌扫描器。

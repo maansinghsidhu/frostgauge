@@ -1,0 +1,16 @@
+FrostGauge is a precision dual-manifold telemetry console and offline refrigerant PT chart built for HVAC/R service technicians.
+
+Verify superheat, subcooling, and zeotropic temperature glide right on the rooftop—zero ads, zero forced sign-in, and instant offline startup.
+
+KEY FEATURES
+• 32+ Refrigerants Offline: Includes A2L blends (R-454B, R-32, R-454A, R-454C, R-455A, R-1234yf, R-1234ze), HFCs (R-410A, R-404A, R-407C, R-134a, R-448A, R-449A), R-22 retrofits, R-290, R-744, and R-717.
+• Exact Bubble & Dew Point Separation: Superheat automatically references vapor dew saturation while subcooling references liquid bubble saturation for accurate zeotropic blend diagnostics.
+• Interactive Dual-Manifold Canvas: Scrub suction and liquid pressures with live charge-health verdict arcs (Optimal, Undercharged, Overcharged, Restriction).
+• TXV & Fixed-Orifice Target Solver: Compute target superheat from indoor wet-bulb and outdoor dry-bulb or lock target TXV subcooling, with altitude compensation up to 14,000 ft.
+• Rooftop HUD & Glance Widget: Pin your favorite refrigerant PT slider to your home screen or keep a live readout pinned in your notification shade.
+• Service Tickets & Dispatch Exports: Log customer readings locally and export plain text or formula-safe CSV sheets in one tap.
+
+PRO FEATURES (OPTIONAL)
+• Gemini AI Nameplate & Fault Interpreter: Snap or pick a condenser rating plate to auto-fill refrigerant, factory charge, and target subcooling.
+• Branded PDF Inspection Reports: Generate customer-ready refrigeration diagnostic PDFs.
+• Multi-Device Cloud Sync: Optional Google sign-in backup across service tablets and phones.

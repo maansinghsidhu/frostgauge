@@ -1,0 +1,1 @@
+Erste Version v1.0.0: Dual-Manometer-Konsole für Überhitzung und Unterkühlung, über 32 Kältemittel offline (inkl. R-454B & R-32) mit Siede-/Taupunkt-Gleit, PT-Glance-Widget, Dach-HUD-Benachrichtigung, CSV-/PDF-Export und optionalem Gemini-KI-Typenschild-Scanner.

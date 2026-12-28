@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FrostGauge</string>
+    <string name="app_tagline">双 manifold 遥测控制台</string>
+
+    <!-- Navigation -->
+    <string name="nav_manifold"> manifold </string>
+    <string name="nav_pt_chart">PT 图表</string>
+    <string name="nav_tickets">工单记录</string>
+    <string name="nav_settings">设置</string>
+
+    <!-- Shortcuts & Widget -->
+    <string name="shortcut_manifold_short">manifold</string>
+    <string name="shortcut_manifold_long">打开双 manifold 控制台</string>
+    <string name="shortcut_pt_short">PT 图表</string>
+    <string name="shortcut_pt_long">离线制冷剂 PT 图表</string>
+    <string name="shortcut_tickets_short">工单</string>
+    <string name="shortcut_tickets_long">服务记录与设备资产</string>
+    <string name="widget_label">FrostGauge PT 快捷面板</string>
+    <string name="widget_description">固定制冷剂压力-温度快捷滑块</string>
+    <string name="widget_bubble">泡点</string>
+    <string name="widget_dew">露点</string>
+    <string name="widget_step_down">-5 PSI</string>
+    <string name="widget_step_up">+5 PSI</string>
+    <string name="widget_open_app">打开控制台</string>
+
+    <!-- Manifold Screen -->
+    <string name="manifold_suction_title">低压（吸气）</string>
+    <string name="manifold_liquid_title">高压（液体）</string>
+    <string name="manifold_dew_sat">露点饱和</string>
+    <string name="manifold_bubble_sat">泡点饱和</string>
+    <string name="manifold_glide_band">温度 glide</string>
+    <string name="manifold_a2l_badge">A2L</string>
+    <string name="manifold_azeotrope_badge">共沸</string>
+    <string name="manifold_superheat">过热度 (SH)</string>
+    <string name="manifold_subcooling">过冷度 (SC)</string>
+    <string name="manifold_target_sh">目标过热度</string>
+    <string name="manifold_target_sc">目标过冷度</string>
+    <string name="manifold_suction_line_temp">吸气管温度</string>
+    <string name="manifold_liquid_line_temp">液体管温度</string>
+    <string name="manifold_metering_device">节流装置</string>
+    <string name="manifold_txv">热力膨胀阀 TXV / EEV</string>
+    <string name="manifold_fixed_orifice">固定节流孔</string>
+    <string name="manifold_indoor_wb">室内湿球温度</string>
+    <string name="manifold_outdoor_db">室外干球温度</string>
+    <string name="manifold_target_sc_input">设计过冷度</string>
+    <string name="manifold_verdict_header">充注状态诊断</string>
+    <string name="manifold_save_ticket">记录读数</string>
+    <string name="manifold_pin_rooftop">固定屋顶 HUD</string>
+    <string name="manifold_unpin_rooftop">取消固定 HUD</string>
+    <string name="manifold_ai_scan">扫描铭牌</string>
+    <string name="manifold_change_refrigerant">选择制冷剂</string>
+    <string name="manifold_toggle_units">切换单位</string>
+
+    <!-- Charge Verdicts -->
+    <string name="verdict_optimal">充注最佳</string>
+    <string name="verdict_undercharged">制冷剂不足</string>
+    <string name="verdict_overcharged">制冷剂过量</string>
+    <string name="verdict_restriction">冰堵/限流 / 风量不足</string>
+    <string name="verdict_low_load">低负荷 / 低环境温度</string>
+    <string name="verdict_optimal_detail">当前条件下的过热度与过冷度均在设计容差范围内。</string>
+    <string name="verdict_undercharged_detail">高过热度配低过冷度表明制冷剂充注量不足或有蒸汽泄漏。</string>
+    <string name="verdict_overcharged_detail">高过冷度配低过热度表明充注过量或存在不凝性气体。</string>
+    <string name="verdict_restriction_detail">高过热度配正常或高过冷度表明节流机构堵塞或室内风量不足。</string>
+    <string name="verdict_low_load_detail">室内外环境条件超出了标准固定节流孔充注范围。</string>
+
+    <!-- PT Chart Screen -->
+    <string name="pt_search_hint">搜索 32 种制冷剂 (R-454B, R-32, R-410A…)</string>
+    <string name="pt_filter_all">全部</string>
+    <string name="pt_filter_a2l">A2L</string>
+    <string name="pt_filter_hfc">HFC</string>
+    <string name="pt_filter_natural">天然</string>
+    <string name="pt_filter_favorites">已收藏</string>
+    <string name="pt_col_temp">温度</string>
+    <string name="pt_col_bubble">泡点</string>
+    <string name="pt_col_dew">露点</string>
+    <string name="pt_col_glide">Glide</string>
+    <string name="pt_load_into_manifold">加载到 manifold</string>
+    <string name="pt_pin_widget">固定到小组件</string>
+    <string name="pt_pinned_widget">已固定到小组件</string>
+    <string name="pt_empty_favorites">尚无收藏的制冷剂。点亮任意混合物即可在此处及 Glance 小组件中快速访问。</string>
+    <string name="pt_reset_filter">显示全部混合物</string>
+    <string name="pt_elevation_note">海拔已补偿: %1$d ft</string>
+
+    <!-- Tickets & Assets Screen -->
+    <string name="tickets_tab_logs">服务日志</string>
+    <string name="tickets_tab_assets">设备资产</string>
+    <string name="tickets_empty_title">未记录服务读数</string>
+    <string name="tickets_empty_body">在控制台标签页中调整 manifold 压力，然后轻触“记录读数”以保存您的第一次诊断会话。</string>
+    <string name="tickets_empty_cta">转到 manifold</string>
+    <string name="assets_empty_title">未保存客户设备</string>
+    <string name="assets_empty_body">添加 RTU 或冷凝器铭牌，或使用 Gemini AI 扫描以追踪工厂充注量和设计过冷度。</string>
+    <string name="assets_add_cta">添加设备资产</string>
+    <string name="tickets_export_csv">导出 CSV</string>
+    <string name="tickets_export_text">分享文本</string>
+    <string name="tickets_export_pdf">PDF 报告 (Pro)</string>
+    <string name="tickets_import_json">导入 JSON</string>
+    <string name="tickets_delete_confirm_title">删除服务工单？</string>
+    <string name="tickets_delete_confirm_body">是否移除 %1$s 的工单？此本地记录无法恢复。</string>
+    <string name="tickets_delete_action">删除</string>
+    <string name="tickets_cancel_action">取消</string>
+    <string name="tickets_save_title">记录服务读数</string>
+    <string name="tickets_customer_label">客户 / 现场名称</string>
+    <string name="tickets_unit_label">机组标签 (例如 RTU-2)</string>
+    <string name="tickets_notes_label">现场备注</string>
+    <string name="tickets_save_confirm">保存工单</string>
+
+    <!-- AI Nameplate Scanner -->
+    <string name="ai_title">AI 铭牌与故障解析器</string>
+    <string name="ai_subtitle">使用 Gemini 2.5 Flash 拍摄或选择冷凝器铭牌或控制器故障显示屏照片。</string>
+    <string name="ai_pick_photo">选择铭牌照片</string>
+    <string name="ai_demo_sample">运行示例冷凝器扫描</string>
+    <string name="ai_analyzing">正在解析铭牌数据…</string>
+    <string name="ai_apply_to_manifold">应用到 manifold</string>
+    <string name="ai_pro_badge">PRO · GEMINI 2.5 FLASH</string>
+    <string name="ai_offline_preview_note">离线/CI 预览模式：当云端 AI 不可用时显示确定性现场样本。</string>
+
+    <!-- Pro & Paywall -->
+    <string name="pro_title">FrostGauge Pro</string>
+    <string name="pro_subtitle">专为商用制冷与 HVAC 服务技术人员打造。</string>
+    <string name="pro_feature_ai">Gemini AI 铭牌照片及故障代码解析器</string>
+    <string name="pro_feature_pdf">专业客户级品牌 PDF 检查报告</string>
+    <string name="pro_feature_sync">安卓设备间多端云同步</string>
+    <string name="pro_feature_assets">无限机组与 RTU 设备日志本</string>
+    <string name="pro_plan_yearly">Pro 年付 — $34.99/年</string>
+    <string name="pro_plan_yearly_badge">超值推荐</string>
+    <string name="pro_plan_monthly">Pro 月付 — $4.99/月</string>
+    <string name="pro_plan_lifetime">终身买断 — $59.99</string>
+    <string name="pro_restore_purchases">恢复购买</string>
+    <string name="pro_active_status">Pro 已激活</string>
+    <string name="pro_free_status">免费离线版</string>
+    <string name="pro_billing_pending">购买正在等待 Google Play 确认。</string>
+    <string name="pro_billing_unavailable">离线时无法使用 Play 计费。连接 Google Play 后重试。</string>
+
+    <!-- Settings & Cloud Sync -->
+    <string name="settings_units_header">测量单位与海拔</string>
+    <string name="settings_unit_imperial">英制 (°F / PSIG)</string>
+    <string name="settings_unit_metric">公制 (°C / bar)</string>
+    <string name="settings_elevation_label">现场海拔 (ft)</string>
+    <string name="settings_appearance_header">仪表外观</string>
+    <string name="settings_dynamic_color">Material You 动态取色</string>
+    <string name="settings_dynamic_color_desc">使用壁纸色调替代标志性深冷配色</string>
+    <string name="settings_cloud_header">可选云备份 (Pro)</string>
+    <string name="settings_sign_in_google">使用 Google 账号登录</string>
+    <string name="settings_sign_out">登出</string>
+    <string name="settings_sync_now">立即同步工单与资产</string>
+    <string name="settings_sync_offline_note" formatted="false">核心 manifold 与 PT 工具 100% 离线可用。云端登录完全可选。</string>
+    <string name="settings_test_pro_preview">调试 / 测试 Pro 预览</string>
+    <string name="settings_test_pro_preview_desc">在本地解锁 Pro 工作流以进行离线 QA 验证</string>
+    <string name="settings_privacy_policy">隐私政策</string>
+    <string name="settings_version_label">版本 %1$s</string>
+
+    <!-- Ongoing Rooftop Notification -->
+    <string name="notif_channel_name">屋顶 manifold 遥测</string>
+    <string name="notif_channel_desc">在屋顶工作时常驻通知栏的目标过热度与过冷度实时 HUD</string>
+    <string name="notif_title">%1$s · %2$s</string>
+    <string name="notif_body">低压 %1$s | 高压 %2$s | 过热度 %3$s | 过冷度 %4$s</string>
+    <string name="notif_permission_hint">在系统设置中启用通知以固定屋顶 HUD。</string>
+
+    <!-- Feedback & Errors -->
+    <string name="msg_ticket_saved">服务读数已保存至工单。</string>
+    <string name="msg_asset_saved">设备资产已保存。</string>
+    <string name="msg_export_ready">报告已准备好分享。</string>
+    <string name="msg_import_success">已导入 %1$d 条服务工单。</string>
+    <string name="msg_import_error">无法导入文件。请确保是有效的 FrostGauge JSON 且大小符合限制。</string>
+    <string name="msg_sync_complete">云端同步完成（共 %1$d 条记录）。</string>
+    <string name="msg_sync_requires_signin">请先使用 Google 登录以同步云端记录。</string>
+    <string name="action_close">关闭</string>
+    <string name="action_save">保存</string>
+    <string name="action_upgrade_pro">升级到 Pro</string>
+</resources>

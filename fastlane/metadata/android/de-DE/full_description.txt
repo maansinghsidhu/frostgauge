@@ -1,0 +1,16 @@
+FrostGauge ist eine präzise Dual-Manometer-Telemetriekonsole und Offline-Kältemittel-PT-Tabelle für Kälteanlagenbauer und Klimatechniker.
+
+Prüfen Sie Überhitzung, Unterkühlung und Temperaturgleit zeotroper Gemische direkt auf dem Dach — ohne Werbung, ohne Anmeldezwang und sofort offline einsatzbereit.
+
+KERNFUNKTIONEN
+• Über 32 Kältemittel offline: Enthält A2L-Gemische (R-454B, R-32, R-454A, R-454C, R-455A, R-1234yf, R-1234ze), HFKW (R-410A, R-404A, R-407C, R-134a, R-448A, R-449A), R-22-Ersatzstoffe, R-290, R-744 und R-717.
+• Exakte Siede- & Taupunkttrennung: Überhitzung nutzt automatisch die Dampf-Sättigung (Taulinie) und Unterkühlung die Flüssigkeits-Sättigung (Siedelinie) für präzise Diagnosen zeotroper Gemische.
+• Interaktive Dual-Manometer-Anzeige: Saug- und Flüssigkeitsdruck direkt verstellen mit Live-Füllstandsdiagnose (Optimal, Unterfüllung, Überfüllung, Verstopfung).
+• Sollwert-Rechner für TXV & Festdrossel: Soll-Überhitzung aus Innen-Feuchtkugel- und Außen-Trockenkugeltemperatur berechnen oder TXV-Soll-Unterkühlung fixieren – inklusive Höhenkompensation bis 14.000 ft.
+• Dach-HUD & Glance-Widget: Lieblings-PT-Schieberegler auf den Startbildschirm heften oder Live-Werte dauerhaft in der Benachrichtigungsleiste anzeigen.
+• Serviceberichte & Exporte: Messwerte lokal speichern und per Fingertipp als Klartext oder sichere CSV-Datei teilen.
+
+PRO-FUNKTIONEN (OPTIONAL)
+• Gemini-KI-Typenschild- & Fehlercode-Scanner: Verflüssiger-Typenschild fotografieren oder auswählen, um Kältemittel, Werksfüllung und Soll-Unterkühlung automatisch zu übernehmen.
+• Kundenfertige PDF-Prüfberichte: Professionelle Kältetechnik-Prüfprotokolle als PDF erstellen.
+• Geräteübergreifende Cloud-Sicherung: Optionale Google-Anmeldung für Tablets und Dienst-Smartphones.

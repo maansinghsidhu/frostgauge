@@ -1,0 +1,1 @@
+İlk v1.0.0 sürümü: Çift manifold kızgınlık/alt soğuma konsolu, zeotropik kabarcık/çiy kayması ile R-454B & R-32 dahil 32+ çevrimdışı soğutucu akışkan, Glance PT widget'ı, çatı HUD bildirimi, CSV/PDF dışa aktarımları ve isteğe bağlı Gemini AI etiket tarayıcısı.

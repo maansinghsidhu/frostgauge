@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FrostGauge</string>
+    <string name="app_tagline">듀얼 매니폴드 텔레메트리</string>
+
+    <!-- Navigation -->
+    <string name="nav_manifold">매니폴드</string>
+    <string name="nav_pt_chart">PT 차트</string>
+    <string name="nav_tickets">점검 기록</string>
+    <string name="nav_settings">설정</string>
+
+    <!-- Shortcuts & Widget -->
+    <string name="shortcut_manifold_short">매니폴드</string>
+    <string name="shortcut_manifold_long">듀얼 매니폴드 콘솔 열기</string>
+    <string name="shortcut_pt_short">PT 차트</string>
+    <string name="shortcut_pt_long">오프라인 냉매 PT 차트</string>
+    <string name="shortcut_tickets_short">점검 기록</string>
+    <string name="shortcut_tickets_long">서비스 티켓 및 장비 자산</string>
+    <string name="widget_label">FrostGauge PT 퀵 데크</string>
+    <string name="widget_description">고정된 냉매 압력-온도 퀵 슬라이더</string>
+    <string name="widget_bubble">포화액</string>
+    <string name="widget_dew">포화증기</string>
+    <string name="widget_step_down">-5 PSI</string>
+    <string name="widget_step_up">+5 PSI</string>
+    <string name="widget_open_app">콘솔 열기</string>
+
+    <!-- Manifold Screen -->
+    <string name="manifold_suction_title">저압 (흡입)</string>
+    <string name="manifold_liquid_title">고압 (액관)</string>
+    <string name="manifold_dew_sat">이슬점 포화</string>
+    <string name="manifold_bubble_sat">거품점 포화</string>
+    <string name="manifold_glide_band">온도 글라이드</string>
+    <string name="manifold_a2l_badge">A2L</string>
+    <string name="manifold_azeotrope_badge">공비</string>
+    <string name="manifold_superheat">과열도 (SH)</string>
+    <string name="manifold_subcooling">과냉각도 (SC)</string>
+    <string name="manifold_target_sh">목표 과열도</string>
+    <string name="manifold_target_sc">목표 과냉각도</string>
+    <string name="manifold_suction_line_temp">흡입 배관 온도</string>
+    <string name="manifold_liquid_line_temp">액관 배관 온도</string>
+    <string name="manifold_metering_device">팽창 장치</string>
+    <string name="manifold_txv">TXV / EEV</string>
+    <string name="manifold_fixed_orifice">고정 오리피스</string>
+    <string name="manifold_indoor_wb">실내 습구 온도</string>
+    <string name="manifold_outdoor_db">실외 건구 온도</string>
+    <string name="manifold_target_sc_input">설계 과냉각도</string>
+    <string name="manifold_verdict_header">냉매 충전 진단</string>
+    <string name="manifold_save_ticket">측정값 기록</string>
+    <string name="manifold_pin_rooftop">옥상 HUD 고정</string>
+    <string name="manifold_unpin_rooftop">HUD 고정 해제</string>
+    <string name="manifold_ai_scan">명판 스캔</string>
+    <string name="manifold_change_refrigerant">냉매 선택</string>
+    <string name="manifold_toggle_units">단위 전환</string>
+
+    <!-- Charge Verdicts -->
+    <string name="verdict_optimal">최적 충전</string>
+    <string name="verdict_undercharged">냉매 부족</string>
+    <string name="verdict_overcharged">냉매 과다</string>
+    <string name="verdict_restriction">막힘 / 풍량 부족</string>
+    <string name="verdict_low_load">저부하 / 저외기</string>
+    <string name="verdict_optimal_detail">과열도와 과냉각도가 현재 조건의 설계 허용 범위 내에 있습니다.</string>
+    <string name="verdict_undercharged_detail">과열도가 높고 과냉각도가 낮으면 냉매 부족 또는 증기 누출을 의미합니다.</string>
+    <string name="verdict_overcharged_detail">과냉각도가 높고 과열도가 낮으면 냉매 과다 또는 불응축 가스 혼입을 의미합니다.</string>
+    <string name="verdict_restriction_detail">과열도가 높고 과냉각도가 정상 또는 높으면 팽창밸브 막힘이나 실내기 풍량 부족을 의미합니다.</string>
+    <string name="verdict_low_load_detail">실내외 조건이 표준 고정 오리피스 충전 범위를 벗어났습니다.</string>
+
+    <!-- PT Chart Screen -->
+    <string name="pt_search_hint">32종의 냉매 검색 (R-454B, R-32, R-410A…)</string>
+    <string name="pt_filter_all">전체</string>
+    <string name="pt_filter_a2l">A2L</string>
+    <string name="pt_filter_hfc">HFC</string>
+    <string name="pt_filter_natural">자연냉매</string>
+    <string name="pt_filter_favorites">즐겨찾기</string>
+    <string name="pt_col_temp">온도</string>
+    <string name="pt_col_bubble">거품점</string>
+    <string name="pt_col_dew">이슬점</string>
+    <string name="pt_col_glide">글라이드</string>
+    <string name="pt_load_into_manifold">매니폴드에 로드</string>
+    <string name="pt_pin_widget">위젯에 고정</string>
+    <string name="pt_pinned_widget">위젯에 고정됨</string>
+    <string name="pt_empty_favorites">고정된 냉매가 없습니다. 냉매에 별표를 표시하여 여기와 Glance 위젯에 고정하세요.</string>
+    <string name="pt_reset_filter">모든 혼합 냉매 보기</string>
+    <string name="pt_elevation_note">고도 보정: %1$d ft</string>
+
+    <!-- Tickets & Assets Screen -->
+    <string name="tickets_tab_logs">서비스 로그</string>
+    <string name="tickets_tab_assets">장비 자산</string>
+    <string name="tickets_empty_title">기록된 점검 데이터가 없습니다</string>
+    <string name="tickets_empty_body">콘솔 탭에서 압력을 조정하고 \'측정값 기록\'을 눌러 첫 번째 진단 세션을 저장하세요.</string>
+    <string name="tickets_empty_cta">매니폴드로 이동</string>
+    <string name="assets_empty_title">저장된 장비가 없습니다</string>
+    <string name="assets_empty_body">RTU나 응축기 명판을 추가하거나 Gemini AI로 스캔하여 공장 충전량과 설계 과냉각도를 추적하세요.</string>
+    <string name="assets_add_cta">장비 자산 추가</string>
+    <string name="tickets_export_csv">CSV 내보내기</string>
+    <string name="tickets_export_text">텍스트 공유</string>
+    <string name="tickets_export_pdf">PDF 리포트 (Pro)</string>
+    <string name="tickets_import_json">JSON 가져오기</string>
+    <string name="tickets_delete_confirm_title">서비스 티켓을 삭제하시겠습니까?</string>
+    <string name="tickets_delete_confirm_body">%1$s의 기록을 삭제하시겠습니까? 로컬 기록은 복구할 수 없습니다.</string>
+    <string name="tickets_delete_action">삭제</string>
+    <string name="tickets_cancel_action">취소</string>
+    <string name="tickets_save_title">서비스 측정값 기록</string>
+    <string name="tickets_customer_label">고객 / 현장명</string>
+    <string name="tickets_unit_label">장비 태그 (예: RTU-2)</string>
+    <string name="tickets_notes_label">현장 메모</string>
+    <string name="tickets_save_confirm">티켓 저장</string>
+
+    <!-- AI Nameplate Scanner -->
+    <string name="ai_title">AI 명판 및 고장 코드 해석</string>
+    <string name="ai_subtitle">Gemini 2.5 Flash를 사용하여 응축기 명판이나 제어기 고장 표시를 촬영하거나 선택하세요.</string>
+    <string name="ai_pick_photo">명판 사진 선택</string>
+    <string name="ai_demo_sample">샘플 응축기 스캔 실행</string>
+    <string name="ai_analyzing">명판 데이터 분석 중…</string>
+    <string name="ai_apply_to_manifold">매니폴드에 적용</string>
+    <string name="ai_pro_badge">PRO · GEMINI 2.5 FLASH</string>
+    <string name="ai_offline_preview_note">오프라인/CI 미리보기 모드: 클라우드 AI를 사용할 수 없을 때 기본 샘플이 표시됩니다.</string>
+
+    <!-- Pro & Paywall -->
+    <string name="pro_title">FrostGauge Pro</string>
+    <string name="pro_subtitle">상업용 냉동 공조 및 HVAC 서비스 기술자를 위해 구축되었습니다.</string>
+    <string name="pro_feature_ai">Gemini AI 명판 및 고장 코드 파서</string>
+    <string name="pro_feature_pdf">고객 제출용 전문 브랜드 PDF 점검 리포트</string>
+    <string name="pro_feature_sync">안드로이드 기기 간 멀티디바이스 클라우드 동기화</string>
+    <string name="pro_feature_assets">무제한 랙 및 RTU 장비 로그북</string>
+    <string name="pro_plan_yearly">연간 Pro — $34.99/년</string>
+    <string name="pro_plan_yearly_badge">최고 가성비</string>
+    <string name="pro_plan_monthly">월간 Pro — $4.99/월</string>
+    <string name="pro_plan_lifetime">평생 이용권 — $59.99</string>
+    <string name="pro_restore_purchases">구매 복원</string>
+    <string name="pro_active_status">Pro 활성화됨</string>
+    <string name="pro_free_status">무료 오프라인 티어</string>
+    <string name="pro_billing_pending">Google Play 승인 대기 중입니다.</string>
+    <string name="pro_billing_unavailable">오프라인 상태에서는 Play 결제를 사용할 수 없습니다. Google Play 연결 시 다시 시도하세요.</string>
+
+    <!-- Settings & Cloud Sync -->
+    <string name="settings_units_header">단위 및 고도</string>
+    <string name="settings_unit_imperial">야드파운드 (°F / PSIG)</string>
+    <string name="settings_unit_metric">미터법 (°C / bar)</string>
+    <string name="settings_elevation_label">현장 고도 (ft)</string>
+    <string name="settings_appearance_header">인스트루먼트 외관</string>
+    <string name="settings_dynamic_color">Material You 다이내믹 컬러</string>
+    <string name="settings_dynamic_color_desc">극저온 액센트 대신 배경화면 팔레트 사용</string>
+    <string name="settings_cloud_header">선택적 클라우드 백업 (Pro)</string>
+    <string name="settings_sign_in_google">Google로 로그인</string>
+    <string name="settings_sign_out">로그아웃</string>
+    <string name="settings_sync_now">티켓 및 자산 지금 동기화</string>
+    <string name="settings_sync_offline_note" formatted="false">핵심 매니폴드 및 PT 도구는 100% 오프라인으로 작동합니다. 클라우드 로그인은 선택 사항입니다.</string>
+    <string name="settings_test_pro_preview">디버그 / Pro 미리보기 테스트</string>
+    <string name="settings_test_pro_preview_desc">오프라인 QA 검증을 위해 Pro 워크플로를 로컬에서 잠금 해제</string>
+    <string name="settings_privacy_policy">개인정보 처리방침</string>
+    <string name="settings_version_label">버전 %1$s</string>
+
+    <!-- Ongoing Rooftop Notification -->
+    <string name="notif_channel_name">옥상 매니폴드 텔레메트리</string>
+    <string name="notif_channel_desc">옥상 작업 중 상시 표시되는 라이브 목표 과열도 및 과냉각도 HUD</string>
+    <string name="notif_title">%1$s · %2$s</string>
+    <string name="notif_body">저압 %1$s | 고압 %2$s | SH %3$s | SC %4$s</string>
+    <string name="notif_permission_hint">옥상 HUD를 고정하려면 시스템 설정에서 알림을 허용하세요.</string>
+
+    <!-- Feedback & Errors -->
+    <string name="msg_ticket_saved">서비스 측정값이 티켓에 저장되었습니다.</string>
+    <string name="msg_asset_saved">장비 자산이 저장되었습니다.</string>
+    <string name="msg_export_ready">공유할 리포트가 준비되었습니다.</string>
+    <string name="msg_import_success">%1$d개의 서비스 티켓을 가져왔습니다.</string>
+    <string name="msg_import_error">파일을 가져올 수 없습니다. 올바른 FrostGauge JSON인지 확인하세요.</string>
+    <string name="msg_sync_complete">클라우드 동기화 완료 (%1$d개 레코드).</string>
+    <string name="msg_sync_requires_signin">클라우드 레코드를 동기화하려면 먼저 Google로 로그인하세요.</string>
+    <string name="action_close">닫기</string>
+    <string name="action_save">저장</string>
+    <string name="action_upgrade_pro">Pro로 업그레이드</string>
+</resources>

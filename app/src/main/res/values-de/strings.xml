@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FrostGauge</string>
+    <string name="app_tagline">Dual-Manometer-Telemetrie</string>
+
+    <!-- Navigation -->
+    <string name="nav_manifold">Manometer</string>
+    <string name="nav_pt_chart">PT-Tabelle</string>
+    <string name="nav_tickets">Berichte</string>
+    <string name="nav_settings">Einstellungen</string>
+
+    <!-- Shortcuts & Widget -->
+    <string name="shortcut_manifold_short">Manometer</string>
+    <string name="shortcut_manifold_long">Dual-Manometer-Konsole öffnen</string>
+    <string name="shortcut_pt_short">PT-Tabelle</string>
+    <string name="shortcut_pt_long">Offline-Kältemittel-PT-Tabelle</string>
+    <string name="shortcut_tickets_short">Berichte</string>
+    <string name="shortcut_tickets_long">Serviceberichte &amp; Anlagen</string>
+    <string name="widget_label">FrostGauge PT-Schnellleiste</string>
+    <string name="widget_description">Angehefteter Druck-Temperatur-Schnellregler für Kältemittel</string>
+    <string name="widget_bubble">Siede</string>
+    <string name="widget_dew">Tau</string>
+    <string name="widget_step_down">-5 PSI</string>
+    <string name="widget_step_up">+5 PSI</string>
+    <string name="widget_open_app">Konsole öffnen</string>
+
+    <!-- Manifold Screen -->
+    <string name="manifold_suction_title">SAUGSEITE (ND)</string>
+    <string name="manifold_liquid_title">FLÜSSIGKEIT (HD)</string>
+    <string name="manifold_dew_sat">Taupunkt-Sat.</string>
+    <string name="manifold_bubble_sat">Siedepunkt-Sat.</string>
+    <string name="manifold_glide_band">Gleit</string>
+    <string name="manifold_a2l_badge">A2L</string>
+    <string name="manifold_azeotrope_badge">Azeo</string>
+    <string name="manifold_superheat">Überhitzung</string>
+    <string name="manifold_subcooling">Unterkühlung</string>
+    <string name="manifold_target_sh">Soll-SH</string>
+    <string name="manifold_target_sc">Soll-SC</string>
+    <string name="manifold_suction_line_temp">Saugleitungstemp.</string>
+    <string name="manifold_liquid_line_temp">Flüssigkeitsleitungstemp.</string>
+    <string name="manifold_metering_device">Expansionsorgan</string>
+    <string name="manifold_txv">TXV / EEV</string>
+    <string name="manifold_fixed_orifice">Festdrossel</string>
+    <string name="manifold_indoor_wb">Innen-FK</string>
+    <string name="manifold_outdoor_db">Außen-TK</string>
+    <string name="manifold_target_sc_input">Soll-SC</string>
+    <string name="manifold_verdict_header">Füllstandsdiagnose</string>
+    <string name="manifold_save_ticket">Messung erfassen</string>
+    <string name="manifold_pin_rooftop">Dach-HUD anheften</string>
+    <string name="manifold_unpin_rooftop">HUD lösen</string>
+    <string name="manifold_ai_scan">Schild scannen</string>
+    <string name="manifold_change_refrigerant">Kältemittel wählen</string>
+    <string name="manifold_toggle_units">Einheiten wechseln</string>
+
+    <!-- Charge Verdicts -->
+    <string name="verdict_optimal">OPTIMALE FÜLLUNG</string>
+    <string name="verdict_undercharged">UNTERFÜLLUNG</string>
+    <string name="verdict_overcharged">ÜBERFÜLLUNG</string>
+    <string name="verdict_restriction">VERSTOPFUNG / WENIG LUFT</string>
+    <string name="verdict_low_load">GERINGE LAST / UMGEBUNG</string>
+    <string name="verdict_optimal_detail">Überhitzung und Unterkühlung liegen bei den aktuellen Betriebsbedingungen innerhalb der Auslegungstoleranz.</string>
+    <string name="verdict_undercharged_detail">Hohe Überhitzung bei geringer Unterkühlung weist auf Kältemittelmangel oder eine Leckage hin.</string>
+    <string name="verdict_overcharged_detail">Erhöhte Unterkühlung bei gedrückter Überhitzung deutet auf Überfüllung oder nicht kondensierbare Gase hin.</string>
+    <string name="verdict_restriction_detail">Hohe Überhitzung bei normaler oder hoher Unterkühlung weist auf eine Drosselverstopfung oder zu geringen Luftstrom am Verdampfer hin.</string>
+    <string name="verdict_low_load_detail">Die Innen- und Außenbedingungen liegen außerhalb des Standard-Füllfensters für Festdrosseln.</string>
+
+    <!-- PT Chart Screen -->
+    <string name="pt_search_hint">32 Kältemittel suchen (R-454B, R-32, R-410A…)</string>
+    <string name="pt_filter_all">Alle</string>
+    <string name="pt_filter_a2l">A2L</string>
+    <string name="pt_filter_hfc">HFKW</string>
+    <string name="pt_filter_natural">Natürlich</string>
+    <string name="pt_filter_favorites">Angeheftet</string>
+    <string name="pt_col_temp">Temp</string>
+    <string name="pt_col_bubble">Siede</string>
+    <string name="pt_col_dew">Tau</string>
+    <string name="pt_col_glide">Gleit</string>
+    <string name="pt_load_into_manifold">Ins Manometer laden</string>
+    <string name="pt_pin_widget">An Widget heften</string>
+    <string name="pt_pinned_widget">Am Widget angeheftet</string>
+    <string name="pt_empty_favorites">Noch keine Kältemittel angeheftet. Markieren Sie ein Gemisch mit Stern, um es hier und im Glance-Widget anzuheften.</string>
+    <string name="pt_reset_filter">Alle Gemische zeigen</string>
+    <string name="pt_elevation_note">Höhenkompensation: %1$d ft</string>
+
+    <!-- Tickets & Assets Screen -->
+    <string name="tickets_tab_logs">Messprotokolle</string>
+    <string name="tickets_tab_assets">Anlagen</string>
+    <string name="tickets_empty_title">Keine Messungen erfasst</string>
+    <string name="tickets_empty_body">Passen Sie die Drücke im Tab Manometer an und tippen Sie auf Messung erfassen, um Ihr erstes Diagnoseprotokoll zu speichern.</string>
+    <string name="tickets_empty_cta">Zum Manometer</string>
+    <string name="assets_empty_title">Keine Kundenanlagen gespeichert</string>
+    <string name="assets_empty_body">Fügen Sie ein Dachgerät oder einen Verflüssiger hinzu oder scannen Sie das Typenschild mit Gemini KI für Werksfüllmenge und Soll-Unterkühlung.</string>
+    <string name="assets_add_cta">Anlage hinzufügen</string>
+    <string name="tickets_export_csv">CSV exportieren</string>
+    <string name="tickets_export_text">Text teilen</string>
+    <string name="tickets_export_pdf">PDF-Bericht (Pro)</string>
+    <string name="tickets_import_json">JSON importieren</string>
+    <string name="tickets_delete_confirm_title">Servicebericht löschen?</string>
+    <string name="tickets_delete_confirm_body">Bericht für %1$s entfernen? Dieser lokale Eintrag kann nicht wiederhergestellt werden.</string>
+    <string name="tickets_delete_action">Löschen</string>
+    <string name="tickets_cancel_action">Abbrechen</string>
+    <string name="tickets_save_title">Servicemessung erfassen</string>
+    <string name="tickets_customer_label">Kunde / Standort</string>
+    <string name="tickets_unit_label">Anlagenkennung (z. B. RTU-2)</string>
+    <string name="tickets_notes_label">Einsatznotizen</string>
+    <string name="tickets_save_confirm">Bericht speichern</string>
+
+    <!-- AI Nameplate Scanner -->
+    <string name="ai_title">KI-Typenschild- &amp; Fehlercode-Scanner</string>
+    <string name="ai_subtitle">Fotografieren oder wählen Sie ein Verflüssiger-Typenschild oder eine Störungsanzeige mit Gemini 2.5 Flash.</string>
+    <string name="ai_pick_photo">Typenschildfoto wählen</string>
+    <string name="ai_demo_sample">Beispiel-Verflüssiger scannen</string>
+    <string name="ai_analyzing">Typenschilddaten werden ausgewertet…</string>
+    <string name="ai_apply_to_manifold">Ins Manometer übernehmen</string>
+    <string name="ai_pro_badge">PRO · GEMINI 2.5 FLASH</string>
+    <string name="ai_offline_preview_note">Offline- / CI-Vorschaumodus: Ohne Cloud-KI wird ein deterministisches Praxisbeispiel angezeigt.</string>
+
+    <!-- Pro & Paywall -->
+    <string name="pro_title">FrostGauge Pro</string>
+    <string name="pro_subtitle">Entwickelt für Kälteanlagenbauer und Klimatechniker.</string>
+    <string name="pro_feature_ai">Gemini-KI-Auswertung für Typenschilder und Fehlercodes</string>
+    <string name="pro_feature_pdf">Kundenfertige PDF-Prüfberichte mit eigenem Profil</string>
+    <string name="pro_feature_sync">Cloud-Synchronisierung zwischen Android-Geräten</string>
+    <string name="pro_feature_assets">Unbegrenztes Anlagenbuch für Verbund- und RTU-Anlagen</string>
+    <string name="pro_plan_yearly">Pro Jährlich — 34,99 $/Jahr</string>
+    <string name="pro_plan_yearly_badge">BESTER WERT</string>
+    <string name="pro_plan_monthly">Pro Monatlich — 4,99 $/Monat</string>
+    <string name="pro_plan_lifetime">Lebenslange Lizenz — 59,99 $</string>
+    <string name="pro_restore_purchases">Käufe wiederherstellen</string>
+    <string name="pro_active_status">Pro aktiv</string>
+    <string name="pro_free_status">Kostenlose Offline-Version</string>
+    <string name="pro_billing_pending">Kauf wartet auf Bestätigung durch Google Play.</string>
+    <string name="pro_billing_unavailable">Play Billing ist offline nicht verfügbar. Bitte bei bestehender Verbindung zu Google Play erneut versuchen.</string>
+
+    <!-- Settings & Cloud Sync -->
+    <string name="settings_units_header">Einheiten &amp; Höhenlage</string>
+    <string name="settings_unit_imperial">Imperial (°F / PSIG)</string>
+    <string name="settings_unit_metric">Metrisch (°C / bar)</string>
+    <string name="settings_elevation_label">Standorthöhe (ft)</string>
+    <string name="settings_appearance_header">Instrumenten-Design</string>
+    <string name="settings_dynamic_color">Material You Dynamische Farben</string>
+    <string name="settings_dynamic_color_desc">Hintergrundbild-Palette statt der kryogenen Akzentfarben verwenden</string>
+    <string name="settings_cloud_header">Optionale Cloud-Sicherung (Pro)</string>
+    <string name="settings_sign_in_google">Mit Google anmelden</string>
+    <string name="settings_sign_out">Abmelden</string>
+    <string name="settings_sync_now">Berichte &amp; Anlagen jetzt synchronisieren</string>
+    <string name="settings_sync_offline_note" formatted="false">Manometer und PT-Tabellen arbeiten zu 100 % offline. Die Cloud-Anmeldung ist vollständig optional.</string>
+    <string name="settings_test_pro_preview">Debug- / Test-Pro-Vorschau</string>
+    <string name="settings_test_pro_preview_desc">Pro-Funktionen lokal für Offline-QA-Prüfung freischalten</string>
+    <string name="settings_privacy_policy">Datenschutzerklärung</string>
+    <string name="settings_version_label">Version %1$s</string>
+
+    <!-- Ongoing Rooftop Notification -->
+    <string name="notif_channel_name">Dach-Manometer-Telemetrie</string>
+    <string name="notif_channel_desc">Dauerhaftes Live-HUD für Soll-Überhitzung und Unterkühlung bei Arbeiten auf dem Dach</string>
+    <string name="notif_title">%1$s · %2$s</string>
+    <string name="notif_body">ND %1$s | HD %2$s | SH %3$s | SC %4$s</string>
+    <string name="notif_permission_hint">Aktivieren Sie Benachrichtigungen in den Systemeinstellungen, um das Dach-HUD anzuheften.</string>
+
+    <!-- Feedback & Errors -->
+    <string name="msg_ticket_saved">Messung unter Berichte gespeichert.</string>
+    <string name="msg_asset_saved">Anlage gespeichert.</string>
+    <string name="msg_export_ready">Bericht zum Teilen bereit.</string>
+    <string name="msg_import_success">%1$d Servicebericht(e) importiert.</string>
+    <string name="msg_import_error">Datei konnte nicht importiert werden. Bitte prüfen Sie auf gültiges FrostGauge-JSON innerhalb des Größenlimits.</string>
+    <string name="msg_sync_complete">Cloud-Synchronisierung abgeschlossen (%1$d Datensätze).</string>
+    <string name="msg_sync_requires_signin">Melden Sie sich zuerst mit Google an, um Cloud-Datensätze zu synchronisieren.</string>
+    <string name="action_close">Schließen</string>
+    <string name="action_save">Speichern</string>
+    <string name="action_upgrade_pro">Auf Pro upgraden</string>
+</resources>

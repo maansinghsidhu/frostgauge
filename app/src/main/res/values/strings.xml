@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FrostGauge</string>
+    <string name="app_tagline">Dual-Manifold Telemetry</string>
+
+    <!-- Navigation -->
+    <string name="nav_manifold">Manifold</string>
+    <string name="nav_pt_chart">PT Chart</string>
+    <string name="nav_tickets">Tickets</string>
+    <string name="nav_settings">Settings</string>
+
+    <!-- Shortcuts & Widget -->
+    <string name="shortcut_manifold_short">Manifold</string>
+    <string name="shortcut_manifold_long">Open Dual-Manifold Console</string>
+    <string name="shortcut_pt_short">PT Chart</string>
+    <string name="shortcut_pt_long">Offline Refrigerant PT Chart</string>
+    <string name="shortcut_tickets_short">Tickets</string>
+    <string name="shortcut_tickets_long">Service Tickets &amp; Assets</string>
+    <string name="widget_label">FrostGauge PT Quick Deck</string>
+    <string name="widget_description">Pinned refrigerant pressure-temperature quick slider</string>
+    <string name="widget_bubble">Bubble</string>
+    <string name="widget_dew">Dew</string>
+    <string name="widget_step_down">-5 PSI</string>
+    <string name="widget_step_up">+5 PSI</string>
+    <string name="widget_open_app">Open Console</string>
+
+    <!-- Manifold Screen -->
+    <string name="manifold_suction_title">SUCTION (LOW)</string>
+    <string name="manifold_liquid_title">LIQUID (HIGH)</string>
+    <string name="manifold_dew_sat">Dew Sat</string>
+    <string name="manifold_bubble_sat">Bubble Sat</string>
+    <string name="manifold_glide_band">Glide</string>
+    <string name="manifold_a2l_badge">A2L</string>
+    <string name="manifold_azeotrope_badge">Azeo</string>
+    <string name="manifold_superheat">Superheat</string>
+    <string name="manifold_subcooling">Subcooling</string>
+    <string name="manifold_target_sh">Target SH</string>
+    <string name="manifold_target_sc">Target SC</string>
+    <string name="manifold_suction_line_temp">Suction Line Temp</string>
+    <string name="manifold_liquid_line_temp">Liquid Line Temp</string>
+    <string name="manifold_metering_device">Metering Device</string>
+    <string name="manifold_txv">TXV / EEV</string>
+    <string name="manifold_fixed_orifice">Fixed Orifice</string>
+    <string name="manifold_indoor_wb">Indoor WB</string>
+    <string name="manifold_outdoor_db">Outdoor DB</string>
+    <string name="manifold_target_sc_input">Design SC</string>
+    <string name="manifold_verdict_header">Charge Health Verdict</string>
+    <string name="manifold_save_ticket">Log Reading</string>
+    <string name="manifold_pin_rooftop">Pin Rooftop HUD</string>
+    <string name="manifold_unpin_rooftop">Unpin HUD</string>
+    <string name="manifold_ai_scan">Scan Plate</string>
+    <string name="manifold_change_refrigerant">Select Refrigerant</string>
+    <string name="manifold_toggle_units">Toggle Units</string>
+
+    <!-- Charge Verdicts -->
+    <string name="verdict_optimal">OPTIMAL CHARGE</string>
+    <string name="verdict_undercharged">UNDERCHARGED</string>
+    <string name="verdict_overcharged">OVERCHARGED</string>
+    <string name="verdict_restriction">RESTRICTION / LOW AIRFLOW</string>
+    <string name="verdict_low_load">LOW AMBIENT / LOAD</string>
+    <string name="verdict_optimal_detail">Superheat and subcooling are within design tolerance for current conditions.</string>
+    <string name="verdict_undercharged_detail">High superheat with low subcooling indicates low refrigerant mass or vapor leak.</string>
+    <string name="verdict_overcharged_detail">Elevated subcooling with depressed superheat indicates excess charge or non-condensables.</string>
+    <string name="verdict_restriction_detail">High superheat paired with normal or high subcooling indicates metering restriction or low evaporator airflow.</string>
+    <string name="verdict_low_load_detail">Indoor/outdoor conditions fall outside standard fixed-orifice charging envelope.</string>
+
+    <!-- PT Chart Screen -->
+    <string name="pt_search_hint">Search 32 refrigerants (R-454B, R-32, R-410A…)</string>
+    <string name="pt_filter_all">All</string>
+    <string name="pt_filter_a2l">A2L</string>
+    <string name="pt_filter_hfc">HFC</string>
+    <string name="pt_filter_natural">Natural</string>
+    <string name="pt_filter_favorites">Pinned</string>
+    <string name="pt_col_temp">Temp</string>
+    <string name="pt_col_bubble">Bubble</string>
+    <string name="pt_col_dew">Dew</string>
+    <string name="pt_col_glide">Glide</string>
+    <string name="pt_load_into_manifold">Load in Manifold</string>
+    <string name="pt_pin_widget">Pin to Widget</string>
+    <string name="pt_pinned_widget">Pinned on Widget</string>
+    <string name="pt_empty_favorites">No pinned refrigerants yet. Star any blend to pin it here and to your Glance widget.</string>
+    <string name="pt_reset_filter">Show All Blends</string>
+    <string name="pt_elevation_note">Elevation compensated: %1$d ft</string>
+
+    <!-- Tickets & Assets Screen -->
+    <string name="tickets_tab_logs">Service Logs</string>
+    <string name="tickets_tab_assets">Equipment Assets</string>
+    <string name="tickets_empty_title">No Service Readings Logged</string>
+    <string name="tickets_empty_body">Adjust manifold pressures on the Console tab and tap Log Reading to record your first diagnostic session.</string>
+    <string name="tickets_empty_cta">Go to Manifold</string>
+    <string name="assets_empty_title">No Customer Units Saved</string>
+    <string name="assets_empty_body">Add an RTU or condenser nameplate or scan one with Gemini AI to track factory charge and design subcooling.</string>
+    <string name="assets_add_cta">Add Equipment Asset</string>
+    <string name="tickets_export_csv">Export CSV</string>
+    <string name="tickets_export_text">Share Text</string>
+    <string name="tickets_export_pdf">PDF Report (Pro)</string>
+    <string name="tickets_import_json">Import JSON</string>
+    <string name="tickets_delete_confirm_title">Delete Service Ticket?</string>
+    <string name="tickets_delete_confirm_body">Remove ticket for %1$s? This local record cannot be recovered.</string>
+    <string name="tickets_delete_action">Delete</string>
+    <string name="tickets_cancel_action">Cancel</string>
+    <string name="tickets_save_title">Log Service Reading</string>
+    <string name="tickets_customer_label">Customer / Site Name</string>
+    <string name="tickets_unit_label">Unit Tag (e.g. RTU-2)</string>
+    <string name="tickets_notes_label">Field Notes</string>
+    <string name="tickets_save_confirm">Save Ticket</string>
+
+    <!-- AI Nameplate Scanner -->
+    <string name="ai_title">AI Nameplate &amp; Fault Interpreter</string>
+    <string name="ai_subtitle">Snap or pick a condenser rating plate or controller fault display using Gemini 2.5 Flash.</string>
+    <string name="ai_pick_photo">Pick Nameplate Photo</string>
+    <string name="ai_demo_sample">Run Sample Condenser Scan</string>
+    <string name="ai_analyzing">Interpreting nameplate data…</string>
+    <string name="ai_apply_to_manifold">Apply to Manifold</string>
+    <string name="ai_pro_badge">PRO · GEMINI 2.5 FLASH</string>
+    <string name="ai_offline_preview_note">Offline / CI Preview Mode: deterministic field sample shown when cloud AI is unavailable.</string>
+
+    <!-- Pro & Paywall -->
+    <string name="pro_title">FrostGauge Pro</string>
+    <string name="pro_subtitle">Built for commercial refrigeration &amp; HVAC service techs.</string>
+    <string name="pro_feature_ai">Gemini AI nameplate photo &amp; fault-code parser</string>
+    <string name="pro_feature_pdf">Branded customer-ready PDF inspection reports</string>
+    <string name="pro_feature_sync">Multi-tech cloud sync across Android devices</string>
+    <string name="pro_feature_assets">Unlimited rack &amp; RTU equipment logbook</string>
+    <string name="pro_plan_yearly">Annual Pro — $34.99/yr</string>
+    <string name="pro_plan_yearly_badge">BEST VALUE</string>
+    <string name="pro_plan_monthly">Monthly Pro — $4.99/mo</string>
+    <string name="pro_plan_lifetime">Lifetime Unlock — $59.99</string>
+    <string name="pro_restore_purchases">Restore Purchases</string>
+    <string name="pro_active_status">Pro Active</string>
+    <string name="pro_free_status">Free Offline Tier</string>
+    <string name="pro_billing_pending">Purchase pending Google Play confirmation.</string>
+    <string name="pro_billing_unavailable">Play Billing unavailable offline. Try again when connected to Google Play.</string>
+
+    <!-- Settings & Cloud Sync -->
+    <string name="settings_units_header">Measurement &amp; Elevation</string>
+    <string name="settings_unit_imperial">Imperial (°F / PSIG)</string>
+    <string name="settings_unit_metric">Metric (°C / bar)</string>
+    <string name="settings_elevation_label">Site Elevation (ft)</string>
+    <string name="settings_appearance_header">Instrument Appearance</string>
+    <string name="settings_dynamic_color">Material You Dynamic Color</string>
+    <string name="settings_dynamic_color_desc">Use wallpaper palette instead of signature Cryogenic accents</string>
+    <string name="settings_cloud_header">Optional Cloud Backup (Pro)</string>
+    <string name="settings_sign_in_google">Sign In with Google</string>
+    <string name="settings_sign_out">Sign Out</string>
+    <string name="settings_sync_now">Sync Tickets &amp; Assets Now</string>
+    <string name="settings_sync_offline_note" formatted="false">Core manifold &amp; PT tools work 100% offline. Cloud sign-in is strictly optional.</string>
+    <string name="settings_test_pro_preview">Debug / Test Pro Preview</string>
+    <string name="settings_test_pro_preview_desc">Unlock Pro workflows locally for offline QA verification</string>
+    <string name="settings_privacy_policy">Privacy Policy</string>
+    <string name="settings_version_label">Version %1$s</string>
+
+    <!-- Ongoing Rooftop Notification -->
+    <string name="notif_channel_name">Rooftop Manifold Telemetry</string>
+    <string name="notif_channel_desc">Persistent live target superheat and subcooling HUD while working on rooftops</string>
+    <string name="notif_title">%1$s · %2$s</string>
+    <string name="notif_body">Low %1$s | High %2$s | SH %3$s | SC %4$s</string>
+    <string name="notif_permission_hint">Enable notifications in system settings to pin rooftop HUD.</string>
+
+    <!-- Feedback & Errors -->
+    <string name="msg_ticket_saved">Service reading saved to Tickets.</string>
+    <string name="msg_asset_saved">Equipment asset saved.</string>
+    <string name="msg_export_ready">Report ready to share.</string>
+    <string name="msg_import_success">Imported %1$d service ticket(s).</string>
+    <string name="msg_import_error">Could not import file. Ensure valid FrostGauge JSON within size limits.</string>
+    <string name="msg_sync_complete">Cloud sync complete (%1$d records).</string>
+    <string name="msg_sync_requires_signin">Sign in with Google first to sync cloud records.</string>
+    <string name="action_close">Close</string>
+    <string name="action_save">Save</string>
+    <string name="action_upgrade_pro">Upgrade to Pro</string>
+</resources>

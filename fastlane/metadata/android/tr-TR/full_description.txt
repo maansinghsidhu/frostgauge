@@ -1,0 +1,16 @@
+FrostGauge, HVAC/R servis teknisyenleri için geliştirilmiş hassas bir çift manifold telemetri konsolu ve çevrimdışı soğutucu akışkan PT tablosudur.
+
+Çatıda doğrudan kızgınlık, alt soğuma ve zeotropik sıcaklık kaymasını doğrulayın; sıfır reklam, sıfır zorunlu oturum açma ve anında çevrimdışı başlatma.
+
+TEMEL ÖZELLİKLER
+• 32+ Çevrimdışı Soğutucu Akışkan: A2L karışımları (R-454B, R-32, R-454A, R-454C, R-455A, R-1234yf, R-1234ze), HFC'ler (R-410A, R-404A, R-407C, R-134a, R-448A, R-449A), R-22 dönüşümleri, R-290, R-744 ve R-717 dahildir.
+• Kesin Kabarcık & Çiy Noktası Ayrımı: Doğru zeotropik karışım teşhisi için kızgınlık otomatik olarak buhar çiy doygunluğunu, alt soğuma ise sıvı kabarcık doygunluğunu referans alır.
+• İnteraktif Çift Manifold Tuvali: Canlı şarj sağlığı karar yayları (İdeal, Eksik Şarj, Fazla Şarj, Tıkanma) ile emiş ve likit basınçlarını ayarlayın.
+• TXV & Sabit Orifis Hedef Çözücü: İç ünite yaş termometre ve dış ünite kuru termometreden hedef kızgınlığı hesaplayın veya 14.000 ft rakım telafisi ile TXV alt soğumasını kilitleyin.
+• Çatı HUD'si & Glance Widget: Favori soğutucu akışkan PT kaydırıcınızı ana ekranınıza sabitleyin veya bildirim panelinizde canlı okumayı koruyun.
+• Servis Kayıtları & Sevk Dışa Aktarımları: Müşteri ölçümlerini yerel olarak kaydedin ve tek dokunuşla düz metin veya formül güvenli CSV tabloları dışa aktarın.
+
+PRO ÖZELLİKLER (İSTEĞE BAĞLI)
+• Gemini AI Etiket & Arıza Yorumlayıcı: Soğutucu akışkan, fabrika şarjı ve hedef alt soğumayı otomatik doldurmak için kondenser bilgi etiketini tarayın.
+• Markalı PDF Denetim Raporları: Müşteriye hazır soğutma teşhis PDF'leri oluşturun.
+• Çoklu Cihaz Bulut Eşitleme: Servis tabletleri ve telefonları arasında isteğe bağlı Google oturum açma yedeği.

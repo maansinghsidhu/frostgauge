@@ -1,0 +1,16 @@
+FrostGauge é um console de telemetria de manifold duplo de precisão e tabela PT de fluidos refrigerantes offline desenvolvido para técnicos de HVAC/R.
+
+Verifique superaquecimento, sub-resfriamento e glide térmico em misturas zeotrópicas diretamente na cobertura — zero anúncios, sem cadastro obrigatório e abertura instantânea offline.
+
+RECURSOS PRINCIPAIS
+• Mais de 32 refrigerantes offline: Inclui misturas A2L (R-454B, R-32, R-454A, R-454C, R-455A, R-1234yf, R-1234ze), HFCs (R-410A, R-404A, R-407C, R-134a, R-448A, R-449A), substitutos do R-22, R-290, R-744 e R-717.
+• Separação exata de bolha e orvalho: O superaquecimento usa automaticamente a saturação de vapor (orvalho) e o sub-resfriamento usa a de líquido (bolha) para diagnóstico preciso de misturas zeotrópicas.
+• Manifold duplo interativo: Ajuste as pressões de sucção e líquido com arcos ao vivo de diagnóstico da carga (Ideal, Subcarga, Sobrecarga, Restrição).
+• Calculador para TXV e orifício fixo: Calcule o superaquecimento alvo pelo bulbo úmido interno e bulbo seco externo ou trave o sub-resfriamento alvo de TXV, com compensação de altitude até 14.000 ft.
+• HUD de cobertura e widget Glance: Fixe seu fluido favorito na tela inicial ou mantenha as leituras ao vivo fixadas na barra de notificações.
+• Ordens de serviço e exportação: Registre medições localmente e exporte texto simples ou planilhas CSV seguras com um toque.
+
+RECURSOS PRO (OPCIONAIS)
+• Leitor IA Gemini de placas e falhas: Fotografe ou escolha a placa da condensadora para preencher fluido, carga de fábrica e sub-resfriamento alvo.
+• Relatórios PDF personalizados: Gere laudos técnicos de inspeção em PDF prontos para enviar ao cliente.
+• Sincronização em nuvem multi-dispositivo: Backup opcional com login Google entre tablets e celulares de campo.

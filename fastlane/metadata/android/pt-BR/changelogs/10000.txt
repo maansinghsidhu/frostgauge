@@ -1,0 +1,1 @@
+Lançamento v1.0.0: Console de manifold duplo para superaquecimento e sub-resfriamento, mais de 32 fluidos refrigerantes offline (incluindo R-454B e R-32) com glide de bolha/orvalho, widget PT Glance, HUD de cobertura na notificação, exportação CSV/PDF e leitor de placas com IA Gemini opcional.

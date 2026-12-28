@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FrostGauge</string>
+    <string name="app_tagline">Çift Manifold Telemetrisi</string>
+
+    <!-- Navigation -->
+    <string name="nav_manifold">Manifold</string>
+    <string name="nav_pt_chart">PT Tablosu</string>
+    <string name="nav_tickets">Kayıtlar</string>
+    <string name="nav_settings">Ayarlar</string>
+
+    <!-- Shortcuts & Widget -->
+    <string name="shortcut_manifold_short">Manifold</string>
+    <string name="shortcut_manifold_long">Çift Manifold Konsolunu Aç</string>
+    <string name="shortcut_pt_short">PT Tablosu</string>
+    <string name="shortcut_pt_long">Çevrimdışı Soğutucu Akışkan PT Tablosu</string>
+    <string name="shortcut_tickets_short">Kayıtlar</string>
+    <string name="shortcut_tickets_long">Servis Kayıtları &amp; Varlıklar</string>
+    <string name="widget_label">FrostGauge PT Hızlı Deste</string>
+    <string name="widget_description">Sabitlenmiş soğutucu akışkan basınç-sıcaklık hızlı kaydırıcısı</string>
+    <string name="widget_bubble">Kabarcık</string>
+    <string name="widget_dew">Çiy</string>
+    <string name="widget_step_down">-5 PSI</string>
+    <string name="widget_step_up">+5 PSI</string>
+    <string name="widget_open_app">Konsolu Aç</string>
+
+    <!-- Manifold Screen -->
+    <string name="manifold_suction_title">EMİŞ (ALÇAK)</string>
+    <string name="manifold_liquid_title">LİKİT (YÜKSEK)</string>
+    <string name="manifold_dew_sat">Çiy Doygunluğu</string>
+    <string name="manifold_bubble_sat">Kabarcık Doygunluğu</string>
+    <string name="manifold_glide_band">Kayma (Glide)</string>
+    <string name="manifold_a2l_badge">A2L</string>
+    <string name="manifold_azeotrope_badge">Azeo</string>
+    <string name="manifold_superheat">Kızgınlık (SH)</string>
+    <string name="manifold_subcooling">Alt Soğuma (SC)</string>
+    <string name="manifold_target_sh">Hedef SH</string>
+    <string name="manifold_target_sc">Hedef SC</string>
+    <string name="manifold_suction_line_temp">Emiş Hattı Sıcaklığı</string>
+    <string name="manifold_liquid_line_temp">Likit Hattı Sıcaklığı</string>
+    <string name="manifold_metering_device">Genleşme Cihazı</string>
+    <string name="manifold_txv">TXV / EEV</string>
+    <string name="manifold_fixed_orifice">Sabit Orifis</string>
+    <string name="manifold_indoor_wb">İç Ünite Yaş Termometre</string>
+    <string name="manifold_outdoor_db">Dış Ünite Kuru Termometre</string>
+    <string name="manifold_target_sc_input">Tasarım SC</string>
+    <string name="manifold_verdict_header">Şarj Sağlığı Kararı</string>
+    <string name="manifold_save_ticket">Ölçümü Kaydet</string>
+    <string name="manifold_pin_rooftop">Çatı HUD\'sini Sabitle</string>
+    <string name="manifold_unpin_rooftop">HUD Sabitlemesini Kaldır</string>
+    <string name="manifold_ai_scan">Etiketi Tara</string>
+    <string name="manifold_change_refrigerant">Soğutucu Akışkan Seç</string>
+    <string name="manifold_toggle_units">Birimleri Değiştir</string>
+
+    <!-- Charge Verdicts -->
+    <string name="verdict_optimal">İDEAL ŞARJ</string>
+    <string name="verdict_undercharged">EKSİK ŞARJLI</string>
+    <string name="verdict_overcharged">FAZLA ŞARJLI</string>
+    <string name="verdict_restriction">TIBANMA / DÜŞÜK HAVA AKIŞI</string>
+    <string name="verdict_low_load">DÜŞÜK ORTAM / YÜK</string>
+    <string name="verdict_optimal_detail">Kızgınlık ve alt soğuma değerleri mevcut koşullar için tasarım toleransları içindedir.</string>
+    <string name="verdict_undercharged_detail">Düşük alt soğuma ile birlikte yüksek kızgınlık, düşük soğutucu akışkan miktarını veya gaz kaçağını gösterir.</string>
+    <string name="verdict_overcharged_detail">Bastırılmış kızgınlık ile yüksek alt soğuma, aşırı şarjı veya yoğuşmayan gazları gösterir.</string>
+    <string name="verdict_restriction_detail">Normal veya yüksek alt soğuma eşliğinde yüksek kızgınlık, genleşme tıkanıklığını veya düşük evaporatör hava akışını gösterir.</string>
+    <string name="verdict_low_load_detail">İç/dış mekan koşulları standart sabit orifis şarj aralığının dışındadır.</string>
+
+    <!-- PT Chart Screen -->
+    <string name="pt_search_hint">32 soğutucu akışkan ara (R-454B, R-32, R-410A…)</string>
+    <string name="pt_filter_all">Tümü</string>
+    <string name="pt_filter_a2l">A2L</string>
+    <string name="pt_filter_hfc">HFC</string>
+    <string name="pt_filter_natural">Doğal</string>
+    <string name="pt_filter_favorites">Sabitlenenler</string>
+    <string name="pt_col_temp">Sıcaklık</string>
+    <string name="pt_col_bubble">Kabarcık</string>
+    <string name="pt_col_dew">Çiy</string>
+    <string name="pt_col_glide">Kayma</string>
+    <string name="pt_load_into_manifold">Manifolde Yükle</string>
+    <string name="pt_pin_widget">Widget\'a Sabitle</string>
+    <string name="pt_pinned_widget">Widget\'a Sabitlendi</string>
+    <string name="pt_empty_favorites">Henüz sabitlenmiş soğutucu akışkan yok. Buraya ve Glance widget\'ınıza sabitlemek için herhangi bir karışıma yıldız verin.</string>
+    <string name="pt_reset_filter">Tüm Karışımları Göster</string>
+    <string name="pt_elevation_note">Rakım telafisi: %1$d ft</string>
+
+    <!-- Tickets & Assets Screen -->
+    <string name="tickets_tab_logs">Servis Kayıtları</string>
+    <string name="tickets_tab_assets">Cihaz Varlıkları</string>
+    <string name="tickets_empty_title">Kaydedilmiş Servis Ölçümü Yok</string>
+    <string name="tickets_empty_body">Konsol sekmesinde manifold basınçlarını ayarlayın ve ilk teşhis oturumunuzu kaydetmek için Ölçümü Kaydet\'e dokunun.</string>
+    <string name="tickets_empty_cta">Manifolde Git</string>
+    <string name="assets_empty_title">Kaydedilmiş Müşteri Ünitesi Yok</string>
+    <string name="assets_empty_body">Fabrika şarjını ve tasarım alt soğumasını takip etmek için bir RTU/kondenser etiketi ekleyin veya Gemini AI ile tarayın.</string>
+    <string name="assets_add_cta">Cihaz Varlığı Ekle</string>
+    <string name="tickets_export_csv">CSV Dışa Aktar</string>
+    <string name="tickets_export_text">Metin Olarak Paylaş</string>
+    <string name="tickets_export_pdf">PDF Raporu (Pro)</string>
+    <string name="tickets_import_json">JSON İçe Aktar</string>
+    <string name="tickets_delete_confirm_title">Servis Kaydı Silinsin mi?</string>
+    <string name="tickets_delete_confirm_body">%1$s için kayıt silinsin mi? Bu yerel kayıt kurtarılamaz.</string>
+    <string name="tickets_delete_action">Sil</string>
+    <string name="tickets_cancel_action">İptal</string>
+    <string name="tickets_save_title">Servis Ölçümünü Kaydet</string>
+    <string name="tickets_customer_label">Müşteri / Tesis Adı</string>
+    <string name="tickets_unit_label">Ünitesi Etiketi (örn. RTU-2)</string>
+    <string name="tickets_notes_label">Saha Notları</string>
+    <string name="tickets_save_confirm">Kaydı Kaydet</string>
+
+    <!-- AI Nameplate Scanner -->
+    <string name="ai_title">Yapay Zeka Etiket &amp; Arıza Yorumlayıcı</string>
+    <string name="ai_subtitle">Gemini 2.5 Flash kullanarak kondenser bilgi etiketinin veya kart arıza ekranının fotoğrafını çekin veya seçin.</string>
+    <string name="ai_pick_photo">Etiket Fotoğrafı Seç</string>
+    <string name="ai_demo_sample">Örnek Kondenser Taraması Çalıştır</string>
+    <string name="ai_analyzing">Etiket verileri yorumlanıyor…</string>
+    <string name="ai_apply_to_manifold">Manifolde Uygula</string>
+    <string name="ai_pro_badge">PRO · GEMINI 2.5 FLASH</string>
+    <string name="ai_offline_preview_note">Çevrimdışı / CI Önizleme Modu: Bulut yapay zekası olmadığında deterministik saha örneği gösterilir.</string>
+
+    <!-- Pro & Paywall -->
+    <string name="pro_title">FrostGauge Pro</string>
+    <string name="pro_subtitle">Ticari soğutma &amp; HVAC servis teknisyenleri için geliştirildi.</string>
+    <string name="pro_feature_ai">Gemini AI etiket fotoğrafı &amp; arıza kodu ayrıştırıcısı</string>
+    <string name="pro_feature_pdf">Müşteriye hazır markalı PDF denetim raporları</string>
+    <string name="pro_feature_sync">Android cihazlar arasında çoklu teknisyen bulut senkronizasyonu</string>
+    <string name="pro_feature_assets">Sınırsız rack &amp; RTU ekipman günlüğü</string>
+    <string name="pro_plan_yearly">Yıllık Pro — $34.99/yıl</string>
+    <string name="pro_plan_yearly_badge">EN İYİ DEĞER</string>
+    <string name="pro_plan_monthly">Aylık Pro — $4.99/ay</string>
+    <string name="pro_plan_lifetime">Ömür Boyu Kilit Açma — $59.99</string>
+    <string name="pro_restore_purchases">Satın Alımları Geri Yükle</string>
+    <string name="pro_active_status">Pro Aktif</string>
+    <string name="pro_free_status">Ücretsiz Çevrimdışı Sürüm</string>
+    <string name="pro_billing_pending">Google Play onayı bekleniyor.</string>
+    <string name="pro_billing_unavailable">Play Faturalandırma çevrimdışı kullanılamıyor. Google Play\'e bağlıyken tekrar deneyin.</string>
+
+    <!-- Settings & Cloud Sync -->
+    <string name="settings_units_header">Ölçü Birimleri &amp; Rakım</string>
+    <string name="settings_unit_imperial">İngiliz (°F / PSIG)</string>
+    <string name="settings_unit_metric">Metrik (°C / bar)</string>
+    <string name="settings_elevation_label">Tesis Rakımı (ft)</string>
+    <string name="settings_appearance_header">Arayüz Görünümü</string>
+    <string name="settings_dynamic_color">Material You Dinamik Renk</string>
+    <string name="settings_dynamic_color_desc">Kriyojenik imza vurguları yerine duvar kağıdı paletini kullan</string>
+    <string name="settings_cloud_header">İsteğe Bağlı Bulut Yedekleme (Pro)</string>
+    <string name="settings_sign_in_google">Google ile Oturum Aç</string>
+    <string name="settings_sign_out">Oturumu Kapat</string>
+    <string name="settings_sync_now">Kayıtları &amp; Varlıkları Şimdi Eşitle</string>
+    <string name="settings_sync_offline_note" formatted="false">Temel manifold &amp; PT araçları %100 çevrimdışı çalışır. Bulut oturumu tamamen isteğe bağlıdır.</string>
+    <string name="settings_test_pro_preview">Hata Ayıkla / Pro Önizlemesini Test Et</string>
+    <string name="settings_test_pro_preview_desc">Çevrimdışı QA doğrulaması için Pro iş akışlarını yerel olarak açın</string>
+    <string name="settings_privacy_policy">Gizlilik Politikası</string>
+    <string name="settings_version_label">Sürüm %1$s</string>
+
+    <!-- Ongoing Rooftop Notification -->
+    <string name="notif_channel_name">Çatı Manifold Telemetrisi</string>
+    <string name="notif_channel_desc">Çatılarda çalışırken sürekli canlı hedef kızgınlık ve alt soğuma HUD\'si</string>
+    <string name="notif_title">%1$s · %2$s</string>
+    <string name="notif_body">Alçak %1$s | Yüksek %2$s | SH %3$s | SC %4$s</string>
+    <string name="notif_permission_hint">Çatı HUD\'sini sabitlemek için sistem ayarlarından bildirimleri etkinleştirin.</string>
+
+    <!-- Feedback & Errors -->
+    <string name="msg_ticket_saved">Servis ölçümü Kayıtlara kaydedildi.</string>
+    <string name="msg_asset_saved">Cihaz varlığı kaydedildi.</string>
+    <string name="msg_export_ready">Rapor paylaşılmaya hazır.</string>
+    <string name="msg_import_success">%1$d servis kaydı başarıyla içe aktarıldı.</string>
+    <string name="msg_import_error">Dosya içe aktarılamadı. Boyut sınırları içinde geçerli bir FrostGauge JSON dosyası olduğundan emin olun.</string>
+    <string name="msg_sync_complete">Bulut eşitlemesi tamamlandı (%1$d kayıt).</string>
+    <string name="msg_sync_requires_signin">Bulut kayıtlarını eşitlemek için önce Google ile oturum açın.</string>
+    <string name="action_close">Kapat</string>
+    <string name="action_save">Kaydet</string>
+    <string name="action_upgrade_pro">Pro\'ya Yükselt</string>
+</resources>

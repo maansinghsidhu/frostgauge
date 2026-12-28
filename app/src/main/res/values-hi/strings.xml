@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FrostGauge</string>
+    <string name="app_tagline">डुअल-मैनifold टेलीमेट्री</string>
+
+    <!-- Navigation -->
+    <string name="nav_manifold">मैनifold</string>
+    <string name="nav_pt_chart">PT चार्ट</string>
+    <string name="nav_tickets">टिकट</string>
+    <string name="nav_settings">सेटिंग्स</string>
+
+    <!-- Shortcuts & Widget -->
+    <string name="shortcut_manifold_short">मैनifold</string>
+    <string name="shortcut_manifold_long">डुअल-मैनifold कंसोल खोलें</string>
+    <string name="shortcut_pt_short">PT चार्ट</string>
+    <string name="shortcut_pt_long">ऑफ़लाइन रेफ्रिजरेटर PT चार्ट</string>
+    <string name="shortcut_tickets_short">टिकट</string>
+    <string name="shortcut_tickets_long">सर्विस टिकट और एसेट</string>
+    <string name="widget_label">FrostGauge PT क्विक डेक</string>
+    <string name="widget_description">पिन किया हुआ रेफ्रिजरेंट प्रेशर-टेंपरेचर क्विक स्लाइडर</string>
+    <string name="widget_bubble">बबल</string>
+    <string name="widget_dew">ड्यू</string>
+    <string name="widget_step_down">-5 PSI</string>
+    <string name="widget_step_up">+5 PSI</string>
+    <string name="widget_open_app">कंसोल खोलें</string>
+
+    <!-- Manifold Screen -->
+    <string name="manifold_suction_title">सक्शन (लो)</string>
+    <string name="manifold_liquid_title">लिक्विड (हाई)</string>
+    <string name="manifold_dew_sat">ड्यू सैचुरेशन</string>
+    <string name="manifold_bubble_sat">बबल सैचुरेशन</string>
+    <string name="manifold_glide_band">ग्लाइड</string>
+    <string name="manifold_a2l_badge">A2L</string>
+    <string name="manifold_azeotrope_badge">Azeo</string>
+    <string name="manifold_superheat">सुपरहीट</string>
+    <string name="manifold_subcooling">सबकूलिंग</string>
+    <string name="manifold_target_sh">टारगेट SH</string>
+    <string name="manifold_target_sc">टारगेट SC</string>
+    <string name="manifold_suction_line_temp">सक्शन लाइन तापमान</string>
+    <string name="manifold_liquid_line_temp">लिक्विड लाइन तापमान</string>
+    <string name="manifold_metering_device">मीटरिंग डिवाइस</string>
+    <string name="manifold_txv">TXV / EEV</string>
+    <string name="manifold_fixed_orifice">फिक्स्ड ओरिफिस</string>
+    <string name="manifold_indoor_wb">इनडोर WB</string>
+    <string name="manifold_outdoor_db">आउटडोर DB</string>
+    <string name="manifold_target_sc_input">डिज़ाइन SC</string>
+    <string name="manifold_verdict_header">चार्ज स्वास्थ्य निर्णय</string>
+    <string name="manifold_save_ticket">रीडिंग लॉग करें</string>
+    <string name="manifold_pin_rooftop">रूटटॉप HUD पिन करें</string>
+    <string name="manifold_unpin_rooftop">HUD अनपिन करें</string>
+    <string name="manifold_ai_scan">प्लेट स्कैन करें</string>
+    <string name="manifold_change_refrigerant">रेफ्रिजरेंट चुनें</string>
+    <string name="manifold_toggle_units">यूनिट बदलें</string>
+
+    <!-- Charge Verdicts -->
+    <string name="verdict_optimal">इष्टतम चार्ज (OPTIMAL)</string>
+    <string name="verdict_undercharged">कम चार्ज (UNDERCHARGED)</string>
+    <string name="verdict_overcharged">अधिक चार्ज (OVERCHARGED)</string>
+    <string name="verdict_restriction">प्रतिबंध / कम एयरफ़्लो</string>
+    <string name="verdict_low_load">कम परिवेश / लोड</string>
+    <string name="verdict_optimal_detail">वर्तमान स्थितियों के लिए सुपरहीट और सबकूलिंग डिज़ाइन सहिष्णुता के भीतर हैं।</string>
+    <string name="verdict_undercharged_detail">कम सबकूलिंग के साथ उच्च सुपरहीट कम रेफ्रिजरेंट द्रव्यमान या वाष्प रिसाव को इंगित करता है।</string>
+    <string name="verdict_overcharged_detail">घटे हुए सुपरहीट के साथ बढ़ा हुआ सबकूलिंग अतिरिक्त चार्ज या गैर-संघने योग्य गैसों को दर्शाता है।</string>
+    <string name="verdict_restriction_detail">सामान्य या उच्च सबकूलिंग के साथ जुड़ा उच्च सुपरहीट मीटरिंग प्रतिबंध या कम वाष्पित एयरफ़्लो दर्शाता है।</string>
+    <string name="verdict_low_load_detail">इनडोर/आउटडोर स्थितियां मानक फिक्स्ड-ओरिफिस चार्जिंग सीमा से बाहर हैं।</string>
+
+    <!-- PT Chart Screen -->
+    <string name="pt_search_hint">32 रेफ्रिजरेंट खोजें (R-454B, R-32, R-410A…)</string>
+    <string name="pt_filter_all">सभी</string>
+    <string name="pt_filter_a2l">A2L</string>
+    <string name="pt_filter_hfc">HFC</string>
+    <string name="pt_filter_natural">प्राकृतिक</string>
+    <string name="pt_filter_favorites">पिन किए गए</string>
+    <string name="pt_col_temp">तापमान</string>
+    <string name="pt_col_bubble">बबल</string>
+    <string name="pt_col_dew">ड्यू</string>
+    <string name="pt_col_glide">ग्लाइड</string>
+    <string name="pt_load_into_manifold">मैनifold में लोड करें</string>
+    <string name="pt_pin_widget">विजेट पर पिन करें</string>
+    <string name="pt_pinned_widget">विजेट पर पिन किया गया</string>
+    <string name="pt_empty_favorites">अभी तक कोई पिन किया गया रेफ्रिजरेंट नहीं। इसे यहाँ और अपने Glance विजेट पर पिन करने के लिए किसी भी ब्लेंड पर स्टार लगाएं।</string>
+    <string name="pt_reset_filter">सभी ब्लेंड दिखाएं</string>
+    <string name="pt_elevation_note">ऊंचाई क्षतिपूर्ति: %1$d फीट</string>
+
+    <!-- Tickets & Assets Screen -->
+    <string name="tickets_tab_logs">सर्विस लॉग</string>
+    <string name="tickets_tab_assets">उपकरण एसेट</string>
+    <string name="tickets_empty_title">कोई सर्विस रीडिंग लॉग नहीं की गई</string>
+    <string name="tickets_empty_body">कंसोल टैब पर मैनifold दबाव समायोजित करें और अपना पहला डायग्नोस्टिक सत्र रिकॉर्ड करने के लिए रीडिंग लॉग करें टैप करें।</string>
+    <string name="tickets_empty_cta">मैनifold पर जाएं</string>
+    <string name="assets_empty_title">कोई ग्राहक यूनिट सहेजी नहीं गई</string>
+    <string name="assets_empty_body">फैक्ट्री चार्ज और डिज़ाइन सबकूलिंग को ट्रैक करने के लिए RTU या कंडेंसर नेमप्लेट जोड़ें या Gemini AI से स्कैन करें।</string>
+    <string name="assets_add_cta">उपकरण एसेट जोड़ें</string>
+    <string name="tickets_export_csv">CSV निर्यात करें</string>
+    <string name="tickets_export_text">टेक्स्ट साझा करें</string>
+    <string name="tickets_export_pdf">PDF रिपोर्ट (Pro)</string>
+    <string name="tickets_import_json">JSON आयात करें</string>
+    <string name="tickets_delete_confirm_title">सर्विस टिकट हटाएं?</string>
+    <string name="tickets_delete_confirm_body">%1$s के लिए टिकट हटाएं? यह स्थानीय रिकॉर्ड पुनर्प्राप्त नहीं किया जा सकता है।</string>
+    <string name="tickets_delete_action">हटाएं</string>
+    <string name="tickets_cancel_action">रद्द करें</string>
+    <string name="tickets_save_title">सर्विस रीडिंग लॉग करें</string>
+    <string name="tickets_customer_label">ग्राहक / साइट का नाम</string>
+    <string name="tickets_unit_label">यूनिट टैग (जैसे RTU-2)</string>
+    <string name="tickets_notes_label">फ़ील्ड नोट्स</string>
+    <string name="tickets_save_confirm">टिकट सहेजें</string>
+
+    <!-- AI Nameplate Scanner -->
+    <string name="ai_title">AI नेमप्लेट और फॉल्ट इंटरप्रेटर</string>
+    <string name="ai_subtitle">Gemini 2.5 Flash का उपयोग करके कंडेनसर रेटिंग प्लेट या नियंत्रक फॉल्ट डिस्प्ले की फोटो लें या चुनें।</string>
+    <string name="ai_pick_photo">नेमप्लेट फोटो चुनें</string>
+    <string name="ai_demo_sample">नमूना कंडेनसर स्कैन चलाएं</string>
+    <string name="ai_analyzing">नेमप्लेट डेटा की व्याख्या की जा रही है…</string>
+    <string name="ai_apply_to_manifold">मैनifold पर लागू करें</string>
+    <string name="ai_pro_badge">PRO · GEMINI 2.5 FLASH</string>
+    <string name="ai_offline_preview_note">ऑफ़लाइन / CI पूर्वावलोकन मोड: जब क्लाउड AI उपलब्ध नहीं होता है तो deterministic फ़ील्ड नमूना दिखाया जाता है।</string>
+
+    <!-- Pro & Paywall -->
+    <string name="pro_title">FrostGauge Pro</string>
+    <string name="pro_subtitle">वाणिज्यिक प्रशीतन और HVAC सर्विस तकनीशियनों के लिए निर्मित।</string>
+    <string name="pro_feature_ai">Gemini AI नेमप्लेट फोटो और फॉल्ट-कोड पार्सर</string>
+    <string name="pro_feature_pdf">ब्रांडेड ग्राहक-तैयार PDF निरीक्षण रिपोर्ट</string>
+    <string name="pro_feature_sync">Android उपकरणों के बीच मल्टी-टेक क्लाउड सिंक</string>
+    <string name="pro_feature_assets">असीमित रैक और RTU उपकरण लॉगबुक</string>
+    <string name="pro_plan_yearly">वार्षिक Pro — $34.99/वर्ष</string>
+    <string name="pro_plan_yearly_badge">सर्वश्रेष्ठ मूल्य</string>
+    <string name="pro_plan_monthly">मासिक Pro — $4.99/माह</string>
+    <string name="pro_plan_lifetime">आजीवन अनलॉक — $59.99</string>
+    <string name="pro_restore_purchases">खरीदारी पुनर्स्थापित करें</string>
+    <string name="pro_active_status">Pro सक्रिय</string>
+    <string name="pro_free_status">निःशुल्क ऑफ़लाइन टियर</string>
+    <string name="pro_billing_pending">Google Play पुष्टि लंबित है।</string>
+    <string name="pro_billing_unavailable">Play बिलिंग ऑफ़लाइन उपलब्ध नहीं है। Google Play से कनेक्ट होने पर पुनः प्रयास करें।</string>
+
+    <!-- Settings & Cloud Sync -->
+    <string name="settings_units_header">माप और ऊंचाई</string>
+    <string name="settings_unit_imperial">इंपीरियल (°F / PSIG)</string>
+    <string name="settings_unit_metric">मैट्रिक (°C / bar)</string>
+    <string name="settings_elevation_label">साइट की ऊंचाई (फीट)</string>
+    <string name="settings_appearance_header">उपकरण दिखावट</string>
+    <string name="settings_dynamic_color">Material You डायनेमिक रंग</string>
+    <string name="settings_dynamic_color_desc">हस्ताक्षर Cryogenic रंगों के बजाय वॉलपेपर पैलेट का उपयोग करें</string>
+    <string name="settings_cloud_header">वैकल्पिक क्लाउड बैकअप (Pro)</string>
+    <string name="settings_sign_in_google">Google से साइन इन करें</string>
+    <string name="settings_sign_out">साइन आउट करें</string>
+    <string name="settings_sync_now">टिकट और एसेट अभी सिंक करें</string>
+    <string name="settings_sync_offline_note" formatted="false">कोर मैनifold और PT उपकरण 100% ऑफ़लाइन काम करते हैं। क्लाउड साइन-इन पूरी तरह से वैकल्पिक है।</string>
+    <string name="settings_test_pro_preview">डिबग / टेस्ट Pro पूर्वावलोकन</string>
+    <string name="settings_test_pro_preview_desc">ऑफ़लाइन QA सत्यापन के लिए स्थानीय रूप से Pro वर्कफ़्लो अनलॉक करें</string>
+    <string name="settings_privacy_policy">गोपनीयता नीति</string>
+    <string name="settings_version_label">संस्करण %1$s</string>
+
+    <!-- Ongoing Rooftop Notification -->
+    <string name="notif_channel_name">रूटटॉप मैनifold टेलीमेट्री</string>
+    <string name="notif_channel_desc">छतों पर काम करते समय लगातार लाइव टारगेट सुपरहीट और सबकूलिंग HUD</string>
+    <string name="notif_title">%1$s · %2$s</string>
+    <string name="notif_body">लो %1$s | हाई %2$s | SH %3$s | SC %4$s</string>
+    <string name="notif_permission_hint">रूटटॉप HUD पिन करने के लिए सिस्टम सेटिंग्स में सूचनाएं सक्षम करें।</string>
+
+    <!-- Feedback & Errors -->
+    <string name="msg_ticket_saved">सर्विस रीडिंग टिकट में सहेजी गई।</string>
+    <string name="msg_asset_saved">उपकरण एसेट सहेजा गया।</string>
+    <string name="msg_export_ready">रिपोर्ट साझा करने के लिए तैयार है।</string>
+    <string name="msg_import_success">%1$d सर्विस टिकट आयात किए गए।</string>
+    <string name="msg_import_error">फ़ाइल आयात नहीं की जा सकी। आकार सीमा के भीतर वैध FrostGauge JSON सुनिश्चित करें।</string>
+    <string name="msg_sync_complete">क्लाउड सिंक पूर्ण (%1$d रिकॉर्ड)।</string>
+    <string name="msg_sync_requires_signin">क्लाउड रिकॉर्ड सिंक करने के लिए पहले Google से साइन इन करें।</string>
+    <string name="action_close">बंद करें</string>
+    <string name="action_save">सहेजें</string>
+    <string name="action_upgrade_pro">Pro में अपग्रेड करें</string>
+</resources>

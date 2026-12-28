@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">FrostGauge</string>
+    <string name="app_tagline">Telemetria de Manifold Duplo</string>
+
+    <!-- Navigation -->
+    <string name="nav_manifold">Manifold</string>
+    <string name="nav_pt_chart">Tabela PT</string>
+    <string name="nav_tickets">Ordens</string>
+    <string name="nav_settings">Ajustes</string>
+
+    <!-- Shortcuts & Widget -->
+    <string name="shortcut_manifold_short">Manifold</string>
+    <string name="shortcut_manifold_long">Abrir console de manifold duplo</string>
+    <string name="shortcut_pt_short">Tabela PT</string>
+    <string name="shortcut_pt_long">Tabela PT de refrigerantes offline</string>
+    <string name="shortcut_tickets_short">Ordens</string>
+    <string name="shortcut_tickets_long">Ordens de serviço e equipamentos</string>
+    <string name="widget_label">Painel rápido PT FrostGauge</string>
+    <string name="widget_description">Controle rápido de pressão e temperatura do fluido refrigerante fixado</string>
+    <string name="widget_bubble">Bolha</string>
+    <string name="widget_dew">Orvalho</string>
+    <string name="widget_step_down">-5 PSI</string>
+    <string name="widget_step_up">+5 PSI</string>
+    <string name="widget_open_app">Abrir console</string>
+
+    <!-- Manifold Screen -->
+    <string name="manifold_suction_title">SUCÇÃO (BAIXA)</string>
+    <string name="manifold_liquid_title">LÍQUIDO (ALTA)</string>
+    <string name="manifold_dew_sat">Sat. orvalho</string>
+    <string name="manifold_bubble_sat">Sat. bolha</string>
+    <string name="manifold_glide_band">Glide</string>
+    <string name="manifold_a2l_badge">A2L</string>
+    <string name="manifold_azeotrope_badge">Azeo</string>
+    <string name="manifold_superheat">Superaquecimento</string>
+    <string name="manifold_subcooling">Sub-resfriamento</string>
+    <string name="manifold_target_sh">SH alvo</string>
+    <string name="manifold_target_sc">SC alvo</string>
+    <string name="manifold_suction_line_temp">Temp. linha de sucção</string>
+    <string name="manifold_liquid_line_temp">Temp. linha de líquido</string>
+    <string name="manifold_metering_device">Dispositivo de expansão</string>
+    <string name="manifold_txv">TXV / EEV</string>
+    <string name="manifold_fixed_orifice">Orifício fixo</string>
+    <string name="manifold_indoor_wb">BU interno</string>
+    <string name="manifold_outdoor_db">BS externo</string>
+    <string name="manifold_target_sc_input">SC projeto</string>
+    <string name="manifold_verdict_header">Diagnóstico da carga</string>
+    <string name="manifold_save_ticket">Registrar leitura</string>
+    <string name="manifold_pin_rooftop">Fixar HUD cobertura</string>
+    <string name="manifold_unpin_rooftop">Desafixar HUD</string>
+    <string name="manifold_ai_scan">Ler placa</string>
+    <string name="manifold_change_refrigerant">Selecionar fluido</string>
+    <string name="manifold_toggle_units">Alternar unidades</string>
+
+    <!-- Charge Verdicts -->
+    <string name="verdict_optimal">CARGA IDEAL</string>
+    <string name="verdict_undercharged">SUBCARGA</string>
+    <string name="verdict_overcharged">SOBRECARGA</string>
+    <string name="verdict_restriction">RESTRIÇÃO / BAIXO FLUXO</string>
+    <string name="verdict_low_load">BAIXA CARGA / AMBIENTE</string>
+    <string name="verdict_optimal_detail">Superaquecimento e sub-resfriamento dentro da tolerância de projeto para as condições atuais.</string>
+    <string name="verdict_undercharged_detail">Superaquecimento alto com sub-resfriamento baixo indica pouca massa de fluido ou vazamento de vapor.</string>
+    <string name="verdict_overcharged_detail">Sub-resfriamento elevado com superaquecimento reduzido indica excesso de carga ou gases não condensáveis.</string>
+    <string name="verdict_restriction_detail">Superaquecimento alto com sub-resfriamento normal ou alto indica restrição na expansão ou baixo fluxo de ar no evaporador.</string>
+    <string name="verdict_low_load_detail">As condições internas/externas estão fora da faixa padrão de carga para orifício fixo.</string>
+
+    <!-- PT Chart Screen -->
+    <string name="pt_search_hint">Buscar 32 refrigerantes (R-454B, R-32, R-410A…)</string>
+    <string name="pt_filter_all">Todos</string>
+    <string name="pt_filter_a2l">A2L</string>
+    <string name="pt_filter_hfc">HFC</string>
+    <string name="pt_filter_natural">Natural</string>
+    <string name="pt_filter_favorites">Fixados</string>
+    <string name="pt_col_temp">Temp</string>
+    <string name="pt_col_bubble">Bolha</string>
+    <string name="pt_col_dew">Orvalho</string>
+    <string name="pt_col_glide">Glide</string>
+    <string name="pt_load_into_manifold">Carregar no manifold</string>
+    <string name="pt_pin_widget">Fixar no widget</string>
+    <string name="pt_pinned_widget">Fixado no widget</string>
+    <string name="pt_empty_favorites">Nenhum fluido fixado ainda. Marque qualquer mistura com estrela para fixá-la aqui e no seu widget Glance.</string>
+    <string name="pt_reset_filter">Mostrar todas as misturas</string>
+    <string name="pt_elevation_note">Altitude compensada: %1$d ft</string>
+
+    <!-- Tickets & Assets Screen -->
+    <string name="tickets_tab_logs">Registros</string>
+    <string name="tickets_tab_assets">Equipamentos</string>
+    <string name="tickets_empty_title">Nenhuma leitura registrada</string>
+    <string name="tickets_empty_body">Ajuste as pressões na aba Manifold e toque em Registrar leitura para salvar sua primeira sessão de diagnóstico.</string>
+    <string name="tickets_empty_cta">Ir para o Manifold</string>
+    <string name="assets_empty_title">Nenhum equipamento salvo</string>
+    <string name="assets_empty_body">Adicione um RTU ou condensadora ou escaneie a placa com Gemini AI para acompanhar a carga de fábrica e o sub-resfriamento de projeto.</string>
+    <string name="assets_add_cta">Adicionar equipamento</string>
+    <string name="tickets_export_csv">Exportar CSV</string>
+    <string name="tickets_export_text">Compartilhar texto</string>
+    <string name="tickets_export_pdf">Relatório PDF (Pro)</string>
+    <string name="tickets_import_json">Importar JSON</string>
+    <string name="tickets_delete_confirm_title">Excluir ordem de serviço?</string>
+    <string name="tickets_delete_confirm_body">Remover o registro de %1$s? Este registro local não poderá ser recuperado.</string>
+    <string name="tickets_delete_action">Excluir</string>
+    <string name="tickets_cancel_action">Cancelar</string>
+    <string name="tickets_save_title">Registrar leitura de serviço</string>
+    <string name="tickets_customer_label">Cliente / Nome do local</string>
+    <string name="tickets_unit_label">Tag da unidade (ex.: RTU-2)</string>
+    <string name="tickets_notes_label">Observações de campo</string>
+    <string name="tickets_save_confirm">Salvar ordem</string>
+
+    <!-- AI Nameplate Scanner -->
+    <string name="ai_title">Leitor IA de placas e falhas</string>
+    <string name="ai_subtitle">Fotografe ou selecione uma placa de identificação da condensadora ou visor de falhas com o Gemini 2.5 Flash.</string>
+    <string name="ai_pick_photo">Escolher foto da placa</string>
+    <string name="ai_demo_sample">Executar amostra de condensadora</string>
+    <string name="ai_analyzing">Interpretando dados da placa…</string>
+    <string name="ai_apply_to_manifold">Aplicar ao manifold</string>
+    <string name="ai_pro_badge">PRO · GEMINI 2.5 FLASH</string>
+    <string name="ai_offline_preview_note">Modo de pré-visualização offline / CI: exibe uma amostra determinística quando a IA na nuvem está indisponível.</string>
+
+    <!-- Pro & Paywall -->
+    <string name="pro_title">FrostGauge Pro</string>
+    <string name="pro_subtitle">Feito para técnicos de refrigeração comercial e HVAC.</string>
+    <string name="pro_feature_ai">Leitor IA Gemini para fotos de placas e códigos de falha</string>
+    <string name="pro_feature_pdf">Relatórios de inspeção em PDF prontos para o cliente</string>
+    <string name="pro_feature_sync">Sincronização em nuvem entre dispositivos Android</string>
+    <string name="pro_feature_assets">Histórico ilimitado de racks e equipamentos RTU</string>
+    <string name="pro_plan_yearly">Pro Anual — $34,99/ano</string>
+    <string name="pro_plan_yearly_badge">MELHOR CUSTO</string>
+    <string name="pro_plan_monthly">Pro Mensal — $4,99/mês</string>
+    <string name="pro_plan_lifetime">Acesso Vitalício — $59,99</string>
+    <string name="pro_restore_purchases">Restaurar compras</string>
+    <string name="pro_active_status">Pro ativo</string>
+    <string name="pro_free_status">Plano gratuito offline</string>
+    <string name="pro_billing_pending">Compra aguardando confirmação do Google Play.</string>
+    <string name="pro_billing_unavailable">Google Play Billing indisponível offline. Tente novamente conectado ao Google Play.</string>
+
+    <!-- Settings & Cloud Sync -->
+    <string name="settings_units_header">Unidades e altitude</string>
+    <string name="settings_unit_imperial">Imperial (°F / PSIG)</string>
+    <string name="settings_unit_metric">Métrico (°C / bar)</string>
+    <string name="settings_elevation_label">Altitude do local (ft)</string>
+    <string name="settings_appearance_header">Aparência do instrumento</string>
+    <string name="settings_dynamic_color">Cores dinâmicas Material You</string>
+    <string name="settings_dynamic_color_desc">Usar paleta do papel de parede em vez dos destaques criogênicos exclusivos</string>
+    <string name="settings_cloud_header">Backup opcional na nuvem (Pro)</string>
+    <string name="settings_sign_in_google">Entrar com o Google</string>
+    <string name="settings_sign_out">Sair</string>
+    <string name="settings_sync_now">Sincronizar ordens e ativos agora</string>
+    <string name="settings_sync_offline_note" formatted="false">O manifold e a tabela PT funcionam 100% offline. O login na nuvem é totalmente opcional.</string>
+    <string name="settings_test_pro_preview">Prévia Pro de depuração / teste</string>
+    <string name="settings_test_pro_preview_desc">Desbloquear recursos Pro localmente para verificação QA offline</string>
+    <string name="settings_privacy_policy">Política de Privacidade</string>
+    <string name="settings_version_label">Versão %1$s</string>
+
+    <!-- Ongoing Rooftop Notification -->
+    <string name="notif_channel_name">Telemetria de manifold em cobertura</string>
+    <string name="notif_channel_desc">HUD persistente com superaquecimento e sub-resfriamento ao vivo durante trabalhos em telhado</string>
+    <string name="notif_title">%1$s · %2$s</string>
+    <string name="notif_body">Baixa %1$s | Alta %2$s | SH %3$s | SC %4$s</string>
+    <string name="notif_permission_hint">Ative as notificações nas configurações do sistema para fixar o HUD.</string>
+
+    <!-- Feedback & Errors -->
+    <string name="msg_ticket_saved">Leitura salva em Ordens.</string>
+    <string name="msg_asset_saved">Equipamento salvo.</string>
+    <string name="msg_export_ready">Relatório pronto para compartilhar.</string>
+    <string name="msg_import_success">%1$d registro(s) de serviço importado(s).</string>
+    <string name="msg_import_error">Não foi possível importar o arquivo. Verifique se é um JSON válido do FrostGauge dentro do limite de tamanho.</string>
+    <string name="msg_sync_complete">Sincronização na nuvem concluída (%1$d registros).</string>
+    <string name="msg_sync_requires_signin">Entre com o Google primeiro para sincronizar registros na nuvem.</string>
+    <string name="action_close">Fechar</string>
+    <string name="action_save">Salvar</string>
+    <string name="action_upgrade_pro">Assinar Pro</string>
+</resources>
