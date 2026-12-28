@@ -34,7 +34,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -133,9 +133,9 @@ fun SaveTicketDialog(
     onSave: (customerName: String, unitTag: String, notes: String) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var customer by remember { mutableStateOf("") }
-    var unitTag by remember { mutableStateOf("") }
-    var notes by remember { mutableStateOf("") }
+    var customer by rememberSaveable { mutableStateOf("") }
+    var unitTag by rememberSaveable { mutableStateOf("") }
+    var notes by rememberSaveable { mutableStateOf("") }
 
     AlertDialog(
         onDismissRequest = onDismiss,
@@ -202,9 +202,9 @@ fun AddAssetDialog(
     onSave: (RackAssetEntity) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var site by remember { mutableStateOf("") }
-    var unitTag by remember { mutableStateOf("") }
-    var model by remember { mutableStateOf("") }
+    var site by rememberSaveable { mutableStateOf("") }
+    var unitTag by rememberSaveable { mutableStateOf("") }
+    var model by rememberSaveable { mutableStateOf("") }
 
     AlertDialog(
         onDismissRequest = onDismiss,

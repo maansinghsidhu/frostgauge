@@ -1,0 +1,32 @@
+appId: com.northfield.frostgauge
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "dial_suction"
+- assertVisible:
+    id: "dial_liquid"
+- tapOn:
+    id: "btn_suction_plus"
+- tapOn:
+    id: "btn_liquid_plus"
+- assertVisible:
+    id: "txt_superheat_value"
+- assertVisible:
+    id: "txt_subcooling_value"
+- tapOn:
+    id: "btn_suction_temp_plus"
+- scrollUntilVisible:
+    element:
+      id: "btn_metering_fixed"
+    direction: DOWN
+- tapOn:
+    id: "btn_metering_fixed"
+- takeScreenshot: "02-fixed-orifice-diagnosis"
+- tapOn:
+    id: "btn_metering_txv"
+- tapOn:
+    id: "btn_toggle_units"
+- takeScreenshot: "02-metric-console"
+- tapOn:
+    id: "btn_toggle_units"

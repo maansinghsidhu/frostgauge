@@ -383,7 +383,7 @@ private fun VerdictActionButtons(
             Spacer(modifier = Modifier.size(6.dp))
             Text(
                 text = stringResource(R.string.manifold_save_ticket),
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
         }
@@ -395,7 +395,7 @@ private fun VerdictActionButtons(
             Spacer(modifier = Modifier.size(6.dp))
             Text(
                 text = stringResource(R.string.manifold_ai_scan),
-                maxLines = 1,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis,
             )
         }

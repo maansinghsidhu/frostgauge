@@ -7,11 +7,11 @@
 -keepclassmembers class * {
     @kotlinx.serialization.Serializable <fields>;
 }
--keep,includedescriptorclasses class com.northfield.frostgauge.domain.**$$serializer { *; }
--keepclassmembers class com.northfield.frostgauge.domain.** {
+-keep,includedescriptorclasses class com.northfield.frostgauge.**$$serializer { *; }
+-keepclassmembers class com.northfield.frostgauge.** {
     *** Companion;
 }
--keepclasseswithmembers class com.northfield.frostgauge.domain.** {
+-keepclasseswithmembers class com.northfield.frostgauge.** {
     kotlinx.serialization.KSerializer serializer(...);
 }
 

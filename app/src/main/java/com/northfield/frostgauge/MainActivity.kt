@@ -41,6 +41,7 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -116,12 +117,30 @@ class MainActivity : ComponentActivity() {
     }
 }
 
-private class ModalFlagHolder {
-    var showRefrigerantPicker by mutableStateOf(false)
-    var showSaveTicketDialog by mutableStateOf(false)
-    var showAddAssetDialog by mutableStateOf(false)
-    var showAiSheet by mutableStateOf(false)
-    var showPaywallSheet by mutableStateOf(false)
+private class ModalFlagHolder(
+    private val pickerState: MutableState<Boolean>,
+    private val saveTicketState: MutableState<Boolean>,
+    private val addAssetState: MutableState<Boolean>,
+    private val aiSheetState: MutableState<Boolean>,
+    private val paywallState: MutableState<Boolean>,
+) {
+    var showRefrigerantPicker by pickerState
+    var showSaveTicketDialog by saveTicketState
+    var showAddAssetDialog by addAssetState
+    var showAiSheet by aiSheetState
+    var showPaywallSheet by paywallState
+}
+
+@Composable
+private fun rememberModalFlags(): ModalFlagHolder {
+    val picker = rememberSaveable { mutableStateOf(false) }
+    val saveTicket = rememberSaveable { mutableStateOf(false) }
+    val addAsset = rememberSaveable { mutableStateOf(false) }
+    val aiSheet = rememberSaveable { mutableStateOf(false) }
+    val paywall = rememberSaveable { mutableStateOf(false) }
+    return remember(picker, saveTicket, addAsset, aiSheet, paywall) {
+        ModalFlagHolder(picker, saveTicket, addAsset, aiSheet, paywall)
+    }
 }
 
 @Composable
@@ -135,7 +154,7 @@ fun FrostGaugeRoot(
     val scope = rememberCoroutineScope()
     val snackbarHost = remember { SnackbarHostState() }
     var activeTab by rememberSaveable { mutableStateOf(initialTab) }
-    val modals = remember { ModalFlagHolder() }
+    val modals = rememberModalFlags()
 
     val jsonImportLauncher =
         rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
