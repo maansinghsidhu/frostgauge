@@ -272,26 +272,28 @@ private fun AppearanceAndQaCard(
                     modifier = Modifier.testTag("switch_dynamic_color"),
                 )
             }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Column(modifier = Modifier.weight(1f)) {
-                    Text(
-                        text = stringResource(R.string.settings_test_pro_preview),
-                        style = MaterialTheme.typography.bodyMedium,
-                    )
-                    Text(
-                        stringResource(R.string.settings_test_pro_preview_desc),
-                        style = MaterialTheme.typography.bodySmall,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+            if (BuildConfig.DEBUG) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(
+                            text = stringResource(R.string.settings_test_pro_preview),
+                            style = MaterialTheme.typography.bodyMedium,
+                        )
+                        Text(
+                            stringResource(R.string.settings_test_pro_preview_desc),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                    Switch(
+                        checked = testProPreview,
+                        onCheckedChange = onToggleTestProPreview,
+                        modifier = Modifier.testTag("switch_test_pro_preview"),
                     )
                 }
-                Switch(
-                    checked = testProPreview,
-                    onCheckedChange = onToggleTestProPreview,
-                    modifier = Modifier.testTag("switch_test_pro_preview"),
-                )
             }
         }
     }
@@ -351,6 +353,14 @@ private fun CloudBackupCard(
                     modifier = Modifier.fillMaxWidth().testTag("btn_google_signin"),
                 ) {
                     Text(stringResource(R.string.settings_sign_in_google))
+                }
+                state.auth.errorMessage?.let { errMsg ->
+                    Text(
+                        text = errMsg,
+                        style = MaterialTheme.typography.bodySmall,
+                        color = MaterialTheme.colorScheme.secondary,
+                        modifier = Modifier.testTag("txt_auth_error"),
+                    )
                 }
             }
         }

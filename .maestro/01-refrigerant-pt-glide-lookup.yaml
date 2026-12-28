@@ -1,0 +1,36 @@
+appId: com.northfield.frostgauge
+---
+- launchApp:
+    clearState: true
+- assertVisible:
+    id: "btn_select_refrigerant"
+- assertVisible:
+    id: "dial_suction"
+- assertVisible:
+    id: "dial_liquid"
+- takeScreenshot: "01-manifold-home"
+- tapOn:
+    id: "tab_pt_chart"
+- assertVisible:
+    id: "input_pt_search"
+- tapOn:
+    id: "chip_filter_a2l"
+- assertVisible:
+    id: "pt_card_r454b"
+- tapOn:
+    id: "chip_filter_all"
+- tapOn:
+    id: "input_pt_search"
+- inputText: "R-407C"
+- hideKeyboard
+- assertVisible:
+    id: "pt_card_r407c"
+- tapOn:
+    id: "pt_card_r407c"
+- tapOn:
+    id: "btn_pin_widget"
+- takeScreenshot: "01-pt-chart-r407c"
+- tapOn:
+    id: "btn_load_refrigerant"
+- assertVisible:
+    id: "txt_charge_verdict"

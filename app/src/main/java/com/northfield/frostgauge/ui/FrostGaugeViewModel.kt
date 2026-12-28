@@ -4,6 +4,7 @@ import android.app.Application
 import android.net.Uri
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.northfield.frostgauge.BuildConfig
 import com.northfield.frostgauge.FrostGaugeApplication
 import com.northfield.frostgauge.data.AppTier
 import com.northfield.frostgauge.data.BillingUiState
@@ -112,7 +113,12 @@ class FrostGaugeViewModel(application: Application) : AndroidViewModel(applicati
             val aux = values[5] as LocalAuxiliaryState
             val spec = RefrigerantCatalog.findById(settings.selectedRefrigerantId)
             val diagnosis = PtEngine.diagnose(spec, settings.toManifoldReadings(), settings.elevationFt)
-            val tier = if (billing.hasPlayPro || settings.testProPreviewEnabled) AppTier.PRO else AppTier.FREE
+            val tier =
+                if (billing.hasPlayPro || (BuildConfig.DEBUG && settings.testProPreviewEnabled)) {
+                    AppTier.PRO
+                } else {
+                    AppTier.FREE
+                }
             FrostGaugeUiState(
                 settings = settings,
                 activeRefrigerant = spec,
@@ -135,11 +141,16 @@ class FrostGaugeViewModel(application: Application) : AndroidViewModel(applicati
     val records = FrostGaugeRecordController(app, viewModelScope) { uiState.value }
     val account = FrostGaugeAccountController(app, viewModelScope) { uiState.value }
 
-    fun selectRefrigerant(id: String) {
+    fun selectRefrigerant(
+        id: String,
+        overrideMetering: MeteringType? = null,
+        overrideTargetScF: Double? = null,
+    ) {
         val spec = RefrigerantCatalog.findById(id)
         val current = uiState.value.settings
         val midSuction = PtEngine.saturationPressurePsig(spec.dewCurve, 40.0, current.elevationFt)
         val midLiquid = PtEngine.saturationPressurePsig(spec.bubbleCurve, 105.0, current.elevationFt)
+        val targetSc = (overrideTargetScF ?: spec.defaultTargetSubcoolingF).coerceIn(2.0, 25.0)
         viewModelScope.launch {
             settingsRepo.updateSelectedRefrigerant(spec.id)
             settingsRepo.saveManifoldReadings(
@@ -147,13 +158,14 @@ class FrostGaugeViewModel(application: Application) : AndroidViewModel(applicati
                     suctionPsig = midSuction.coerceIn(-15.0, spec.maxLowSidePsig),
                     liquidPsig = midLiquid.coerceIn(0.0, spec.maxHighSidePsig),
                     suctionLineTempF = 51.0,
-                    liquidLineTempF = 105.0 - spec.defaultTargetSubcoolingF,
-                    meteringType = current.meteringType,
-                    targetSubcoolingF = spec.defaultTargetSubcoolingF,
+                    liquidLineTempF = 105.0 - targetSc,
+                    meteringType = overrideMetering ?: current.meteringType,
+                    targetSubcoolingF = targetSc,
                     indoorWetBulbF = current.indoorWetBulbF,
                     outdoorDryBulbF = current.outdoorDryBulbF,
                 ),
             )
+            if (auxState.value.isRooftopHudPinned) publishRooftopHud()
         }
     }
 
@@ -202,11 +214,12 @@ class FrostGaugeViewModel(application: Application) : AndroidViewModel(applicati
     }
 
     fun loadAssetIntoManifold(asset: RackAssetEntity) {
-        selectRefrigerant(asset.refrigerantId)
         val metering = runCatching { MeteringType.valueOf(asset.meteringType) }.getOrDefault(MeteringType.TXV)
-        updateManifold { s, _ ->
-            s.copy(meteringType = metering, targetSubcoolingF = asset.targetSubcoolingF)
-        }
+        selectRefrigerant(
+            id = asset.refrigerantId,
+            overrideMetering = metering,
+            overrideTargetScF = asset.targetSubcoolingF,
+        )
     }
 
     fun runAiNameplateScan(uri: Uri?) {
@@ -224,8 +237,11 @@ class FrostGaugeViewModel(application: Application) : AndroidViewModel(applicati
 
     fun applyAiResultToManifold(result: NameplateScanResult) {
         val spec = RefrigerantCatalog.findByCode(result.refrigerantCode) ?: RefrigerantCatalog.all.first()
-        selectRefrigerant(spec.id)
-        updateManifold { s, _ -> s.copy(targetSubcoolingF = result.targetSubcoolingF) }
+        selectRefrigerant(
+            id = spec.id,
+            overrideMetering = MeteringType.TXV,
+            overrideTargetScF = result.targetSubcoolingF,
+        )
         records.saveAsset(
             RackAssetEntity(
                 id = UUID.randomUUID().toString(),

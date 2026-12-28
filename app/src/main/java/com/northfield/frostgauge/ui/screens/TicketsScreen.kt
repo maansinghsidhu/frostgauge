@@ -39,6 +39,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -77,8 +78,9 @@ fun TicketsScreen(
     onOpenPaywall: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var selectedSubTab by remember { mutableIntStateOf(0) }
-    var pendingDeleteTicket by remember { mutableStateOf<ServiceTicketEntity?>(null) }
+    var selectedSubTab by rememberSaveable { mutableIntStateOf(0) }
+    var pendingDeleteTicketId by rememberSaveable { mutableStateOf<String?>(null) }
+    val pendingDeleteTicket = state.tickets.firstOrNull { it.id == pendingDeleteTicketId }
 
     Column(
         modifier = modifier.fillMaxSize().padding(horizontal = 16.dp, vertical = 10.dp),
@@ -107,7 +109,7 @@ fun TicketsScreen(
             LogsTabBody(
                 state = state,
                 onNavigateToManifold = onNavigateToManifold,
-                onRequestDelete = { pendingDeleteTicket = it },
+                onRequestDelete = { pendingDeleteTicketId = it.id },
                 onExportCsv = onExportCsv,
                 onExportText = onExportText,
                 onExportPdf = { if (state.tier == AppTier.PRO) onExportPdf() else onOpenPaywall() },
@@ -128,9 +130,9 @@ fun TicketsScreen(
             ticket = ticket,
             onConfirm = {
                 onDeleteTicket(ticket.id)
-                pendingDeleteTicket = null
+                pendingDeleteTicketId = null
             },
-            onDismiss = { pendingDeleteTicket = null },
+            onDismiss = { pendingDeleteTicketId = null },
         )
     }
 }
@@ -220,6 +222,7 @@ private fun DeleteTicketConfirmDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = {
             Text(
                 text = stringResource(R.string.tickets_delete_confirm_title),
@@ -233,7 +236,13 @@ private fun DeleteTicketConfirmDialog(
             )
         },
         confirmButton = {
-            TextButton(onClick = onConfirm, modifier = Modifier.testTag("btn_confirm_delete_ticket")) {
+            TextButton(
+                onClick = onConfirm,
+                modifier =
+                    Modifier
+                        .semantics { testTagsAsResourceId = true }
+                        .testTag("btn_confirm_delete_ticket"),
+            ) {
                 Text(stringResource(R.string.tickets_delete_action))
             }
         },
@@ -260,7 +269,7 @@ private fun ExportActionBar(
             ) {
                 Icon(Icons.Default.TableView, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.size(4.dp))
-                Text(stringResource(R.string.tickets_export_csv), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.tickets_export_csv), maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             FilledTonalButton(
                 onClick = onExportText,
@@ -268,7 +277,7 @@ private fun ExportActionBar(
             ) {
                 Icon(Icons.Default.Share, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.size(4.dp))
-                Text(stringResource(R.string.tickets_export_text), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.tickets_export_text), maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
@@ -278,7 +287,7 @@ private fun ExportActionBar(
             ) {
                 Icon(Icons.Default.PictureAsPdf, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.size(4.dp))
-                Text(stringResource(R.string.tickets_export_pdf), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.tickets_export_pdf), maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
             OutlinedButton(
                 onClick = onImportJson,
@@ -286,7 +295,7 @@ private fun ExportActionBar(
             ) {
                 Icon(Icons.Default.UploadFile, contentDescription = null, modifier = Modifier.size(16.dp))
                 Spacer(modifier = Modifier.size(4.dp))
-                Text(stringResource(R.string.tickets_import_json), maxLines = 1, overflow = TextOverflow.Ellipsis)
+                Text(stringResource(R.string.tickets_import_json), maxLines = 2, overflow = TextOverflow.Ellipsis)
             }
         }
     }

@@ -34,7 +34,7 @@ import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.ExperimentalComposeUiApi
@@ -133,12 +133,13 @@ fun SaveTicketDialog(
     onSave: (customerName: String, unitTag: String, notes: String) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var customer by remember { mutableStateOf("") }
-    var unitTag by remember { mutableStateOf("") }
-    var notes by remember { mutableStateOf("") }
+    var customer by rememberSaveable { mutableStateOf("") }
+    var unitTag by rememberSaveable { mutableStateOf("") }
+    var notes by rememberSaveable { mutableStateOf("") }
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = {
             Text(
                 text = stringResource(R.string.tickets_save_title),
@@ -183,7 +184,10 @@ fun SaveTicketDialog(
                     onSave(customer, unitTag, notes)
                     onDismiss()
                 },
-                modifier = Modifier.testTag("btn_confirm_save_ticket"),
+                modifier =
+                    Modifier
+                        .semantics { testTagsAsResourceId = true }
+                        .testTag("btn_confirm_save_ticket"),
             ) {
                 Text(stringResource(R.string.tickets_save_confirm))
             }
@@ -202,12 +206,13 @@ fun AddAssetDialog(
     onSave: (RackAssetEntity) -> Unit,
     onDismiss: () -> Unit,
 ) {
-    var site by remember { mutableStateOf("") }
-    var unitTag by remember { mutableStateOf("") }
-    var model by remember { mutableStateOf("") }
+    var site by rememberSaveable { mutableStateOf("") }
+    var unitTag by rememberSaveable { mutableStateOf("") }
+    var model by rememberSaveable { mutableStateOf("") }
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = {
             Text(
                 text = stringResource(R.string.assets_add_cta),
@@ -263,7 +268,10 @@ fun AddAssetDialog(
                     )
                     onDismiss()
                 },
-                modifier = Modifier.testTag("btn_confirm_save_asset"),
+                modifier =
+                    Modifier
+                        .semantics { testTagsAsResourceId = true }
+                        .testTag("btn_confirm_save_asset"),
             ) {
                 Text(stringResource(R.string.action_save))
             }

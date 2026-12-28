@@ -1,0 +1,66 @@
+appId: com.northfield.frostgauge
+---
+- launchApp:
+    clearState: true
+- scrollUntilVisible:
+    element:
+      id: "btn_log_reading"
+    direction: DOWN
+- tapOn:
+    id: "btn_log_reading"
+- assertVisible:
+    id: "input_customer_name"
+- tapOn:
+    id: "input_customer_name"
+- inputText: "Northfield HVAC"
+- tapOn:
+    id: "input_unit_tag"
+- inputText: "RTU-4"
+- hideKeyboard
+- tapOn:
+    id: "btn_confirm_save_ticket"
+- tapOn:
+    id: "tab_tickets"
+- assertVisible: ".*Northfield HVAC.*"
+- assertVisible:
+    id: "btn_export_csv"
+- assertVisible:
+    id: "btn_export_pdf"
+- takeScreenshot: "03-tickets-logbook"
+- tapOn:
+    id: "tab_settings"
+- scrollUntilVisible:
+    element:
+      id: "switch_test_pro_preview"
+    direction: DOWN
+- tapOn:
+    id: "switch_test_pro_preview"
+- scrollUntilVisible:
+    element:
+      id: "txt_tier_status"
+    direction: UP
+- assertVisible: "Pro Active"
+- takeScreenshot: "03-settings-pro-active"
+- tapOn:
+    id: "tab_manifold"
+- scrollUntilVisible:
+    element:
+      id: "btn_ai_scan"
+    direction: DOWN
+- tapOn:
+    id: "btn_ai_scan"
+- assertVisible:
+    id: "btn_ai_demo_scan"
+- tapOn:
+    id: "btn_ai_demo_scan"
+- assertVisible:
+    id: "btn_ai_apply"
+- takeScreenshot: "03-ai-nameplate-result"
+- tapOn:
+    id: "btn_ai_apply"
+- scrollUntilVisible:
+    element:
+      id: "dial_suction"
+    direction: UP
+- assertVisible:
+    id: "dial_suction"

@@ -70,9 +70,7 @@ class CloudSyncRepository(private val context: Context) {
 
     suspend fun signInWithGoogle(activity: Activity): Result<Unit> =
         withContext(Dispatchers.IO) {
-            val auth = tenantAuthOrNull() ?: return@withContext Result.failure(
-                IllegalStateException("Firebase not configured in this build."),
-            )
+            val auth = tenantAuthOrNull()
             val webClientIdRes =
                 appContext.resources.getIdentifier(
                     "default_web_client_id",
@@ -80,8 +78,10 @@ class CloudSyncRepository(private val context: Context) {
                     appContext.packageName,
                 )
             val webClientId = if (webClientIdRes != 0) appContext.getString(webClientIdRes) else ""
-            if (webClientId.isBlank()) {
-                return@withContext Result.failure(IllegalStateException("Google OAuth client ID missing."))
+            if (auth == null || webClientId.isBlank()) {
+                val reason = "Google Sign-In is unavailable in this build configuration."
+                _authState.value = _authState.value.copy(errorMessage = reason)
+                return@withContext Result.failure(IllegalStateException(reason))
             }
 
             runCatching {

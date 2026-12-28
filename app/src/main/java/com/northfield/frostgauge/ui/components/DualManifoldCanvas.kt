@@ -13,6 +13,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -31,6 +32,7 @@ import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -40,6 +42,7 @@ import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
@@ -224,6 +227,7 @@ private fun ManifoldDialCard(
             style = MaterialTheme.typography.labelSmall.tabular(),
             color = if (glideF >= 0.5) CautionAmber else Color(0xFF7B93AB),
             maxLines = 1,
+            overflow = TextOverflow.Ellipsis,
         )
         Spacer(modifier = Modifier.height(6.dp))
         DialStepButtons(
@@ -288,19 +292,30 @@ private fun GaugeDialRing(
     onPressureChange: (Double) -> Unit,
 ) {
     val haptic = LocalHapticFeedback.current
+    val latestPressure by rememberUpdatedState(pressurePsig)
+    val latestOnPressureChange by rememberUpdatedState(onPressureChange)
+    val fontScale = LocalDensity.current.fontScale.coerceAtLeast(1f)
+    val numericStyle =
+        MaterialTheme.typography.headlineMedium.tabular().let { base ->
+            if (fontScale > 1.2f) base.copy(fontSize = base.fontSize / fontScale * 1.2f) else base
+        }
+
     Box(
         modifier =
             Modifier
-                .size(134.dp)
+                .fillMaxWidth()
+                .widthIn(min = 112.dp, max = 148.dp)
+                .aspectRatio(1f)
                 .testTag(dialTag)
-                .pointerInput(pressurePsig, maxPsig) {
+                .pointerInput(minPsig, maxPsig) {
                     detectHorizontalDragGestures { _, dragAmount ->
                         val sensitivity = (maxPsig - minPsig) / 220.0
-                        val next = (pressurePsig + dragAmount * sensitivity).coerceIn(minPsig, maxPsig)
-                        if (next.roundToInt() != pressurePsig.roundToInt()) {
+                        val current = latestPressure
+                        val next = (current + dragAmount * sensitivity).coerceIn(minPsig, maxPsig)
+                        if (next.roundToInt() != current.roundToInt()) {
                             haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
                         }
-                        onPressureChange(next)
+                        latestOnPressureChange(next)
                     }
                 },
         contentAlignment = Alignment.Center,
@@ -310,17 +325,23 @@ private fun GaugeDialRing(
             glideF = glideF,
             accentColor = accentColor,
         )
-        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            modifier = Modifier.padding(horizontal = 18.dp),
+        ) {
             Text(
                 text = UnitFormatter.pressureValueOnly(pressurePsig, unitSystem),
-                style = MaterialTheme.typography.headlineMedium.tabular(),
+                style = numericStyle,
                 color = Color.White,
                 fontWeight = FontWeight.Bold,
+                maxLines = 1,
+                softWrap = false,
             )
             Text(
                 text = UnitFormatter.pressureUnit(unitSystem),
                 style = MaterialTheme.typography.labelSmall,
                 color = Color(0xFF9BB1C7),
+                maxLines = 1,
             )
         }
     }

@@ -3,6 +3,7 @@ package com.northfield.frostgauge.ui.screens
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
@@ -36,9 +37,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
@@ -73,8 +76,8 @@ fun PtChartScreen(
     onLoadInManifold: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    var query by remember { mutableStateOf("") }
-    var filter by remember { mutableStateOf(PtFilter.ALL) }
+    var query by rememberSaveable { mutableStateOf("") }
+    var filter by rememberSaveable { mutableStateOf(PtFilter.ALL) }
 
     val filteredSpecs =
         remember(query, filter, state.settings.favoriteRefrigerantIds) {
@@ -276,9 +279,20 @@ private fun RefrigerantCardChip(
                 Text(
                     text = "${spec.safetyClass.label} · GWP ${spec.gwp}",
                     style = MaterialTheme.typography.labelSmall.tabular(),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    color =
+                        if (isSelected) {
+                            MaterialTheme.colorScheme.onPrimaryContainer
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        },
                 )
             }
+            val starTint =
+                when {
+                    !isFavorite -> MaterialTheme.colorScheme.onSurfaceVariant
+                    isSystemInDarkTheme() -> CautionAmber
+                    else -> Color(0xFF8C5000)
+                }
             IconButton(
                 onClick = onToggleFavorite,
                 modifier = Modifier.size(48.dp).testTag("btn_fav_${spec.id}"),
@@ -286,7 +300,7 @@ private fun RefrigerantCardChip(
                 Icon(
                     imageVector = if (isFavorite) Icons.Filled.Star else Icons.Outlined.StarBorder,
                     contentDescription = spec.code,
-                    tint = if (isFavorite) CautionAmber else MaterialTheme.colorScheme.onSurfaceVariant,
+                    tint = starTint,
                 )
             }
         }
@@ -338,7 +352,7 @@ private fun SelectedRefrigerantHeader(
                 ) {
                     Text(
                         text = stringResource(R.string.pt_load_into_manifold),
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
@@ -353,7 +367,7 @@ private fun SelectedRefrigerantHeader(
                             stringResource(
                                 if (isWidgetPinned) R.string.pt_pinned_widget else R.string.pt_pin_widget,
                             ),
-                        maxLines = 1,
+                        maxLines = 2,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
