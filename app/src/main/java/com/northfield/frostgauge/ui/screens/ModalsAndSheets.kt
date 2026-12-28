@@ -139,6 +139,7 @@ fun SaveTicketDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = {
             Text(
                 text = stringResource(R.string.tickets_save_title),
@@ -183,7 +184,10 @@ fun SaveTicketDialog(
                     onSave(customer, unitTag, notes)
                     onDismiss()
                 },
-                modifier = Modifier.testTag("btn_confirm_save_ticket"),
+                modifier =
+                    Modifier
+                        .semantics { testTagsAsResourceId = true }
+                        .testTag("btn_confirm_save_ticket"),
             ) {
                 Text(stringResource(R.string.tickets_save_confirm))
             }
@@ -208,6 +212,7 @@ fun AddAssetDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = {
             Text(
                 text = stringResource(R.string.assets_add_cta),
@@ -263,7 +268,10 @@ fun AddAssetDialog(
                     )
                     onDismiss()
                 },
-                modifier = Modifier.testTag("btn_confirm_save_asset"),
+                modifier =
+                    Modifier
+                        .semantics { testTagsAsResourceId = true }
+                        .testTag("btn_confirm_save_asset"),
             ) {
                 Text(stringResource(R.string.action_save))
             }

@@ -222,6 +222,7 @@ private fun DeleteTicketConfirmDialog(
 ) {
     AlertDialog(
         onDismissRequest = onDismiss,
+        modifier = Modifier.semantics { testTagsAsResourceId = true },
         title = {
             Text(
                 text = stringResource(R.string.tickets_delete_confirm_title),
@@ -235,7 +236,13 @@ private fun DeleteTicketConfirmDialog(
             )
         },
         confirmButton = {
-            TextButton(onClick = onConfirm, modifier = Modifier.testTag("btn_confirm_delete_ticket")) {
+            TextButton(
+                onClick = onConfirm,
+                modifier =
+                    Modifier
+                        .semantics { testTagsAsResourceId = true }
+                        .testTag("btn_confirm_delete_ticket"),
+            ) {
                 Text(stringResource(R.string.tickets_delete_action))
             }
         },
